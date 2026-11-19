@@ -1,0 +1,5 @@
+### Evidence from a connection
+
+When this run supplies connection exchanges, the citation requirements above have one scoped extension. A message marked `connection` can establish a concrete responsibility being coordinated there, or support an update or closure of work already linked to that same conversation. For those operations, cite the relevant supplied connection messages; a `role=user` citation is not also required. Read who said what, and distinguish a person's commitment from a Muse's suggestion.
+
+This extension does not authorize reopening completed work, changing unrelated tracking, or moving private artifacts and schedules. Those actions still need <!-- personal-muse-only:start -->the user's own evidence<!-- personal-muse-only:end --><!-- group-muse-only:start -->a member's own message in the group<!-- group-muse-only:end -->. A message marked `tracking` only supports matching that existing item to a connection; it cannot establish a new responsibility or change the item's contents or lifecycle.

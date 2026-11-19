@@ -1,0 +1,3 @@
+Assess the message using its supplied conversation. Use later replies and the user's outgoing messages to determine whether the request is already resolved. Preserve uncertainty about sender and addressee; a display name or repeated text alone does not establish identity.
+
+Suppress routine messages already available in the user's messaging app unless the supplied context indicates an urgent need to interrupt or an explicit user request to hear about this information. Score the consequence of waiting using the shared urgency criteria. Let the delivery agent verify native attribution and the latest conversation before notifying the user.

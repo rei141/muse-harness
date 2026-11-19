@@ -1,0 +1,10 @@
+{
+  "apply_reconciliation_with_paths.grounded_plan_resolution_failure": "memory.apply_reconciliation could not render the grounded plan against the pinned snapshot: ",
+  "apply_reconciliation_with_paths.missing_as_of_timestamp": "memory reconciliation context has no as_of timestamp",
+  "apply_reconciliation_with_paths.missing_base_digest": "memory reconciliation context has no base_sha256",
+  "apply_reconciliation_with_paths.missing_live_path_close": " disappeared after reconciliation snapshot",
+  "apply_reconciliation_with_paths.missing_live_path_open": "live ",
+  "apply_reconciliation_with_paths.resolution_failure_details": " resolution problem(s); details in the daemon log",
+  "window_summary.extract_lane_only_skip": " Only the extract lane is skipped; reconciliation still runs on its own eligibility.",
+  "window_summary.memory_storage_roles": "The daily source log is append-only. MEMORY.md is a compact, current projection maintained through verified reconciliation; bank files and the retrieval index are deterministic derivatives. Person and group pages belong to the relationships loop."
+}

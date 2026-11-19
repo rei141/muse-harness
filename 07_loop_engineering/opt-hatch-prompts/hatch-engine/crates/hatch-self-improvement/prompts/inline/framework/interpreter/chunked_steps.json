@@ -1,0 +1,10 @@
+{
+  "final_chunk_prompt.chunk_position_separator": "/",
+  "final_chunk_prompt.final_chunk_heading_end": " - final]\n",
+  "handoff_chunk_prompt.chunk_position_heading": "\n\n## Chunked input [chunk ",
+  "handoff_chunk_prompt.chunk_position_heading_end": "]\n",
+  "handoff_chunk_prompt.handoff_mode_heading": "## Chunk handoff mode [chunk ",
+  "handoff_chunk_prompt.handoff_only_guidance": "]\nYou are only compacting this chunk for the later final turn. Do not execute the step's final instructions yet, and do not call any step-specific tools from the final task. The final chunk will receive the real step instructions and tools after all prior chunks have been folded into your handoff.\n\n",
+  "render_handoff.prior_chunks_heading_prefix": "\n\n## Handoff from chunks 1..",
+  "render_handoff.prior_chunks_heading_suffix": " (your own earlier work)\n"
+}

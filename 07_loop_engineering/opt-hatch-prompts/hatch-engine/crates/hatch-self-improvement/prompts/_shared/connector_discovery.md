@@ -1,0 +1,1 @@
+- Connector check: when a plan hinges on a connector, use `connector_search` before declaring it unavailable or depending on it.

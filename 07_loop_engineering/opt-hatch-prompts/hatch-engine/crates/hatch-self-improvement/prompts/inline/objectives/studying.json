@@ -1,0 +1,6 @@
+{
+  "brief_author_prompt.design_contract_heading": "\n\n## Briefing design assets\n\n### DESIGN.md\n````markdown\n",
+  "brief_author_prompt_with_assets_embedded.design_contract_heading": "\n\n## Briefing design assets\n\n### DESIGN.md\n````markdown\n",
+  "brief_author_prompt_with_assets_embedded.stylesheet_fence_end": "\n````\n",
+  "brief_author_prompt_with_assets_embedded.stylesheet_heading": "\n````\n\n### NOTEBOOK_BRIEF.css\n````css\n"
+}

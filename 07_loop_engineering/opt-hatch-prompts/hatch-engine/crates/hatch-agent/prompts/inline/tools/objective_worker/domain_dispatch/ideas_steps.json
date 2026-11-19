@@ -1,0 +1,13 @@
+{
+  "render_research_handoff.allocated_sections_guidance": "Research these sections only. Use the exact section keys below; never invent a new key.",
+  "render_research_handoff.allocated_sections_heading": "## Allocated sections",
+  "render_research_handoff.corpus_title_count_open": " Ideas section(s) for this run, with ",
+  "render_research_handoff.goal_category_label": "  - Goal category: ",
+  "render_research_handoff.grounding_interests_heading": "  - Grounding interests:",
+  "render_research_handoff.intent_signals_label": "  - Intent signals: ",
+  "render_research_handoff.liked_card_count_close": " they liked.",
+  "render_research_handoff.liked_card_count_open": " card(s) this person rejected, and ",
+  "render_research_handoff.rejected_card_count_open": " recent corpus title(s) available for novelty checks, ",
+  "render_research_handoff.retrieval_history_label": "  - Retrieval history: ",
+  "render_research_handoff.section_count_open": "Allocated "
+}

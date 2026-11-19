@@ -1,0 +1,4 @@
+{
+  "window_summary.current_21448fefcb.text_0": "Use the recent conversation window as the source of truth. Verified claims from this run will be appended to the daily memory source log for ",
+  "window_summary.current_21448fefcb.text_1": "; a separately verified reconciliation step maintains the curated MEMORY.md projection before deterministic indexing and bank refresh."
+}

@@ -1,0 +1,4 @@
+{
+  "observe.journaled_state_guidance": "`summary` and `open_threads` are for reasoning; `machine` is the journaled observation state the persist step consumes verbatim.",
+  "observe.observation_note_label": "note"
+}

@@ -1,0 +1,8 @@
+{
+  "roster.roster_update_guidance": "Ordered by closeness rank. Reuse these slugs for updates; search the page directories before minting a new slug if evidence points at an existing relationship. The top of each index is always loaded into Muse's standing context.",
+  "window_output.historical_replay_guidance": "Historical replay window: create pages this day's evidence supports; pages that already exist are preserved untouched (the apply step skips them).",
+  "window_output.live_window_guidance": "Live bounded window: treat what was said here as the trigger, not the limit of the work. Judge what it changes, then write or update any relationship page that durable memory and prior conversation support, including people and groups memory already knows that still have no page. A name's absence from this window is no reason to skip someone the <!-- personal-muse-only:start -->user<!-- personal-muse-only:end --><!-- group-muse-only:start -->group<!-- group-muse-only:end --> actually knows.",
+  "window_output.quiet_window_skip": "; the page sweep skipped for lack of new evidence (rows seen: 0).",
+  "window_output.quiet_window_time_open": "Quiet hour: no user-visible turns since ",
+  "window_output.unbounded_memory_backfill": "No bounded conversation window was selected for this run. Work from the roster, existing pages, and durable memory: write pages for the people and groups memory already holds but no page yet captures. Do not invent a fresh relationship event; durable memory is the evidence here, not a new happening."
+}

@@ -1,0 +1,5 @@
+{
+  "render_step_prompt_with_output_schema.output_schema_fence_close": "\n```",
+  "render_step_prompt_with_output_schema.output_schema_heading": "\n\n## Exact output schema\nThe `output` argument to `muse.finish_step` must satisfy this JSON Schema:\n```json\n",
+  "terminal_nudge_text": "You ended this step turn without the required terminal call. Call `muse.finish_step` now — your structured result if the work is complete, or its no_change variant naming what you checked. This reminder is terminal-only: do not investigate further, do not call any other tool, and do not write XML, ATEM, JSON, prose, analysis, or a summary outside the tool call."
+}

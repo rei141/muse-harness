@@ -1,0 +1,4 @@
+{
+  "render_block.novelty_guidance": "These are ideas you have recently put in front of this user in this area. Prefer genuinely new angles: a different mechanism, not just a different title. You may revisit one of these only if you can make it clearly better (a new mechanism, fresher evidence, or a sharper payoff); if you do, say which one and why it is an upgrade. Overlapping territory is fine; a near-identical mechanism is the waste to avoid.\n",
+  "render_block.previous_ideas_heading": "\n## Ideas you've already created here\n"
+}

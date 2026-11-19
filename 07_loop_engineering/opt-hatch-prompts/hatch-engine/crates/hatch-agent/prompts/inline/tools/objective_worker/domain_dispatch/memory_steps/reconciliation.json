@@ -1,0 +1,18 @@
+{
+  "reconciliation_context.missing_live_path_close": " disappeared after reconciliation snapshot",
+  "reconciliation_context.missing_live_path_open": "live ",
+  "reconciliation_context.no_eligible_projection": "Neither the MEMORY.md projection nor the {profile_file} profile is eligible for reconciliation in this run.",
+  "reconciliation_handoff.as_of_timestamp_open": " against primary evidence as_of=",
+  "reconciliation_handoff.audit_day_open": "; audit_day=",
+  "reconciliation_handoff.expired_claims_heading": " Clock-expired claims (retire only; the date passing proves nothing about the outcome):",
+  "reconciliation_handoff.numbered_snapshot_guidance": " lines in total). Read that file with the read tool, paging with offset and limit when it is long; the numbers printed at the start of each line are the authoritative coordinates. Locate the sections you intend to change, then read only those ranges.",
+  "reconciliation_handoff.numbered_snapshot_path_open": " Edits are sed-style line operations against the pinned numbered snapshot at ",
+  "reconciliation_handoff.profile_memory_cross_check": " This run pins {profile_path}, the at-a-glance profile. Cross-check its facts against ~/MEMORY.md: rewrite point-in-time derivations to the anchored fact recorded there, and fix contradictions, citing the exact ~/MEMORY.md line you relied on.",
+  "reconciliation_handoff.projection_budget_open": " bytes against a ",
+  "reconciliation_handoff.projection_budget_reduction": " byte budget. Shrink it this run: demote detail to the dated log with demote_to_log removals until the projection fits, or reduce the overage by at least 20 percent.",
+  "reconciliation_handoff.projection_path_open": "Reconcile the current ",
+  "reconciliation_handoff.projection_size_open": " is ",
+  "reconciliation_handoff.projection_size_separator": " ",
+  "reconciliation_handoff.snapshot_line_count_open": " (",
+  "reconciliation_handoff.temporal_judgment_guidance": ". Use this clock for temporal judgment, and propose no edit that relies on elapsed time as proof of an outcome."
+}

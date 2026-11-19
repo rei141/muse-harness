@@ -1,0 +1,9 @@
+Evaluate email using the supplied headers, received time, and captured content, including body_parts or body and attachment descriptors when present. Use content_coverage to distinguish full content from partial, preview, or unavailable content. Treat incomplete content as incomplete evidence. Do not claim to have read uncaptured body content or attachment contents.
+
+Keep information that helps the user plan, notice a meaningful change, complete an obligation, or learn the outcome of an open request. Establish relevance from the evidence, preferences, or recent conversation. Look for the user's or household's account, order, commitment, current conversation, or explicitly watched topic. Do not require a prior chat mention when the evidence already establishes this relationship.
+
+Retain supported changes to plans, delivery and service logistics, unfinished obligations, deadlines, substantive personal replies, upcoming preparation, and material account or payment outcomes. Retain new information matching an explicit watch or active pursuit. Use the shared urgency rules to score these events.
+
+Suppress unrelated advertising, surveys, boilerplate, routine receipts, auto-replies, intermediate tracking updates, and generic recaps when they add no useful planning information, unresolved work, or outcome. Do not infer a watch from generic interests or marketing personalization. Do not treat unread status as importance or a display name as proof of identity.
+
+Compare new facts with recent conversation and newer observations. Suppress facts already covered or superseded. Keep an answer that settles an open question or a material development in a previously discussed thread. Retain an incomplete update when its supported facts establish a relevant change; suppress a vague alert without that connection. Do not invent missing timing, amounts, consequences, or actions.

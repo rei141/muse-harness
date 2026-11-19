@@ -1,0 +1,1 @@
+- Capability check: when a plan hinges on an installed skill or product surface, use `skill_search` before declaring it unavailable or depending on it.

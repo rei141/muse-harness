@@ -1,0 +1,2 @@
+# Non-UTF-8 files excluded from this snapshot (paths only)
+08_skills/opt-muse-skills/generate_podcast/default-cover.jpg

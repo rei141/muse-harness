@@ -1,0 +1,9 @@
+{
+  "render_block.improvement_guidance": "These are the cards you wrote for this domain on your last run: the self-audit you gave each one, and the independent style reading its copy got. Use it to push harder where a card came up short — build something more clearly doable, fit this person more precisely, or bring a fresher angle — rather than re-running the same shape. It is feedback on past work, not a list to reissue or copy. Today's rules win over old feedback: if an older card overpromised, assumed a missing connector, exposed private data too casually, or defaulted to the wrong form factor, keep the useful underlying need and rewrite the mechanism honestly.\n",
+  "render_block.previous_card_reception_heading": "\n## How your last cards here landed\n",
+  "render_card.buildability_label": "Could it be built and used",
+  "render_card.novelty_label": "Whether it felt fresh",
+  "render_card.personal_fit_label": "How well it fit this person",
+  "render_card.style_label": "How the independent style reading judged the copy",
+  "render_card.value_label": "Whether it was worth doing"
+}
