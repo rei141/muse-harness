@@ -14,6 +14,7 @@ Contents:
 - `07_loop_engineering/` background loop prompts (self-improvement, alignment, proactivity, goals)
 - `08_skills/` system skills
 - `09_connectors/` connector docs
+- `portable/` hand-distilled portable subset (core prompt, loop recipes, Hermes/generic migration guides)
 
 Deliberately excluded (user-dependent): long-term memory, user profile,
 alignment synthesis, proactive preferences, agent operating notes, all cron
