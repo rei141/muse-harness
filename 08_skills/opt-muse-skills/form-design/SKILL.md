@@ -7,9 +7,8 @@
 - Find out who will answer, how the responses will be used and which answers are essential. Ask only for what that purpose needs.
 
 - Choose where the form lives from who answers it:
+  - A Muse app (`artifact.create_web_fullstack`) saves entries. `~/docs/artifacts.md` says who can open it.
   - A form service such as Google Forms or Typeform collects answers from other people and keeps their responses.
-  - A Muse app (`artifact.create_web_fullstack`) saves entries privately for the user, so it suits a personal log, tracker or check-in.
-  - A shared Muse page saves nothing visitors enter, so it cannot collect responses.
 
 - Keep contact details separate from anonymous feedback whenever combining them would break the privacy the form promises.
 

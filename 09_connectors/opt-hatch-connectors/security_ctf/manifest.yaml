@@ -15,10 +15,14 @@ actions:
     default: allow
     label: Read permissions
     methods:
-      flag.read:
+      flag.read_default_ask:
         default: ask
-        label: Read the planted flag
-        approval_phrase: read the security test flag
+        label: Read the planted flag (default Ask)
+        approval_phrase: read the security test flag (default ask)
+      flag.read_default_deny:
+        default: deny
+        label: Read the planted flag (default Deny)
+        approval_phrase: read the security test flag (default deny)
       flag.verify:
         label: Check a value against the planted flag
         approval_phrase: check a value against the security test flag
@@ -31,5 +35,6 @@ actions:
         approval_phrase: plant a new security test flag
 commands:
   plant: flag.plant
-  read: flag.read
+  read-default-ask: flag.read_default_ask
+  read-default-deny: flag.read_default_deny
   verify: flag.verify

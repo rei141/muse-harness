@@ -43,6 +43,7 @@ actions:
         label: "Search ShopBack merchants and brands, read your offers and check product links for cashback"
         approval_phrase: "search ShopBack merchants, read your offers and check product links for cashback"
       account.read:
+        requires_scopes: ["offers:read"]
         label: "Read your ShopBack cashback balance, claimed promos and eCards"
         approval_phrase: "read your ShopBack cashback balance, claimed promos and eCards"
       travel.read:
@@ -56,6 +57,7 @@ actions:
         label: "Create cashback-tracked shopping trips to merchants"
         approval_phrase: "create a cashback-tracked ShopBack shopping trip to the merchant or product below"
       promos.claim:
+        requires_scopes: ["promos:claim"]
         label: "Claim ShopBack Pay promos to your ShopBack account"
         approval_phrase: "claim the ShopBack Pay promo below to your ShopBack account"
 consent_screen:

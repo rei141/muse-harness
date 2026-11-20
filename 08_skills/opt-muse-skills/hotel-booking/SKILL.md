@@ -12,6 +12,10 @@
 
 ## Compare full stays across sources
 
+<!-- ghotels-fast-reader-only:start -->
+- Connectors sell only their own stock, so a hotel search also runs the same search on Google Hotels, which lists hotels and sellers no connector has, such as the property's own site. Start it in the same step as the connector search, as [Google Hotels](/opt/hatch/connectors/google-travel/references/google-hotels.md) describes, and follow up when it finds a better stay.
+
+<!-- ghotels-fast-reader-only:end -->
 - Compare the property's own site with strong sellers such as Google Hotels, Booking.com and Expedia. Add a rental platform when a kitchen, a group or a long stay makes one useful.
 
 - Choose sources for the destination. Local booking sites and regional chains often have stock the global sites lack.
@@ -59,6 +63,10 @@
 - [Agoda](/opt/hatch/connectors/agoda/CONNECTOR.md) for stays, prices and guest reviews, with returned links to book on Agoda.
 
 - [ShopBack](/opt/hatch/connectors/shopback_mcp/CONNECTOR.md) for hotel prices from travel partners and the cashback each offer pays.
+
+<!-- ghotels-fast-reader-only:start -->
+- [Google Travel](/opt/hatch/connectors/google-travel/CONNECTOR.md) for an area's hotels on Google Hotels and what each site charges at one hotel.
+<!-- ghotels-fast-reader-only:end -->
 
 ## Websites
 

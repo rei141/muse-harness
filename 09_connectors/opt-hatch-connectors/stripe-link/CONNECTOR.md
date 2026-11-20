@@ -26,9 +26,11 @@
 
 - Follow `wallet.list_payment_methods` for supported method types and available amounts. Keep a payment method the user already chose for this purchase if it is still listed.
 
+- A method whose `agent_payments_eligible` is `false` cannot pay, and an American Express card cannot pay a checkout that is not in US dollars or is above US$5,000. Checkout refuses those before asking for approval, so skip them when you choose a method.
+
 - For a direct checkout, follow its connector's instructions. If approval accepts an omitted payment-method ID, leave it unset unless the user already chose a method. If an ID is required, use the only usable method or the default. With several methods and no default, ask the user to choose by label. Write masked card labels like `Visa ....1234`.
 
-- With no usable payment method, call `wallet.add_payment_method`, send its `next_action.markdown` unchanged and say it opens Link's page for adding a card, then end the message. Link adds cards only on that page; a card the user sends in chat is not added to Link.
+- With no usable payment method, call `wallet.add_payment_method`, send its `next_action.markdown` unchanged and say it opens Link's page for adding a card. Nothing tells Muse when a card is added, so ask the user to say when it is, then end the message. Link adds cards only on that page; a card the user sends in chat is not added to Link.
 
 - Before asking for a missing name, email address or phone number, call `wallet.get_user_info`. For a missing delivery address, call `wallet.list_shipping_addresses` and use the only or default address, and never use these values to sign in to a merchant.
 
@@ -69,6 +71,8 @@
 - When the action's resolution is `auto_resume`, continue the same checkout after the user reports finishing the step, rechecking it before paying.
 
 - When the resolution is `create_new_spend_request` or `create_new_spend_request_after_completion`, explain that the unusable request is closed and its replacement needs a fresh approval. After the user reports finishing the step, confirm their payment choice before continuing the same checkout. An unknown resolution does not authorize a retry.
+
+- A UCP checkout reports this step as `error_code: link_requires_action` and names the resolution `auto_resume` or `replacement_required`, or leaves it out. For that result, follow the UCP docs in place of the two resolution rules above.
 
 - Replacing an approval with a different card first cancels the earlier one, and that cancellation is final once sent. If the earlier request already succeeded, it counts as paid and cannot be replaced.
 

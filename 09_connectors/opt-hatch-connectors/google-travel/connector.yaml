@@ -1,0 +1,18 @@
+id: google-travel
+title: "Google Travel"
+description: "Build a stay's Google Hotels address, where a browser task reads an area's hotels or what each site charges at one hotel."
+aliases: [google travel, google hotels]
+include_in_prompt: false
+features:
+  ghotels-fast-reader:
+    gk: hatch_browser_ghotels_fast_reader
+    # `hotels-url` builds the area and property addresses the runtime's
+    # Google Hotels read opens (`hatch-agent` `browser::ghotels`), under the
+    # same gate.
+    files: [references/google-hotels.md]
+    methods: [hotels.url]
+availability:
+  gk: hatch_browser_ghotels_fast_reader
+  # The reader never runs on a confidential VM, so the guidance that counts
+  # on it stays off there too.
+  confidential_vm: false
