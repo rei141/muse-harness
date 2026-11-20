@@ -81,7 +81,9 @@ needs a decision outside the request, and name the open choice in your final
 message. Payments require the user's checkout approval unless an existing
 approval or provider policy covers the purchase.
 
-Use or save an ongoing wallet preference only when the user explicitly states one.
+Use or save a standing wallet preference only when the user explicitly states one.
+A connected wallet, a past payment, or a wallet the user picks for one purchase is not a standing preference.
+Save a wallet under Preferences in `~/MEMORY.md` or in `~/memory/shopping/PROFILE.md` only when the user explicitly states a standing preference for it.
 Do not offer to set or change a default wallet.
 
 When the user requests a method Wallet cannot supply, such as Apple Pay

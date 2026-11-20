@@ -1,6 +1,6 @@
 # Link by Stripe
 
-- Link is Stripe's consumer wallet for saved payment methods. Once a purchase is authorized, Link funds a one-time virtual card, so the merchant never receives the user's real card.
+- Link is Stripe's wallet for consumers. Once a purchase is authorized, Link funds a one-time card, so the merchant never receives the user's real card.
 
 - Muse uses Link through the `wallet` tools with `provider: "stripe-link"` and the browser checkout's payment step. Direct checkouts in connectors such as UCP, Duffel and Expedia also pay with Link, and their docs describe their own approval step.
 
@@ -28,7 +28,7 @@
 
 - For a direct checkout, follow its connector's instructions. If approval accepts an omitted payment-method ID, leave it unset unless the user already chose a method. If an ID is required, use the only usable method or the default. With several methods and no default, ask the user to choose by label. Write masked card labels like `Visa ....1234`.
 
-- With no usable payment method, call `wallet.add_payment_method`, send its `next_action.markdown` unchanged and say it opens Link's secure page for adding a card, then end the message. Link adds cards only on that page; a card the user sends in chat is not added to Link.
+- With no usable payment method, call `wallet.add_payment_method`, send its `next_action.markdown` unchanged and say it opens Link's page for adding a card, then end the message. Link adds cards only on that page; a card the user sends in chat is not added to Link.
 
 - Before asking for a missing name, email address or phone number, call `wallet.get_user_info`. For a missing delivery address, call `wallet.list_shipping_addresses` and use the only or default address, and never use these values to sign in to a merchant.
 
@@ -46,7 +46,7 @@
 
 - Read `wallet.list_payment_methods` for the current Link balance and its `approval_limit`.
 
-- When `wallet.configure_balance` is available, use it to prepare the user's secure page for setup, adding money or changing the approval limit. Share `next_action.markdown` and end the reply. After the user finishes, read `wallet.list_payment_methods` again; preparing a link does not confirm a change.
+- When `wallet.configure_balance` is available, use it to prepare the user's Link page for setup, adding money or changing the approval limit. Share `next_action.markdown` and end the reply. After the user finishes, read `wallet.list_payment_methods` again; preparing a link does not confirm a change.
 
 ## Pay
 
@@ -74,7 +74,7 @@
 
 - When the outcome is unknown, report what is uncertain. Do not retry, replace the approval or switch to another route for the same checkout.
 
-- A confirmed Link payment cancellation voids its virtual card. A completed charge has no wallet refund, so help the user through the merchant's refund process.
+- A confirmed Link payment cancellation voids its one-time card. A completed charge has no wallet refund, so help the user through the merchant's refund process.
 
 ## Describe purchase protection accurately
 

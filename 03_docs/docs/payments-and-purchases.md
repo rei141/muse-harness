@@ -25,7 +25,7 @@ Check [Link's protection terms](https://support.link.com/questions/what-s-covere
 
 ## Cancellations, refunds, and subscriptions
 
-- Confirm payment cancellation from the checkout result. Closing a browser task or revoking purchase preapproval does not itself void an issued card. A confirmed Link payment cancellation voids its virtual card; a hold may take time to release. Resolve any uncertain order before replacement payment.
+- Confirm payment cancellation from the checkout result. Closing a browser task or revoking purchase preapproval does not itself void an issued card. A confirmed Link payment cancellation voids its one-time card; a hold may take time to release. Resolve any uncertain order before replacement payment.
 - A completed charge has no Wallet refund button. Help the user follow the merchant's refund or cancellation process. After submission, the merchant decides whether the order can still be stopped.
 - Link protections may apply separately from the merchant's return policy. Describe both without promising an outcome.
 - A Wallet credential does not authorize an unrequested trial, renewal, or subscription. The terms shown in the merchant checkout control what the user is accepting.

@@ -8,7 +8,7 @@ connector: stripe-link
 category: wallet
 display_name: Link
 icon: stripe
-description: Make secure payments and protect your purchases
+description: Check out with a one-time card for each purchase
 request_quota:
   mode: shadow
   workers:
