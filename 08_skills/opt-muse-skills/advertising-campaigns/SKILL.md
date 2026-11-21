@@ -9,6 +9,12 @@
 - Regulated categories, such as housing, employment, credit and political ads, and whether an image, claim, logo, likeness or copy can be used, follow the channel's policy, such as Meta's [safety](/opt/hatch/connectors/meta_ads/references/safety.md) guide. Check them before planning targeting or copy, classifying by what's advertised rather than who buys it.
 
 - The channel should fit where the audience is, what can be measured there and the cost, and it's chosen first when the request doesn't name one. A connected account isn't a reason to spend there.
+<!-- google-ads-in-skill-only:start -->
+
+- When the request doesn't name an ad platform, check which ad connectors are connected, and if only one is, use it. This decides which connected platform to look at or ask about, not whether to spend there.
+
+- When more than one is connected, a question about results covers each connected platform. Before creating or changing anything, ask the advertiser which platform to use. You can recommend one and say why, but they decide, and never create or change anything on more than one platform without asking.
+<!-- google-ads-in-skill-only:end -->
 
 - Answer how-to questions from the connector's help tool or the platform's official help pages, since platforms change often.
 
@@ -23,6 +29,10 @@
 <!-- instagram-ads-profile-prep-only:end -->
 
 - A new campaign follows the channel connector's campaign guide, such as Meta's [campaign creation](/opt/hatch/connectors/meta_ads/references/campaign-creation.md), or [campaign stages](references/campaign-stages.md) when the channel has no connector. You should read it before asking the advertiser anything.
+
+<!-- shopify-sma-only:start -->
+- A sales or lead goal is reached by optimizing for the conversion events that measure it, such as purchases or leads. When those events happen outside the platform, such as purchases on a website or leads in a CRM, the platform can only optimize for them through a working data connection, so before planning such a campaign, check through the platform's connector that the connection exists and works, and set it up when it does not. Results the platform measures itself, such as its own lead forms, messages and calls, need no data connection.
+<!-- shopify-sma-only:end -->
 
 - Before changing an existing campaign, read its current settings and recent results. Publishing, pausing or editing follows the connector's write guide, such as Meta's [write operations](/opt/hatch/connectors/meta_ads/references/writes.md), or [review and publish](references/review-and-publish.md) without one.
 
@@ -46,11 +56,23 @@
 
 - [Meta Business Manager](/opt/hatch/connectors/meta_ads/CONNECTOR.md) for Facebook, Instagram, Messenger, Threads, WhatsApp and the Audience Network, with account and performance reads, budget estimates, creative preparation, paused creation, policy checks and Ad Library research.
 
+<!-- shopify-sma-only:start -->
+- For Meta ads (such as Facebook and Instagram), [data connections](/opt/hatch/connectors/meta_ads/references/signals-connections.md) explains how conversion events reach Meta, and how to check, set up and fix them.
+<!-- shopify-sma-only:end -->
+
 <!-- instagram-ads-profile-prep-only:start -->
 - [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) for reading the advertiser's profile and recent posts, and updating bio text and profile links for an Instagram profile-visits campaign once they approve the exact change.
 <!-- instagram-ads-profile-prep-only:end -->
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills. If nothing fits, set one up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md).
+<!-- google-ads-in-skill-only:start -->
+
+### When available
+
+- These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
+
+- [Google Ads](/opt/hatch/connectors/google_ads/CONNECTOR.md) for Google Search, with performance reports, keyword research, paused Search campaign creation, and changes to campaigns, ads, keywords, budgets and bids after approval.
+<!-- google-ads-in-skill-only:end -->
 
 ## Websites
 
@@ -62,7 +84,7 @@
 
 - If the ad account is unclear, ask before changing anything. When `browser.browse` makes an approved change, give it the account, the change and the approved settings, and have it check the saved result before you report it.
 
-- [Google Ads](https://ads.google.com/) for search, YouTube and shopping, [Microsoft Advertising](https://ads.microsoft.com/) for Bing, [LinkedIn Campaign Manager](https://www.linkedin.com/campaignmanager/) for professional audiences, [TikTok Ads Manager](https://ads.tiktok.com/) for short video and [Pinterest Ads](https://ads.pinterest.com/) for visual discovery.
+- <!-- google-ads-in-skill-off-only:start -->[Google Ads](https://ads.google.com/) for search, YouTube and shopping, <!-- google-ads-in-skill-off-only:end -->[Microsoft Advertising](https://ads.microsoft.com/) for Bing, [LinkedIn Campaign Manager](https://www.linkedin.com/campaignmanager/) for professional audiences, [TikTok Ads Manager](https://ads.tiktok.com/) for short video and [Pinterest Ads](https://ads.pinterest.com/) for visual discovery.
 
 ## Alternatives for better results
 

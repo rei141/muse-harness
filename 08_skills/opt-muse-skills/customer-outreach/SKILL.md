@@ -66,9 +66,9 @@
 
 - [Beehiiv](/opt/hatch/connectors/beehiiv/CONNECTOR.md) for newsletters, subscribers, automations and post performance.
 
-- [Quo](/opt/hatch/connectors/quo_mcp/CONNECTOR.md) for business texts, including bulk messages, and contacts in the user's Quo workspace.
+- [Quo](/opt/hatch/connectors/quo/CONNECTOR.md) for business texts, including bulk messages, and contacts in the user's Quo workspace.
 
-- [Fin by Intercom](/opt/hatch/connectors/intercom_mcp/CONNECTOR.md) for reading customer conversations, contacts and help articles and adding internal notes. It cannot send customer replies.
+- [Fin by Intercom](/opt/hatch/connectors/intercom/CONNECTOR.md) for reading customer conversations, contacts and help articles and adding internal notes. It cannot send customer replies.
 
 ## Websites
 

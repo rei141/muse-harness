@@ -4,6 +4,13 @@ description: "Search Agoda for hotels and other places to stay, flights, tours, 
 aliases: [agoda]
 include_in_prompt: false
 require_auth: false
+features:
+  agoda-hotel-cards:
+    gk: hatch_agoda_hotel_cards
+    # Native hotel cards from a saved `agoda search` file, with their details,
+    # Book and attribution. The runtime checks the gate when it builds, reads
+    # or books a card, and adds the card fields to the file itself. `agoda
+    # search` checks it only to keep room photos for card details.
 availability:
   gk: hatch_connector_agoda_enabled
   confidential_vm: false

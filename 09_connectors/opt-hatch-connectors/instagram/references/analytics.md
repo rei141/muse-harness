@@ -38,6 +38,20 @@
 
 - `--username` can repeat, up to 10 handles per call. Put the accounts being compared in one call so they share one window.
 
+## Discover competitors
+
+```sh
+/opt/hatch/bin/instagram-cli analytics-competitors --account-id <user_own_fbid>
+```
+
+- `analytics-competitors` finds accounts similar to the selected owned account, closest first. Set `--account-type`, `--country` and `--limit` from the user's requested criteria and count.
+
+- `--account-type` accepts `business` or `creator` and can be repeated; omit it to include both. `--country` accepts two-letter country codes and can be repeated.
+
+- The returned `competitors[]` are discovery candidates. Similarity order is not a performance ranking.
+
+- `{success: false, error: {code, retryable}}` is a failed lookup. Report it as unavailable. An access or eligibility error does not mean there were no candidates.
+
 ## Owned media results
 
 - The media **Viewers** key is `instagram_organic_media_content_meta_viewer_count`. Follow [Audience metric selection](account-insights-metrics.md#audience-metric-selection) for the legacy publication cutoff, labels and availability.

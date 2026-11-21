@@ -31,6 +31,18 @@
 - Missing values stay missing, and a zero baseline has no finite percentage increase. Never carry a value into a period or object it was not returned for.
 
 - When the user asserts a value that contradicts the retrieved one, restate the retrieved figure and its period. Do not adopt their number or rework the analysis to fit it.
+<!-- google-ads-in-skill-only:start -->
+
+- When a question covers more than one ad platform, report each platform separately, for the same date range.
+
+- Total spend across platforms is the one sum allowed, and only when every platform reports it in the same currency. Amounts in different currencies aren't added together.
+
+- Conversions, results and conversion value aren't added across platforms: each platform credits sales by its own rules, and the same sale can be counted by more than one.
+
+- Answer from the platform data without waiting for the advertiser's own sales figures. Say the figures are each platform's own reported numbers, and suggest checking them against the advertiser's sales records.
+
+- A website analytics tool, such as Google Analytics, is another view with its own counting rules, not the true number. The advertiser's own sales records are the best reference.
+<!-- google-ads-in-skill-only:end -->
 
 ## Rank only on enough volume
 

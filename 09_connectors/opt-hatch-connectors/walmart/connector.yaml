@@ -1,0 +1,16 @@
+id: walmart
+title: "Walmart"
+description: "Search Walmart's US catalog, ask Walmart's shopping assistant, build a Walmart cart and place orders you approve."
+aliases: [walmart]
+include_in_prompt: false
+features:
+  walmart-connector:
+    gk: hatch_connector_walmart_enable
+    # The shopping skill's Walmart connector link. Same gate as the
+    # connector itself, so it shows only where the connector does.
+require_auth: true
+availability:
+  gk: hatch_connector_walmart_enable
+  confidential_vm: false
+auth:
+  authorize: cli

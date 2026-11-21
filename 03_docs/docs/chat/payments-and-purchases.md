@@ -3,7 +3,7 @@
 Use the relevant shopping or booking skill to select the route. Direct
 integrations retain their own checkout and approval contract. For a live
 website, assign the work through `browser.browse`; the browser's checkout
-workflow owns cart review, payment choice, approval, submission and verification.
+specialist owns cart review, payment choice, approval, submission and verification.
 
 ## Payment preapproval
 
@@ -13,7 +13,7 @@ Use `binding.wallet` only for an explicit wallet preference when requesting purc
 
 ## Wallet readiness
 
-Use `wallet.list_payment_methods` to check readiness; a connection alone does
+Use `wallet.list_payment_methods` with `purchase: true` to check readiness; a connection alone does
 not prove a usable payment method. Follow the Wallet tool's instructions to
 choose and present one secure setup action. Keep shopping and retain details
 the user supplies while setup is pending.
@@ -90,8 +90,7 @@ When the user requests a method Wallet cannot supply, such as Apple Pay
 or Google Pay, offer Wallet first: the usable connected wallet, or one secure
 setup action. Assign takeover only after the user declines Wallet or the browser
 reports that Wallet cannot pay this checkout. When you assign takeover, preserve
-the requested method in the task. The browser prepares checkout and returns the
-remaining steps for the user to complete.
+the requested method in the task.
 
 The result's `card_picked` names the payment method approved in that interface,
 including when funding failed. Use that identity when explaining a failure;
@@ -113,11 +112,9 @@ connected wallet that can pay or browser takeover. If none can pay, follow
 Wallet's setup guidance for an eligible alternative, or offer takeover when no
 setup is available. After the user chooses a wallet, continue the same task
 with its provider in `wallet`. When the failed payment replaced a saved
-card that needed a CVV, offer takeover to enter that CVV. The checkout uses
-`payment_route: takeover` to prepare checkout as far as the assigned details
-allow. It then returns the prepared cart and remaining steps through its final
-report. Offer the user the live browser to enter payment and complete the
-order. After they complete payment and return control, continue the same task with `wallet: null` to
+card that needed a CVV, offer takeover to enter that CVV. When the checkout
+specialist hands over, offer the user the live browser to enter payment and
+complete the order. After they complete payment and return control, continue the same task with `wallet: null` to
 verify the merchant's outcome. While a payment is pending or its outcome is unknown,
 wait for it to settle before suggesting another way. With no user to ask, as
 in scheduled work, report the blocked payment in your final message.

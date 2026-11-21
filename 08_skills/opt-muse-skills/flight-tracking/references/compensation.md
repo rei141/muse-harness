@@ -19,7 +19,7 @@
 
 - Take the legs, local departure dates, booked arrival time and traveler count from the trip's `flight.json` when Muse tracked it, and otherwise from the booking mail.
 
-- Run the [FlightAware](/opt/hatch/connectors/flightaware/CONNECTOR.md) `compensation check` with each booked leg as `IDENT@YYYY-MM-DD:AAA-BBB`: its flight number, local departure date and airports. One flight number can fly several sectors in a day, and the airports pick the traveler's. Add `--booked-departure` and `--booked-arrival` with the ticket's times when they differ from the current schedule, and `--passengers` with the travelers on the booking.
+- Run the [FlightAware](/opt/hatch/connectors/flightaware/CONNECTOR.md) `compensation check` with each booked leg as `IDENT@YYYY-MM-DD:AAA-BBB`: its flight number, local departure date and airports. One flight number can fly several sectors in a day, and the airports pick the traveler's. Add `--booked-departure` and `--booked-arrival` with the ticket's times when they differ from the current schedule, each as the local time at its airport with the date, such as `2026-03-14T18:05`, and `--passengers` with the travelers on the booking.
 
 - When a cancellation, a missed connection or a rebooking changed the flights the traveler took, add `--flown` for every leg they took, in order, including the booked legs they still flew. The check reads from that list which booked flights they were on.
 

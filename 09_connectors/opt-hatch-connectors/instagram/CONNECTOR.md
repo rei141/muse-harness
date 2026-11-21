@@ -105,6 +105,12 @@
 
 - Follow [Social Content Performance](/opt/muse/skills/social-content-performance/SKILL.md) for analysis across the user's own accounts. For other accounts, find Social Competitor Analysis with `muse.skill_search`; if unavailable, use only their public profile, posts and analytics data, and name unavailable comparisons.
 
+## Creator Guidance
+
+- For general advice on growing an Instagram account or improving its content, retrieve [Creator Best Practices](references/read-results.md#creator-best-practices). For guidance on reviewing organic account and post performance and deciding what to improve, retrieve [Post Coach](references/read-results.md#post-coach).
+
+- For finding accounts similar to the user's linked Instagram account, use [competitor discovery](references/analytics.md#discover-competitors). For potential Creator Marketplace partnerships, use [Creator Marketplace discovery](references/discover-creators.md).
+
 ## Read content
 
 - [Read commands](references/read-results.md) lists every read with its flags, examples, result fields and cursor. Check it before using a command for the first time in a task.

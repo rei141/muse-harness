@@ -187,3 +187,25 @@
 - Reads outside `posts`, `feed` and `post` return Instagram's own decoded JSON. Present the meaningful content, such as names, text, media, links and captions.
 
 - For a linked post or reel, use [content questions](content-questions.md). For account totals, use [account insight metrics](account-insights-metrics.md), and for analytics commands, use [analytics](analytics.md).
+
+## Creator Best Practices and Post Coach
+
+- Honor the guide the user requests, and summarize the parts that answer the question, with attribution to its source. These guides provide guidance, not measurements of the selected account's performance.
+
+- When `available` is false, the requested guide is unavailable.
+
+### Creator Best Practices
+
+```sh
+/opt/hatch/bin/instagram-cli creator-best-practices --account-id <user_own_fbid>
+```
+
+- `creator-best-practices` returns Instagram's Professional Dashboard guidance in `topics[]`, with tip text in `topics[].best_practices[].text` and official video links in `topics[].videos[].url`.
+
+### Post Coach
+
+```sh
+/opt/hatch/bin/instagram-cli post-coach --account-id <user_own_fbid>
+```
+
+- `post-coach` returns a versioned Post Coach guide for feed posts, Reels, Stories, and Live video in `summary` and `text`, with its version in `version`. The `text` is written for Meta's business assistant and may refer to its internal tools and display components.

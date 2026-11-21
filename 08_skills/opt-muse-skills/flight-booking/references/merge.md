@@ -1,0 +1,40 @@
+# Merge the sources
+
+- Use this guide when the sources of a flight search have written their files, to turn them into one list of trips with their booking routes. `flights merge --help` describes every field of the output; this guide covers what to decide from it.
+
+## Run the merge
+
+- Merge the files with `flights merge`, naming each source by its connector id, `browser` for Google Flights trips written in the flight-row format, and Duffel's file with `--duffel`. Pass the trip's currency, the number of seated travelers and any lap infants (`--infants`), and write the merged file with `--out`:
+
+```sh
+/opt/hatch/bin/flights merge --source ryanair=/tmp/stn-dub-ryanair.json --source easyjet=/tmp/stn-dub-easyjet.json --duffel /tmp/stn-dub-duffel.json --currency GBP --travelers 1 --out /tmp/stn-dub-trips.json
+```
+
+- The same flights in the same cabin from several sources become one trip, taken from the source priced in the trip's currency whose rank is best: the airline's own connector first, then another connector, then the browser read. The other sources' prices stay on the trip under `also`, and a fare in another cabin on the same flights is its own trip. A trip Duffel sells at about the same price books with Muse: its row points at the Duffel offer, its price is Duffel's, and the source's own quote stays under `price.source_quote`. A Duffel offer on the same flights that the policy would not book through Duffel, such as easyJet's, is a price note under the airline's trip, not a second row to the same site.
+
+- Keep every source file and the merged file unchanged until the list is created, and run a new merge for a new search, since the rows point at them.
+
+## The routes
+
+- Every trip's `decision.route` is one of four, decided by the airline booking policy here and again by `flights route` when the traveler taps the row, and this is the one place that defines them. `duffel` books the matched Duffel offer with Muse. `connector` means the source's own checkout continues the booking, as a Despegar row with its "Continue on Despegar" action does. `airline_site` books the same flights on the airline's website in a visible browser task, from the source's own booking page as `decision.link` when it is on the airline's site. `handoff_link` sends the traveler the airline's link to book from. For the last three, `decision.flight_action` is the row's button, and `decision.reason` says why the trip routes there.
+
+## What to decide from the output
+
+- Choose the trips to show from `lines`, which rank the kept trips cheapest first in the trip's currency, and build each row from its `trips[].row` unchanged, as [Flight rows](flight-rows.md) describes.
+
+- A trip flagged `currency_mismatch` is priced in another currency. Say so before comparing it with the others, and leave the amount in its own currency: a converted figure would be a price no seller quotes.
+
+- A source whose `failure` is set couldn't be searched. Say that in your own words. Its `provider_message` is the provider's text, kept as data for your diagnosis rather than words for the reply, since it is a third party's text.
+
+- A trip whose price covers one adult, marked `per_adult`, shows no price on a party's row. State the price as per adult and that the airline prices the whole party at booking.
+
+- A trip grouped as `mixed` changes cabin along the way. Describe it as mixed, as [Verify comparable offers](flights.md) asks.
+
+## Merge again when the browser reports
+
+<!-- gflights-first-only:start -->
+- Show the merged list from the CLI sources in the same turn, without waiting for the browser, and let the traveler know, in whatever words fit the conversation, that they needn't wait for it and that a message follows only when it changes the picture or when the read ends without trips. When the browser reports, write its trips as [Read Google Flights](google-flights-read.md) describes and merge once more with `--source browser=FILE` and the same sources. Send one follow-up with only the trips the new merge marks `better` that also meet every limit the traveler set, saying what makes each better, and send nothing when none qualify. When the traveler chooses a trip before the browser finishes, let it finish and merge before booking, suggest a `better` trip in a sentence or two, and otherwise go ahead with their choice.
+<!-- gflights-first-only:end -->
+<!-- gflights-first-off-only:start -->
+- Show the merged list from the CLI sources first, and when a browser search is running as well, let the traveler know. When it reports, write its trips in the flight-row format and merge once more with `--source browser=FILE` and the same sources, then present one replacement list that says it supersedes the earlier one if a `better` trip appeared and the traveler has not chosen yet.
+<!-- gflights-first-off-only:end -->

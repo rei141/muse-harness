@@ -34,9 +34,9 @@
 
 - These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
 
-- [DeepL](/opt/hatch/connectors/deepl_mcp/CONNECTOR.md) for translating text and documents with the user's glossaries and style rules.
+- [DeepL](/opt/hatch/connectors/deepl/CONNECTOR.md) for translating text and documents with the user's glossaries and style rules.
 
-- [HeyGen](/opt/hatch/connectors/heygen_mcp/CONNECTOR.md) for translating a video with lip-synced speech.
+- [HeyGen](/opt/hatch/connectors/heygen/CONNECTOR.md) for translating a video with lip-synced speech.
 
 ## Websites
 

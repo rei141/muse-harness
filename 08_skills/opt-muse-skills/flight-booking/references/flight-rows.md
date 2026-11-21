@@ -2,6 +2,10 @@
 
 - Use this guide when creating flight rows with `widget.create_list_widget`. The tool's description defines the row and list fields; this covers filling them so each row matches a bookable offer.
 
+## Rows from a merged list
+
+- `flights merge` writes each kept trip's finished row under `trips[].row`. A trip that books with Muse, and Duffel's own trips, point at the Duffel offer in Duffel's file, and every other trip points at the merged file. A row carries the policy's `flight_action` unless it books with Muse. Pass those rows unchanged, and leave `more_flights` out for a merged list: the merged file's other trips are not finished rows, so a See all view built from its pointers would lose their actions and offer them as bookable with Muse.
+
 ## Rows from a search file
 
 - Save the search output unchanged to a temporary file and pass its path in `data.flight_details_file`, with the `data.json_pointer` the connector gives for each chosen offer, such as "/offers/0". A rewritten or trimmed offer may not match what the provider sells, and copying offers into the tool arguments makes the call large, so leave the file's flight objects as they are. Use a different pointer for each row, and omit it when the whole file is one flight object.
@@ -26,11 +30,6 @@
 
 ## The row's action
 
-<!-- gflights-first-off-only:start -->
-- A row offers `Book with Muse` unless the list sets a `flight_action`, such as the planning action in [flight comparison](flights.md). Either way the runtime appends the exact itinerary and total to the reply, and the offer id stays the private checkout mapping. Creating a row doesn't submit it or authorize a purchase.
-<!-- gflights-first-off-only:end -->
-<!-- gflights-first-only:start -->
-- A row offers `Book with Muse` unless it or the list sets a `flight_action`, such as the planning action in [flight comparison](flights.md) or a route's "Open on united.com". A row's own action replaces the list's for that row. Either way the runtime appends the exact itinerary and total to the reply, and the offer id stays the private checkout mapping. Creating a row doesn't submit it or authorize a purchase.
+- A row offers `Book with Muse` unless it or the list sets a `flight_action`, such as the planning action in [flight comparison](flights.md) or a route's "Book on ryanair.com". A row's own action replaces the list's for that row. Either way the runtime appends the exact itinerary and total to the reply, and the offer id stays the private checkout mapping. Creating a row doesn't submit it or authorize a purchase.
 
-- Rows from a Google Flights search point at its unchanged file, like a connector's. `duffel route` writes each finished row, with its action, so use those rows as they are.
-<!-- gflights-first-only:end -->
+- Rows from a Google Flights search point at its unchanged file, like a connector's. `flights merge` writes each finished row, with its action, so use those rows as they are.

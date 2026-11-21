@@ -68,6 +68,10 @@
 - [Google Travel](/opt/hatch/connectors/google-travel/CONNECTOR.md) for an area's hotels on Google Hotels and what each site charges at one hotel.
 <!-- ghotels-fast-reader-only:end -->
 
+<!-- duffel-stays-only:start -->
+- [Duffel](/opt/hatch/connectors/duffel/CONNECTOR.md) for hotel search, room rates and in-chat booking of pay-now and pay-at-hotel rates.
+<!-- duffel-stays-only:end -->
+
 ## Websites
 
 - Check rates with `browser.browse` on the property's own site and on sellers that no available connector covers. Carry the exact dates, rooms with their occupants and children's ages, the room type and the cancellation terms, and ask for the full total and payment timing.

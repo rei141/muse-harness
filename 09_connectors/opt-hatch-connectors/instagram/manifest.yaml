@@ -55,6 +55,10 @@ cli_subcommands:
   - "analytics-top-post"
   - "analytics-follower-count-delta"
   - "analytics-metric-cards"
+  - "analytics-competitors"
+  - "creator-best-practices"
+  - "post-coach"
+  - "creator-marketplace-discover"
   - "current-interests"
   - "update-interests"
   - "post-feed"
@@ -364,6 +368,9 @@ commands:
   account-search: content.read
   location-search: content.read
   media-understanding: content.read
+  creator-best-practices: content.read
+  post-coach: content.read
+  creator-marketplace-discover: content.read
   followers: interactions.read
   following: interactions.read
   close-friends: interactions.read
@@ -380,6 +387,7 @@ commands:
   analytics-top-post: analytics.read
   analytics-follower-count-delta: analytics.read
   analytics-metric-cards: analytics.read
+  analytics-competitors: analytics.read
   current-interests: algorithm.read
   update-interests: algorithm.update
   post-feed: content.publish

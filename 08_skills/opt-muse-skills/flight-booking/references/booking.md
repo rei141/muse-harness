@@ -4,7 +4,12 @@
 
 ## Loyalty numbers, credits and points
 
+<!-- traveler-profiles-off-only:start -->
 - Status and mileage earning come from each traveler's loyalty number on the booking, wherever it is bought: in `loyalty_programme_accounts` on a Duffel booking, asked for with the traveler details under the conditions in Duffel's booking guide, or by booking signed in on the airline's website, as [browser booking](/opt/muse/assets/booking/references/browser-booking.md) describes. A traveler without the number at hand still books.
+<!-- traveler-profiles-off-only:end -->
+<!-- traveler-profiles-only:start -->
+- Status and mileage earning come from each traveler's loyalty number on the booking, wherever it is bought: on a Duffel booking from the loyalty accounts in the traveler's saved details, which the user adds in their secure traveler card under the conditions in Duffel's booking guide, or by booking signed in on the airline's website, as [browser booking](/opt/muse/assets/booking/references/browser-booking.md) describes. A traveler without the number at hand still books.
+<!-- traveler-profiles-only:end -->
 
 - Credits and certificates the traveler holds are money, and member fares are cash prices: offer a known, unexpired one that applies to the chosen flight's airline with the chosen trip. Using it runs on the airline's website with the traveler's consent, as checkout describes.
 
@@ -18,12 +23,15 @@
 
 ## Choose where to buy
 
-<!-- gflights-first-only:start -->
-- Before booking a flight from a Google Flights search, route it again with `duffel route --search FILE --offer POINTER`, adding `--duffel FILE` when Duffel ran and `--prefer airline_site` when the traveler pays with points, and follow its `decision` and `instructions` for where to book, as Duffel's [Google Flights](/opt/hatch/connectors/duffel/references/google-flights.md) guide describes. An "Add to plan" tap adds the flight to the plan instead. A handed-off trip stays open until the traveler says they booked it.
-<!-- gflights-first-only:end -->
+- Before booking a trip from a merged list, route it again with `/opt/hatch/bin/flights route --trips MERGED_FILE --offer POINTER`. Add `--prefer airline_site` when the traveler pays with points, credits or a certificate, `--device-browser` when the browser status lists a device browser for this message, and `--duffel FILE` with the file of a `duffel_recheck` search the merge suggested. Follow its `decision`, whose four routes [Merge the sources](merge.md) defines: `duffel` books the matched Duffel offer through Duffel's booking guide, `connector` continues on the source as its docs describe, `airline_site` books the same flights on the airline's website in a visible browser task from `decision.link` when there is one, such as the fare's own booking page from Ryanair or easyJet, and `handoff_link` sends the traveler the link with what to pick there, and the booking stays open until they say they booked it. `decision.instructions` are for you, and `decision.traveler_note` gives the facts to tell the traveler about where they book, in your own words.
+
+- A Despegar row with its "Continue on Despegar" action routes as `connector`, so follow Despegar's docs for the continuation. A Despegar trip without one routes to its airline's site, not to a Despegar page Muse made up, since Despegar gives no other continuation.
+
 - Book through the connector that sells the chosen itinerary, as its docs describe.
 
 - Book on the airline's website instead when the traveler pays with miles, points, credits or a certificate, when the airline's own fare is meaningfully better, or when no connector can sell the trip. That runs in a visible browser task with [browser booking](/opt/muse/assets/booking/references/browser-booking.md), since sign-in and payment need the user.
+
+- When the browser task books the flight, say in its assignment why the airline's site rather than a connector: miles, points, credits or a certificate; a better airline fare; available flight connectors do not sell the chosen trip; no flight booking connector is available; a connector booking that failed; or the user asked for the airline's site.
 
 - Google Flights sells nothing. A price it shows is a lead until a connector or the airline reproduces it.
 

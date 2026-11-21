@@ -144,7 +144,7 @@ catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
 - Preview products while keeping their IDs and leaving out image URLs:
 
 ```text
-jq -r '.products[0:20][] | [.product_id, .brand, .name, (.sale_price // .price), .seller_type, .seller_quality, .rating, .size] | @tsv' "$catalog_results"
+jq -r '.products[0:20][] | [.product_id, .brand, .name, (.sale_price // .price), .seller_type, .seller_quality, .rating, .size, .pdp_coupon.coupon_code] | @tsv' "$catalog_results"
 ```
 
 - Check every result against each firm requirement before selecting it, because `--prefer-brand` and `--domain` can backfill with others. For example, keep only one seller's products at or under 100.00:
@@ -167,7 +167,7 @@ jq -r '
 - Preview products while keeping their IDs and leaving out image URLs:
 
 ```text
-jq -r '.products[0:20][] | [.product_id, .brand, .name, (.sale_price // .price), .seller_type, .seller_quality, .rating, .size] | @tsv' "$catalog_results"
+jq -r '.products[0:20][] | [.product_id, .brand, .name, (.sale_price // .price), .seller_type, .seller_quality, .rating, .size, .pdp_coupon.coupon_code] | @tsv' "$catalog_results"
 ```
 
 - Check every result against each firm requirement before selecting it, because `--prefer-brand` and `--domain` can backfill with others. For example, keep only one seller's products at or under 100.00:

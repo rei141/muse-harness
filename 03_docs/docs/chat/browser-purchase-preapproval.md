@@ -35,16 +35,21 @@ the user delegated in `delegated_choices`. Use empty arrays when there are no
 additional requirements or delegated choices. Use `shipping_address_ref` for
 an established saved address; omit it when no delivery address is needed.
 For a bill or fee, describe the payment in `items` with quantity 1 and state
-that no delivery applies in `shipping`.
+that no delivery applies in `shipping`. When the user chose no shipping speed,
+`shipping` is the cheapest option.
 
-The card shows `intent` and the total cap. A scheduled purchase's card also shows
-how long the approval lasts. Summarize the items, variants,
-quantities, delivery destination, seller restrictions, material constraints, and
-delegated choices in `intent`. Keep this summary consistent with the complete
-terms in the detailed fields.
+The card shows `intent` and the max total. A scheduled purchase's card also shows
+how long the approval lasts.
+`intent` describes the purchase in one or two short sentences that start with
+"Buy" or its translation. It names the item with its variant and quantity, and
+leaves out shipping and the max total. A scheduled purchase's `intent` also
+states its buying condition and timing. The detailed fields hold shipping,
+sellers, payment, and delegated choices.
 Approval covers the full spec version and merchant charge timing within those terms.
 Checkout derives Link's charge cutoff from that timing without separate expiry approval.
-The cap includes tax, shipping, and fees. `decimal` is the cap in major units:
+The max total is the upper limit on the order total, including tax, shipping, and fees.
+The order is charged its checkout total, not the max total.
+`decimal` is the max total in major units:
 ASCII digits, with a `.` before exactly the currency's ISO 4217 decimal places.
 `expires_at` is the deadline to place the order, independent of the wallet card's
 charge cutoff. Write it in RFC 3339, within the next 365 days. Approval for a
@@ -55,9 +60,11 @@ the end of its buying window. When you omit it, a scheduled approval expires
 after 30 days.
 Report the expiry from the returned `spec.expires_at_ms`, which can be earlier
 than the requested `expires_at`.
-Set `purchase_id` only to renew a purchase. Use the `purchase_id` from that
-purchase's earlier `permissions.preapprove` result. Omit `purchase_id` for a new
-purchase.
+Set `purchase_id` to renew a purchase, or to request the same order again after
+a `denied` or `no_decision` outcome, including with corrected items, quantity
+or terms. Use the `purchase_id` from that purchase's earlier
+`permissions.preapprove` result. Omit `purchase_id` for a new purchase: a
+separate, new order, or a scheduled order whose cron was removed.
 
 ## Request approval
 
@@ -73,8 +80,8 @@ suited to the current conversation.
    For an ineligible preference, offer ordinary checkout approval or another
    eligible wallet. Pass just
    `provider` when the user names a wallet. For a specific card, add its exact
-   `payment_method_id` from `wallet.list_payment_methods`. Include the preference
-   in `intent`. Omit `wallet` otherwise so checkout selects payment. Do not ask
+   `payment_method_id` from `wallet.list_payment_methods`. Omit `wallet`
+   otherwise so checkout selects payment. Do not ask
    for a wallet or card choice before approval. Carry a merchant-saved card
    preference in the browser assignment. The runtime binds a specified wallet
    to the browser task.
@@ -85,15 +92,19 @@ suited to the current conversation.
 
 3. Verify the requested items, options, and current prices using merchant pages
    or connector results. Use `browser.open` for a known product URL.
-   Propose a total cap from the requested quantity's price
-   plus shipping, tax, and fees. For a price-triggered purchase, use the trigger
-   price. Use published charges or conservative estimates for unknown charges.
-   Label estimates in `intent`. Do not exceed the user's total budget.
+   Propose a max total for the requested quantity. For a price-triggered
+   purchase, base it on the trigger price. Use published charges or
+   conservative estimates for unknown charges.
+   Do not exceed the user's total budget.
    Do not prepare a cart or enter checkout to get an exact total before approval.
 
 4. Summarize the full spec in chat and ask the user to confirm or correct it.
-   Reuse an earlier chat confirmation only when it covers the same full spec.
+   A confirmation is the user's reply to a summary of the same full spec. Their
+   request alone is not one, since the spec adds terms you chose.
    Request the approval card only after that confirmation.
+   The summary calls it the max total. From the summary, the user knows the item
+   price, the max total, that the difference covers shipping, tax, and fees that
+   checkout adds, and that the order is charged its checkout total.
 
 5. For a purchase now, omit `schedule_id`. After `outcome: "approved"`, start
    checkout in this turn. For a scheduled purchase, use the setup
@@ -105,8 +116,11 @@ retrying. After a denial,
 ask whether the user wants to change something, continue, or stop unless they already gave direction after declining.
 Retry preapproval when the user asks to continue or confirms a correction.
 Confirm only the changed parts of the spec before requesting a new approval
-card. A general request to try again keeps preapproval as the route. An
-unanswered or undelivered offer of approval at checkout does not select that route.
+card. For the same order, pass the earlier result's `purchase_id` with the
+full spec, including any corrections. A separate, new order, or a scheduled
+order whose cron was removed, omits `purchase_id`. A general request
+to try again keeps preapproval as the route. An unanswered or undelivered offer
+of approval at checkout does not select that route.
 
 Use approval at checkout when the user explicitly chooses it. Otherwise,
 offer that route only after repeated technical failures prevent completing
@@ -183,7 +197,7 @@ An expired order deadline, revocation, or changed terms require fresh approval t
 Renew the approval to change a bound wallet preference.
 
 Browser questions include the saved approved terms and attempt state. Review
-the live cart against those terms, including currency and total cap. Approval
+the live cart against those terms, including currency and max total. Approval
 does not cover choices outside the spec. Payment selection follows the browser checkout instructions.
 
 To renew or change terms, return to chat confirmation and approval with the

@@ -56,11 +56,11 @@
 
 - [Otter](/opt/hatch/connectors/otter/CONNECTOR.md) for Otter conversations and transcripts.
 
-- [Circleback](/opt/hatch/connectors/circleback_mcp/CONNECTOR.md) for Circleback notes, transcripts and action items.
+- [Circleback](/opt/hatch/connectors/circleback/CONNECTOR.md) for Circleback notes, transcripts and action items.
 
-- [Speak AI](/opt/hatch/connectors/speak_ai_mcp/CONNECTOR.md) for Speak AI recordings, transcripts and analysis.
+- [Speak AI](/opt/hatch/connectors/speak_ai/CONNECTOR.md) for Speak AI recordings, transcripts and analysis.
 
-- [Read AI](/opt/hatch/connectors/readai_mcp/CONNECTOR.md) for Read AI meeting reports.
+- [Read AI](/opt/hatch/connectors/readai/CONNECTOR.md) for Read AI meeting reports.
 
 ## Websites
 

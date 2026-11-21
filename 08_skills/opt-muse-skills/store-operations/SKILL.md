@@ -52,7 +52,7 @@
 
 - [Wix](/opt/hatch/connectors/wix/CONNECTOR.md) for a store built on Wix.
 
-- [Flexport](/opt/hatch/connectors/flexport_mcp/CONNECTOR.md) for freight quotes, shipment tracking and bookings.
+- [Flexport](/opt/hatch/connectors/flexport/CONNECTOR.md) for freight quotes, shipment tracking and bookings.
 
 - [AfterShip](/opt/hatch/connectors/aftership/CONNECTOR.md) for carrier tracking of shipped orders.
 

@@ -56,7 +56,7 @@
 
 - These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
 
-- [Upload-Post](/opt/hatch/connectors/upload_post_mcp/CONNECTOR.md) for publishing and scheduling one post across several networks, including TikTok, LinkedIn and Pinterest.
+- [Upload-Post](/opt/hatch/connectors/upload_post/CONNECTOR.md) for publishing and scheduling one post across several networks, including TikTok, LinkedIn and Pinterest.
 
 - [Moltbook](/opt/hatch/connectors/moltbook/CONNECTOR.md) for posting as the user's agent on Moltbook, the social network for AI agents.
 
@@ -70,11 +70,11 @@
 
 - [Runway](/opt/hatch/connectors/runway_mcp/CONNECTOR.md) for generating and editing video, product marketing videos and localized ads.
 
-- [HeyGen](/opt/hatch/connectors/heygen_mcp/CONNECTOR.md) for presenter and avatar videos and translated versions of a video.
+- [HeyGen](/opt/hatch/connectors/heygen/CONNECTOR.md) for presenter and avatar videos and translated versions of a video.
 
 - [Krea](/opt/hatch/connectors/krea/CONNECTOR.md) for generating images and video with a choice of models.
 
-- [Magnific](/opt/hatch/connectors/magnific_mcp/CONNECTOR.md) for upscaling, resizing and cleaning up images, and for generating images and video.
+- [Magnific](/opt/hatch/connectors/magnific/CONNECTOR.md) for upscaling, resizing and cleaning up images, and for generating images and video.
 
 ## Websites
 

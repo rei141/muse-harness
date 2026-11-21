@@ -41,7 +41,7 @@
 - These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
 
 
-- [HasData](/opt/hatch/connectors/hasdata_mcp/CONNECTOR.md) for Zillow and Redfin listing data.
+- [HasData](/opt/hatch/connectors/hasdata/CONNECTOR.md) for Zillow and Redfin listing data.
 
 ## Websites
 

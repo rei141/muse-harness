@@ -54,11 +54,17 @@
 
 - In a browser checkout, the checkout agent pays through Link and handles any required payment approval. Do not use the merchant's own Link button or ask for a spend decision in chat. After a denial, follow the browser's question or final report; continuing requires the user's later direction and fresh approval.
 
-- Pending secure actions, such as a finished secure step or a replacement approval, resume automatically. Do not relay another approval question or start a replacement task.
+- A replacement approval resumes automatically. Do not relay another approval question or start a replacement task.
+
+- When a browser checkout asks you to send the user Link's bank verification link (3-D Secure), send that link unchanged and tell the user to approve the payment, for example in their banking app. The checkout continues by itself once the bank confirms; do not start another payment or browser task. Answer the question only when the user says they finished, cannot verify or want to stop. If the checkout instead ends needing the user with that link, continue the same browser task once the user says they finished.
 
 - Browser results identify the selected payment in `card_picked`, including when funding fails. Direct checkout results use `approved_card` and `payment_method_changed`. Neither selection nor successful funding proves an order was placed.
 
 - Continue the existing browser task for the same purchase, including a task that found the product. Use a new task and approval for a separate order.
+
+- When a browser checkout reports that the Link card failed the payment's verification (3-D Secure), do not offer another Link card: the merchant verifies Link's one-time card, not the saved card behind it. Offer only the ways the result lists, such as paying in the browser themselves.
+
+- When the result says Link did not enable the selected card for agent payments, ask the user to choose another card in Link or to pay another way.
 
 ## Handle provider results
 

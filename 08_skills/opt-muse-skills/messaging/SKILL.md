@@ -74,7 +74,7 @@
 
 - [WhatsApp Business](/opt/hatch/connectors/whatsapp_business/CONNECTOR.md) for the same when the user linked their WhatsApp Business account instead.
 
-- [Quo](/opt/hatch/connectors/quo_mcp/CONNECTOR.md) for texts from the user's Quo business number and its call transcripts.
+- [Quo](/opt/hatch/connectors/quo/CONNECTOR.md) for texts from the user's Quo business number and its call transcripts.
 
 ## Websites
 

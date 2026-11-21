@@ -18,65 +18,65 @@
 
 - Check loyalty status, credits and card benefits when they could change the choice, and confirm that a credit applies to the operating or marketing carrier and has not expired. A linked card shows which card the user holds, not its reward rules or a points balance. Mention a useful program and tier name once, without the membership number. Status benefits come with the loyalty number on the booking wherever it is bought, as [booking](booking.md) describes.
 
-<!-- gflights-first-off-only:start -->
-## Search available connectors first
+- Settle the trip's currency before searching: the currency the traveler named, else the currency of the country they book from. Every source gets it, and prices are compared only in it.
 
-- Confirm a flight connector is available with `muse.connector_search` before reading its docs or calling its CLI. If none is available, continue directly to the browser fallback below without a trial CLI call.
+## Plan the sources
 
-- Search an available connector that sells bookable fares before any website. Cover every airport, cabin and date the request allows in as few searches as its docs allow, and choose from the options it returns, as its docs describe.
+- Confirm the flight sources this session has with one `muse.connector_search` for flights. Choose from them for this trip, at most three connectors and one browser read:
+  - every airline connector whose airline flies the route and whose doc names its file as a `flights merge` source, such as Ryanair and easyJet on flights within Europe and from the UK, because the airline's own fares and booking pages are the freshest. An airline connector whose doc doesn't (Turkish Airlines) runs from its own doc when the user asks for it, and its results are mentioned under the list.
+  - Duffel, which sells fares from many airlines and books them natively, when it is available.
+  - one regional search connector when the trip starts in or stays within its market, such as Despegar for Mexico.
+  <!-- gflights-first-only:start -->
+  - the Google Flights read beside the connectors, whatever they are, as [Read Google Flights](google-flights-read.md) describes. It covers the airlines no connector sells and gives a second price for the same flights, without delaying the first list, since the connectors' list is shown as soon as they return and the browser's trips are merged when they arrive. Leave it out only when the traveler asked for one airline a connector sells or for an exact flight a connector returned, or when no browser is available. With Duffel, its address keeps only the airlines Duffel's list leaves to the browser, as Duffel's [Google Flights](/opt/hatch/connectors/duffel/references/google-flights.md) guide describes.
+  <!-- gflights-first-only:end -->
+  <!-- gflights-first-off-only:start -->
+  - the Google Flights read ([Read Google Flights](google-flights-read.md)) as the only list when no connector covers the trip, and beside the connectors when a carrier the user named or one that dominates the route is missing from their results, or when the user asks for a wider comparison.
+  <!-- gflights-first-off-only:end -->
+  - the airline's own site in a browser task only when the user asks for it, such as for member fares.
 
-- For a request for an exact flight, the bookable offer is one that carries that flight number. Schedule data shows a flight operates, not that it can be booked, and a different flight is a different request.
+- Skip a source that cannot cover the trip: an airline that doesn't fly the route, a regional connector for another market. Agoda and ShopBack return text leads, prices with links or cashback, rather than offers, so run them only when the user asks for them, and mention their leads under the list.
 
-- A flight search is short enough to need no todo list, and its results and picks change quickly, so they become memories only when the user asks.
+- Give every source the same trip: airports, dates, travelers with children's ages, cabin and the trip's currency where its flags take one. Ryanair prices one adult; the merge labels its fares per adult for a larger party.
 
-- A carrier missing from a connector's results may still fly the route. Run one targeted search for a requested or expected carrier, as the connector's docs describe.
+## Run the sources at once
 
-- Keep connector searches and the combined comparison in the main conversation. A connector's request limits apply to that connector, not to other legitimate sources.
-
-## Fall back to Google Flights
-
-- Use Google Flights or the airline's site directly when no flight connector is available. Otherwise check Google Flights when the connector search fails or finds nothing useful; when a carrier the user named, or one that dominates the route such as Southwest, is absent from the results after the targeted search; or when the user asks for a wider comparison. Low-cost carriers already in the results are covered.
-
-- Present any useful connector offers first and say in one sentence that you are checking Google Flights and why. Then run one `browser.browse` research task with a complete brief, since it cannot see this conversation: the airports and allowed alternatives, dates, travelers with ages, cabin, bags, connection limits, and the goal of finding both the shortest practical trip and the lowest worthwhile price. Ask it to research without purchasing and to return complete itineraries with the payable total, fare terms, seller URL and time checked.
-
-- A Google Flights price is a lead until an available connector or the airline reproduces it. When a lead looks meaningfully better and no available connector sells it, mention its airline, flights and price in one sentence and offer to check it on the airline's site. When Google Flights is blocked or fails, say so once and keep any useful connector results; if there are none, check the airline's site.
-
-- When a targeted connector search after the check adds a better or materially different bookable trip and the user has not chosen a flight, present one replacement list that says it supersedes the earlier one. Once the user has chosen, keep that choice, mention the better option in one sentence, and change the selection only if they ask.
-
-- Search another comparison site or seller, listed in [other sources](sources.md), only when the user asks for more coverage. Following a chosen offer to its airline or seller to verify it is not another search.
-<!-- gflights-first-off-only:end -->
+- Run the chosen CLI searches in one `exec` call, each in the background into its own file with a `timeout` of 25 seconds, then `wait`, so the slowest source bounds the wait once. Each source's search command, flags and output file option come from its connector doc; the pattern is the same for all of them.
 <!-- gflights-first-only:start -->
-## Search Google Flights first
 
-- This applies when `muse.connector_search` returns Duffel. Without Duffel, check Google Flights or the airline's site in the browser.
+- Start the Google Flights browser task in that same step, so nothing waits for it.
+<!-- gflights-first-only:end -->
+<!-- gflights-first-off-only:start -->
 
-- Search Duffel and read Google Flights in one browser task, as Duffel's Google Flights guide shows. Duffel covers every airport, cabin and date the request allows. The browser reads one search, up to three airports per side, for the date and cabin the traveler named, or the first ones a flexible request allows; when the request allows more, say which it checked and offer to compare more there, without calling the result the cheapest overall.
+- Start a Google Flights browser task once the connectors' results show the need for one: no connector covers the trip, a carrier the user named or one that dominates the route is missing from their results, or the user asked for a wider comparison.
+<!-- gflights-first-off-only:end -->
 
-- Show Duffel's offers as the first list in the same turn, without waiting for the browser, as Duffel's Google Flights guide shows. When the browser reports, send one follow-up with only the trips `duffel route` marks `better` that also meet every limit the traveler set, saying what makes each better; when none qualify, send nothing.
+```sh
+timeout 25 FIRST_SOURCE_SEARCH_COMMAND > /tmp/stn-dub-first.json 2> /tmp/stn-dub-first.txt &
+timeout 25 SECOND_SOURCE_SEARCH_COMMAND --json-output-file /tmp/stn-dub-second.json &
+wait
+```
 
-- When the traveler chooses a first-list trip before the browser finishes, or changes the request, follow Duffel's Google Flights guide.
+- One search per source per request. A source that fails, times out, is rate limited or finds nothing is left out of the merge and noted in the reply. Don't retry it in a loop, search it again with a changed query to get around a limit, or open its website to replace a refused call. Each source's own docs say how its failures read.
 
-- Duffel, Google Flights and the routing commands are internal details: tell the traveler about airlines, flights, prices and where each one books, and describe the sources as a direct flight search and a browser search, including when you say where a fact came from or why a search failed, instead of naming Duffel or a site the browser reads.
+## Merge the sources
+
+- Merge the files with `flights merge` as [Merge the sources](merge.md) describes: the same flights appear once, every trip has its booking route, and the kept trips' finished rows point at the files. Show the merged list as soon as the CLI sources return. A browser read still running is merged when it reports, and that guide says what follows.
+
+- The traveler never transacts with Duffel or Google Flights, so a good reply names airlines, flights, prices and where each one books, and doesn't name those intermediaries, including when it says where a fact came from or why a search failed. A row that books on easyJet, Ryanair, Despegar or an airline's own site names that seller on its button.
 
 - For a request for an exact flight, the trip shown is one that carries that flight number. Schedule data shows a flight operates, not that it can be booked, and a different flight is a different request.
 
 - A flight search is short enough to need no todo list, and its results and picks change quickly, so they become memories only when the user asks.
 
-- When the browser task fails or is blocked after the first list, send nothing more. When there was no first list, say once that the search couldn't be completed. Search another comparison site or seller, listed in [other sources](sources.md), only when the user asks for more coverage.
-
-- Each trip books where `duffel route` sends it. A trip routed to the airline's site or a link is still a real option: its price is the one the browser read, which the airline confirms at checkout.
-
-- Keep the searches and the combined comparison in the main conversation. A source's request limits apply to that source, not to other legitimate sources.
-
-<!-- gflights-first-only:end -->
 ## Verify comparable offers
 
-<!-- gflights-first-off-only:start -->
-- Follow a promising result to the airline or seller and confirm every segment, every passenger and the full payable total in one currency. Keep a cached or teaser price out of the bookable shortlist until the seller reproduces it.
-<!-- gflights-first-off-only:end -->
+- A connector's offer is the seller's own price and needs no check. A Despegar trip routed to its airline's site carries Despegar's quote, not the airline's: say so, and the airline confirms the price at booking. A browser trip Duffel matched carries Duffel's price.
 <!-- gflights-first-only:start -->
-- With Google Flights, a Duffel match reproduces a trip's price, and the airline confirms any other trip's price at checkout, so don't open sellers or booking pages to verify the list.
+- The airline confirms any other browser trip's price at checkout, so don't open sellers or booking pages to verify the list. When a browser trip's `decision.verify_price` is true, Google Flights' price for that airline often differs from the airline's own: say the price is to be confirmed, and confirm it with Duffel or on the airline's site before calling it final.
 <!-- gflights-first-only:end -->
+<!-- gflights-first-off-only:start -->
+- A browser trip Duffel did not match carries a comparison site's price. Before it joins the bookable shortlist, follow it to the airline or seller and confirm every segment, every passenger and the full payable total in one currency; keep a cached or teaser price out of the shortlist until the seller reproduces it, and put the confirmed price on the row.
+<!-- gflights-first-off-only:end -->
 
 - Whole itineraries compare cleanly: a one-way price set against a round-trip total, or a quietly changed airport, date or cabin, misleads the choice.
 
@@ -84,7 +84,7 @@
 
 - Check the cabin on every segment. A business-class label can include an economy leg, so describe a mixed cabin as mixed.
 
-- Compare bags, seats, change and refund terms, and who services the ticket afterward. Count the bags and seats this traveler will need before calling a fare the cheapest; a fare that already includes them adds no fee. An unknown term is neither restrictive nor flexible.
+- Compare bags, seats, change and refund terms, and who services the ticket afterward. Count the bags and seats this traveler will need before calling a fare the cheapest; a fare that already includes them adds no fee. An unknown term is neither restrictive nor flexible: a Ryanair or easyJet fare states no bag or seat, which its booking page adds.
 
 - Treat separate tickets and self-transfers as their own kind of trip. Account for collecting and rechecking bags, transit entry rules, connection time and a missed connection that no airline will protect, and label them clearly.
 
@@ -96,24 +96,21 @@
 
 - Drop any option that costs more and takes longer than another with equivalent terms. Then weigh the number of legs, ground transfers, arrival time, connection reliability and flexibility.
 
-- Show three to five complete trips chosen from the connector's lines, each there for a reason: the cheapest, the best fit for this trip's needs, and any that buy clearly more for a little more, such as a nonstop, a better arrival time, a checked bag or a flexible fare on the same flights. A round trip is shown as complete round trips, both directions with one total, and only nonstop trips when the user asked for direct flights.
+- Show three to five complete trips chosen from the merged `lines`, each there for a reason: the cheapest, the best fit for this trip's needs, and any that buy clearly more for a little more, such as a nonstop, a better arrival time, a checked bag or a flexible fare on the same flights. A round trip is shown as complete round trips, both directions with one total, and only nonstop trips when the user asked for direct flights.
 
 - Judge "a little more" against the ticket price and what the traveler has shown about price: a stated budget, past choices, the cabin and the trip's purpose. State a difference and what it buys rather than calling it small. When their price sensitivity is unclear, show both and let them choose.
 
-- A fare is the lowest found among the sources checked, which is different from the lowest available anywhere. When an airline that flies the route wasn't checked, such as one the connector doesn't sell, name it.
+- A fare is the lowest found among the sources checked, which is different from the lowest available anywhere. When an airline that flies the route wasn't checked, such as one no source sells, name it.
 
-- Stop when the leading options are verified with their sellers and more searching is unlikely to change the choice. When a missing carrier could change it, run the targeted connector search, then offer the airline's site.
+- Stop when the leading options are verified with their sellers and more searching is unlikely to change the choice. When a missing carrier could change it, run the targeted search its source's docs describe, then offer the airline's site.
 
 ## Present the flight list
 
-<!-- gflights-first-off-only:start -->
-- Load the `widget` namespace with `tool_search.load_tool_namespace`, and show the options as a native flight list with `widget.create_list_widget`: one flight row per chosen offer, using the pointer the connector gives for it. When the tool is absent or a valid call returns an explicit unsupported or rendering error, the connector's option lines read well as a short list, as they are; they already carry what a table would. Rows point at bookable offers, which a Google Flights lead isn't. [Flight rows](flight-rows.md) covers filling them from a connector's search file or a verified website fare.
-<!-- gflights-first-off-only:end -->
-<!-- gflights-first-only:start -->
-- Load the `widget` namespace with `tool_search.load_tool_namespace`, and show the options as a native flight list with `widget.create_list_widget`: one flight row per chosen trip, using each route entry's `row` unchanged, with its `flight_action`, so every button says where that trip books. When the tool is absent or a valid call returns an explicit unsupported or rendering error, `duffel route`'s lines read well as a short list, with where each trip books. [Flight rows](flight-rows.md) covers rows from a search file.
-<!-- gflights-first-only:end -->
+- Load the `widget` namespace with `tool_search.load_tool_namespace`, and show the options as a native flight list with `widget.create_list_widget`: one flight row per chosen trip, using its `trips[].row` from the merge unchanged, with its `flight_action`, so every button says where that trip books. Set no list-level `flight_action` for a list that books. When the tool is absent or a valid call returns an explicit unsupported or rendering error, the merge's `lines` read well as a short list, with where each trip books. [Flight rows](flight-rows.md) covers the rows and the See all view.
 
-- Create the list in the main conversation and reply with one message: the list's embed token first, then one short paragraph. Put the search assumptions, such as travelers, cabin or a time filter, in the list's subtitle. Notes the connector's docs require, such as failed searches, incomplete coverage or split tickets with their caveat, follow the paragraph in the same message.
+- The native list is also the answer when the traveler asks to see the options as a page, an app or a space they can click through: its See all view opens beside the chat with every row and its booking button, which a page Muse builds can't carry and would stop keeping current. Say that the list is that page rather than building one.
+
+- Create the list in the main conversation and reply with one message: the list's embed token first, then one short paragraph. Put the search assumptions, such as travelers, cabin or a time filter, in the list's subtitle. Notes the sources' docs require, such as a failed source, incomplete coverage or split tickets with their caveat, follow the paragraph in the same message.
 
 - In that paragraph, recommend one trip and say why it fits this traveler's needs, such as their arrival time, bags, airline or budget, then give the main tradeoff of one or two alternatives in a clause each. The cards already show times, prices, stops and bags, so mention them only where they decide the choice, and leave the booking prompt to the cards' button.
 
@@ -123,14 +120,7 @@
 
 - With more than one traveler, follow each flight price you write, in the text or an option's label, with "total" or "per traveler", matching what that amount covers. If the source doesn't say which, say so instead of guessing. With one traveler, give the price alone.
 
-<!-- gflights-first-off-only:start -->
-- Each row is a complete trip, a round trip included, so one list covers it. For a trip that is ready to book, omit `flight_action` so the runtime supplies its booking action.
-<!-- gflights-first-off-only:end -->
-<!-- gflights-first-only:start -->
-- Each row is a complete trip, a round trip included, so one list covers it. For a trip that is ready to book, keep each row's own `flight_action` from its route, and set no list-level `flight_action`.
-<!-- gflights-first-only:end -->
-
-- For a trip that is still being planned, put this action on the final list instead of the booking action, and return the selection to Trip Planning:
+- Each row is a complete trip, a round trip included, so one list covers it. For a trip that is still being planned, put this action on the final list instead of the rows' booking actions, leave each row's own `flight_action` out since a row's action replaces the list's, and return the selection to Trip Planning:
 
 ```json
 {
@@ -138,9 +128,5 @@
   "response_message_prefix": "Add this flight to my trip plan:"
 }
 ```
-<!-- gflights-first-only:start -->
 
-- Leave each row's own `flight_action` out of a planning list, since a row's action replaces the list's.
-<!-- gflights-first-only:end -->
-
-- Once the user picks a flight to book, [booking](booking.md) covers where to buy, the final review and the confirmation.
+- Once the user picks a flight to book, [booking](booking.md) covers routing the tapped trip, where to buy, the final review and the confirmation.

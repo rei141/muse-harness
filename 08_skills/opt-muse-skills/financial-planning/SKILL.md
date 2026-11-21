@@ -48,9 +48,9 @@
 
 - [Robinhood](/opt/hatch/connectors/robinhood_mcp/CONNECTOR.md) for brokerage positions, quotes and orders.
 
-- [Coinbase](/opt/hatch/connectors/coinbase_mcp/CONNECTOR.md) for crypto balances, prices and orders.
+- [Coinbase](/opt/hatch/connectors/coinbase/CONNECTOR.md) for crypto balances, prices and orders.
 
-- [Trust & Will](/opt/hatch/connectors/trustandwill_mcp/CONNECTOR.md) for where the user's estate plan stands.
+- [Trust & Will](/opt/hatch/connectors/trustandwill/CONNECTOR.md) for where the user's estate plan stands.
 
 ## Websites
 

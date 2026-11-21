@@ -42,7 +42,7 @@
 
 - These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
 
-- [FORM](/opt/hatch/connectors/form_mcp/CONNECTOR.md) for workouts, weight history, training plans and nutrition trends the user logs in FORM.
+- [FORM](/opt/hatch/connectors/form/CONNECTOR.md) for workouts, weight history, training plans and nutrition trends the user logs in FORM.
 
 - [Eight Sleep](/opt/hatch/connectors/eight_sleep/CONNECTOR.md)
 

@@ -2,7 +2,7 @@
 
 - `/opt/hatch/bin/ryanair` searches Ryanair's lowest fares, fare calendars, routes, airports and self-transfer connections. It needs no sign-in and cannot hold, book or pay: the user books a chosen fare on ryanair.com through a browser task.
 
-- [Flight Booking](/opt/muse/skills/flight-booking/SKILL.md) owns comparing flight sources and presenting flights. Use Ryanair when the user asks for it, or for routes Ryanair flies.
+- [Flight Booking](/opt/muse/skills/flight-booking/SKILL.md) owns comparing flight sources and presenting flights. Run Ryanair for routes Ryanair flies, as one of the sources its search plan runs at once, and when the user asks for it.
 
 ## Commands
 
@@ -38,9 +38,11 @@
 
 ## Cards and booking
 
-- Build [flight rows](/opt/muse/skills/flight-booking/references/flight-rows.md) from the chosen `offer` pointers, with `offer_pointers` as `more_flights`; leave `more_flights` out when the file holds fares you ruled out. Cards omit the party size, the filters and any inexact price, so the subtitle or reply carries them.
+- A search file is a source for `flights merge` (`--source ryanair=FILE`), which reads `source`, `price_basis: per_adult` and `currency` from it, keeps one trip for flights other sources also show, and writes each Ryanair trip's row with its "Book on ryanair.com" button and the fare's `booking_url` as the route's link. A fare priced inexactly shows no price on its card; the merge ranks it by the rounded figure and says so.
 
-- When the user picks a fare, run one `browser.browse` checkout task on its `booking_url` as returned, following [browser booking](/opt/muse/assets/booking/references/browser-booking.md) and [checkout](/opt/muse/assets/booking/references/checkout.md). The link opens with one adult, so give the task the travellers, bags and seats the user wants. A fare without `booking_url` has no verified link; the task finds the flight on ryanair.com.
+- Build [flight rows](/opt/muse/skills/flight-booking/references/flight-rows.md) from the merged list, as Flight Booking describes, with no `more_flights`, since a list with Ryanair alone is still a merged list. Cards omit the party size, the filters and any inexact price, so the subtitle or reply carries them.
+
+- When the user picks a fare, route it with `flights route` and run one `browser.browse` checkout task on the route's link, the fare's `booking_url` as returned, following [browser booking](/opt/muse/assets/booking/references/browser-booking.md) and [checkout](/opt/muse/assets/booking/references/checkout.md). The link opens with one adult, so give the task the travellers, bags and seats the user wants. A fare without `booking_url` has no verified link; the task finds the flight on ryanair.com.
 
 ## Calendar and connections
 

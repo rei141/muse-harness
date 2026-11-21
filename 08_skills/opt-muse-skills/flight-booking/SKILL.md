@@ -4,27 +4,11 @@
 
 - Earlier bookings may be listed in `~/memory/travel/HISTORY.md`. When a route repeats, follow [earlier bookings](/opt/muse/assets/booking/references/travel-history.md) to use it.
 
-- Use `muse.connector_search` to find available flight connectors before reading their docs or running their CLIs. A link here does not establish availability, and a CLI call is not an availability check. If none is available, go directly to Google Flights or the airline's site through `browser.browse`.
+- Use `muse.connector_search` to find the flight sources this session has before reading their docs or running their CLIs. A link here does not establish availability, and a CLI call is not an availability check. Every flight source is searched the same way: the sources that cover the trip run at once, `flights merge` turns their files into one list of trips with their booking routes, and the traveler sees one native flight list.<!-- gflights-first-only:start --> The Google Flights browser read runs beside the connectors in every market, so the list also covers airlines no connector sells, and its trips join the same merge.<!-- gflights-first-only:end --> [Flight comparison](references/flights.md) covers the search plan, ranking and the list, and [Merge the sources](references/merge.md) the merge and the routes. Read them before searching, together with the docs of each source you will run.
 
-<!-- gflights-first-off-only:start -->
-- Available connected flight inventory comes first: a connector that sells fares from many airlines returns bookable offers quickly and books them natively. Comparison websites are a fallback when no flight connector is available, when the connectors may be missing something or when the user asks.
+- Booking follows each trip's route from the merged list: an offer Duffel sells books with Muse, an airline's own fare books on the airline's website in a visible browser task from the source's booking page, and a link the traveler books from is a hand-off. [Booking](references/booking.md) covers loyalty numbers and points, routing a tapped trip, the final review and the confirmation.
 
-- Read [flight comparison](references/flights.md) before searching, together with the connector's docs when an available connector will be used. They cover planning the search, reading its results, ranking, and the flight list.
-<!-- gflights-first-off-only:end -->
-<!-- gflights-first-only:start -->
-- When `muse.connector_search` returns Duffel, a flight search also reads Google Flights in a browser task, as Duffel's [Google Flights](/opt/hatch/connectors/duffel/references/google-flights.md) guide describes. Duffel's offers come first, and the airline booking policy gives each trip its route: checkout with Muse, the airline's website, or a link the traveler books from.
-
-- Read [flight comparison](references/flights.md) before searching, together with Duffel's docs and its Google Flights guide. They cover planning the search, reading its results, routing, ranking, and the flight list.
-<!-- gflights-first-only:end -->
-
-<!-- gflights-first-off-only:start -->
-- Search and comparison can include clearly labeled read-only connector results and flexible-date suggestions. Follow the connector's presentation guidance. Booking requires a bookable connector offer or an airline fare verified on the airline's site.
-<!-- gflights-first-off-only:end -->
-<!-- gflights-first-only:start -->
-- Search and comparison can include clearly labeled read-only connector results and flexible-date suggestions. Follow the connector's presentation guidance. Booking follows each trip's route: a bookable connector offer, an airline fare verified on the airline's site, or a link the traveler books from.
-<!-- gflights-first-only:end -->
-
-- [Booking](references/booking.md) covers loyalty numbers and points, choosing between a connector and the airline's site, the final review and the confirmation.
+- When no flight source is available, the Google Flights read in [Read Google Flights](references/google-flights-read.md) is the search: `flights gflights-url` builds its address in the trip's currency, the browser reads it, and the trips merge as the `browser` source, so the list and the booking route work the same way.
 
 - [Other sources](references/sources.md) lists airline and comparison sites and ways to find a better fare, for when the user wants more coverage.
 
@@ -34,9 +18,9 @@
 
 - [Outlook Mail](/opt/hatch/connectors/outlook_mail/CONNECTOR.md) for existing confirmations, airline credits and loyalty details.
 
-- [Google Calendar](/opt/hatch/connectors/google_calendar/CONNECTOR.md) for date conflicts, existing travel and adding booked flights.
+- [Google Calendar](/opt/hatch/connectors/google_calendar/CONNECTOR.md) for date conflicts and existing travel.
 
-- [Outlook Calendar](/opt/hatch/connectors/outlook_calendar/CONNECTOR.md) for date conflicts, existing travel and adding booked flights.
+- [Outlook Calendar](/opt/hatch/connectors/outlook_calendar/CONNECTOR.md) for date conflicts and existing travel.
 
 - [Link by Stripe](/opt/hatch/connectors/stripe-link/CONNECTOR.md) for paying a Duffel booking or a website checkout with a one-time card.
 
@@ -48,20 +32,16 @@
 
 ### When available
 
-- These connectors depend on the user's country, channel or devices. Confirm availability with `muse.connector_search` before reading their docs or running their CLIs.
+- These connectors depend on the user's country, channel or devices. Confirm availability with `muse.connector_search` before reading their docs or running their CLIs. Each one is a flight source for the search plan in [flight comparison](references/flights.md), and its file joins the merge under its connector id.
 
 - [Duffel](/opt/hatch/connectors/duffel/CONNECTOR.md) for bookable fares from many airlines, with native booking and cancellation.
 
-- [Despegar](/opt/hatch/connectors/despegar/CONNECTOR.md) for flight searches and comparisons, flexible dates, monthly trends and deals.
+- [easyJet](/opt/hatch/connectors/easyjet/CONNECTOR.md) for easyJet's own flights and live fares as offers with the link that books each one on easyJet, plus holiday packages and flight status.
 
-<!-- despegar-checkout-only:start -->
-- Despegar can also generate a checkout link for the selected itinerary so the user can continue on Despegar.
-<!-- despegar-checkout-only:end -->
+- [Ryanair](/opt/hatch/connectors/ryanair/CONNECTOR.md) for Ryanair's own lowest fares, cheapest days and routes as offers with the page that books each one on ryanair.com.
 
-- [Agoda](/opt/hatch/connectors/agoda/CONNECTOR.md) for flight searches and returned links to book on Agoda.
+- [Despegar](/opt/hatch/connectors/despegar/CONNECTOR.md) for flight search in Mexico, flexible-date suggestions, monthly trends and deals. A Despegar trip the traveler picks continues on Despegar when its row carries that action, and otherwise books on its airline's site.
 
-- [easyJet](/opt/hatch/connectors/easyjet/CONNECTOR.md) for easyJet flights and live fares, live easyJet flight status, and returned links to book on easyJet.
+- [Agoda](/opt/hatch/connectors/agoda/CONNECTOR.md) for flight leads in text with links to book on Agoda. Agoda's flight results are not offers, so they stay out of the merged list and are mentioned under it.
 
-- [Ryanair](/opt/hatch/connectors/ryanair/CONNECTOR.md) for Ryanair's own lowest fares, cheapest days and routes, shown as flight cards with links to book on ryanair.com.
-
-- [ShopBack](/opt/hatch/connectors/shopback_mcp/CONNECTOR.md) for flight prices from travel partners and the cashback each offer pays.
+- [ShopBack](/opt/hatch/connectors/shopback_mcp/CONNECTOR.md) for flight prices from travel partners and the cashback each offer pays. Its results are text, not offers, so like Agoda's they stay out of the merged list and are mentioned under it when the user asks for ShopBack.
