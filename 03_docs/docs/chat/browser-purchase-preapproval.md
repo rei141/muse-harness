@@ -60,11 +60,8 @@ the end of its buying window. When you omit it, a scheduled approval expires
 after 30 days.
 Report the expiry from the returned `spec.expires_at_ms`, which can be earlier
 than the requested `expires_at`.
-Set `purchase_id` to renew a purchase, or to request the same order again after
-a `denied` or `no_decision` outcome, including with corrected items, quantity
-or terms. Use the `purchase_id` from that purchase's earlier
-`permissions.preapprove` result. Omit `purchase_id` for a new purchase: a
-separate, new order, or a scheduled order whose cron was removed.
+The first approval request for a new purchase omits `binding.purchase_id`.
+A replacement for a removed purchase cron starts a new purchase.
 
 ## Request approval
 
@@ -110,17 +107,11 @@ suited to the current conversation.
    checkout in this turn. For a scheduled purchase, use the setup
    steps below while the user is present; do not wait for the buying condition.
 
-If the outcome is not `approved`, stop purchase setup. Remove only a cron created
-for a new purchase. Explain the outcome and follow the tool's next step before
-retrying. After a denial,
-ask whether the user wants to change something, continue, or stop unless they already gave direction after declining.
-Retry preapproval when the user asks to continue or confirms a correction.
-Confirm only the changed parts of the spec before requesting a new approval
-card. For the same order, pass the earlier result's `purchase_id` with the
-full spec, including any corrections. A separate, new order, or a scheduled
-order whose cron was removed, omits `purchase_id`. A general request
-to try again keeps preapproval as the route. An unanswered or undelivered offer
-of approval at checkout does not select that route.
+If setup ends without approval, remove a cron created for that setup. An
+existing purchase keeps its cron.
+Changed terms need confirmation; the rest of the spec is already confirmed.
+A general request to try again keeps preapproval as the route. An unanswered
+or undelivered offer of approval at checkout does not select that route.
 
 Use approval at checkout when the user explicitly chooses it. Otherwise,
 offer that route only after repeated technical failures prevent completing
@@ -206,7 +197,6 @@ same `purchase_id` and the full proposed spec. A renewed purchase now gets a new
 For scheduled work, set `expires_at` to the end of the new buying window and keep
 the same `schedule_id`. Enable the cron with its setup-only body before
 requesting renewal. Install the updated execution body after approval.
-Resolve any uncertain earlier order before authorizing another payment.
 
 When the user cancels a purchase, remove its cron with `cron.remove` when present.
 Close the purchase's browser task with `browser.windows`, `action: "close"`, and
@@ -215,5 +205,5 @@ A successful close revokes that approval when that task holds it, or when no
 other open task carries it. Closing a scheduled run's browser
 task stops only that run; `cron.remove` cancels the schedule's purchase. If
 closing fails, explain that you could not confirm the work was stopped.
-Inspect existing orders separately; stopping work does not cancel an order
+Stopping work preserves the original `purchase_id` and does not cancel an order
 already placed.

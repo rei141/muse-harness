@@ -4,13 +4,26 @@
 
 ## Run the merge
 
+<!-- connector-duffel-only:start -->
 - Merge the files with `flights merge`, naming each source by its connector id, `browser` for Google Flights trips written in the flight-row format, and Duffel's file with `--duffel`. Pass the trip's currency, the number of seated travelers and any lap infants (`--infants`), and write the merged file with `--out`:
 
 ```sh
 /opt/hatch/bin/flights merge --source ryanair=/tmp/stn-dub-ryanair.json --source easyjet=/tmp/stn-dub-easyjet.json --duffel /tmp/stn-dub-duffel.json --currency GBP --travelers 1 --out /tmp/stn-dub-trips.json
 ```
+<!-- connector-duffel-only:end -->
+<!-- connector-duffel-off-only:start -->
+- Merge the files with `flights merge`, naming each source by its connector id and `browser` for Google Flights trips written in the flight-row format. Pass the trip's currency, the number of seated travelers and any lap infants (`--infants`), and write the merged file with `--out`:
 
-- The same flights in the same cabin from several sources become one trip, taken from the source priced in the trip's currency whose rank is best: the airline's own connector first, then another connector, then the browser read. The other sources' prices stay on the trip under `also`, and a fare in another cabin on the same flights is its own trip. A trip Duffel sells at about the same price books with Muse: its row points at the Duffel offer, its price is Duffel's, and the source's own quote stays under `price.source_quote`. A Duffel offer on the same flights that the policy would not book through Duffel, such as easyJet's, is a price note under the airline's trip, not a second row to the same site.
+```sh
+/opt/hatch/bin/flights merge --source ryanair=/tmp/stn-dub-ryanair.json --source easyjet=/tmp/stn-dub-easyjet.json --currency GBP --travelers 1 --out /tmp/stn-dub-trips.json
+```
+<!-- connector-duffel-off-only:end -->
+
+- The same flights in the same cabin from several sources become one trip, taken from the source priced in the trip's currency whose rank is best: the airline's own connector first, then another connector, then the browser read. The other sources' prices stay on the trip under `also`, and a fare in another cabin on the same flights is its own trip.
+<!-- connector-duffel-only:start -->
+
+- A trip Duffel sells at about the same price books with Muse: its row points at the Duffel offer, its price is Duffel's, and the source's own quote stays under `price.source_quote`. A Duffel offer on the same flights that the policy would not book through Duffel, such as easyJet's, is a price note under the airline's trip, not a second row to the same site.
+<!-- connector-duffel-only:end -->
 
 - Keep every source file and the merged file unchanged until the list is created, and run a new merge for a new search, since the rows point at them.
 

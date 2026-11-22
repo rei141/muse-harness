@@ -24,7 +24,9 @@
 
 - Confirm the flight sources this session has with one `muse.connector_search` for flights. Choose from them for this trip, at most three connectors and one browser read:
   - every airline connector whose airline flies the route and whose doc names its file as a `flights merge` source, such as Ryanair and easyJet on flights within Europe and from the UK, because the airline's own fares and booking pages are the freshest. An airline connector whose doc doesn't (Turkish Airlines) runs from its own doc when the user asks for it, and its results are mentioned under the list.
-  - Duffel, which sells fares from many airlines and books them natively, when it is available.
+<!-- connector-duffel-only:start -->
+  - Duffel, which sells fares from many airlines and books them natively.
+<!-- connector-duffel-only:end -->
   - one regional search connector when the trip starts in or stays within its market, such as Despegar for Mexico.
   <!-- gflights-first-only:start -->
   - the Google Flights read beside the connectors, whatever they are, as [Read Google Flights](google-flights-read.md) describes. It covers the airlines no connector sells and gives a second price for the same flights, without delaying the first list, since the connectors' list is shown as soon as they return and the browser's trips are merged when they arrive. Leave it out only when the traveler asked for one airline a connector sells or for an exact flight a connector returned, or when no browser is available. With Duffel, its address keeps only the airlines Duffel's list leaves to the browser, as Duffel's [Google Flights](/opt/hatch/connectors/duffel/references/google-flights.md) guide describes.

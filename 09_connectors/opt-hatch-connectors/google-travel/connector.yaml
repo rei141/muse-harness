@@ -11,6 +11,24 @@ features:
     # same gate.
     files: [references/google-hotels.md]
     methods: [hotels.url]
+  hotel-sources:
+    gk: hatch_hotel_search_sources
+    files: [references/hotel-sources.md]
+    # Hotel Booking's one search in every market: the lodging connectors run
+    # at once with the Google Hotels read beside them, and the read's hotels
+    # become Google Hotels cards (`HotelProvider::GoogleHotels`) from the file
+    # the in-cell `hotels compare` writes. The runtime checks the gate when it
+    # builds, reads or books such a card; the skill's hotel-sources blocks
+    # describe the flow.
+  google-hotels-beside-connectors:
+    gk: hatch_hotel_sources_google_beside_connectors
+    # Within hotel-sources: whether the Google Hotels read runs beside the
+    # lodging connectors that cover a stay. Off, Google Hotels is the search
+    # only where no connector covers the stay (none available for it, or
+    # every one that ran returned nothing), and the connectors' cards are the
+    # search elsewhere. The skill's blocks of this name carry the two wordings;
+    # the runtime keeps accepting Google Hotels cards either way, for that
+    # fallback. Off until Google Hotels cards can carry photos.
 availability:
   gk: hatch_browser_ghotels_fast_reader
   # The reader never runs on a confidential VM, so the guidance that counts

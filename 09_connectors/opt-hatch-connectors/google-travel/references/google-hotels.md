@@ -2,6 +2,12 @@
 
 - Google Hotels lists an area's hotels with each one's lowest nightly price, and each hotel's page lists what every seller charges for the stay, including the hotel's own website. A browser task that starts at a `hotels-url` address reads either page in under a minute, so a search covers hotels and sellers no connector has.
 
+<!-- hotel-sources-only:start -->
+## In a hotel search
+
+- [Google Hotels in a hotel search](hotel-sources.md) describes the address `/opt/hatch/bin/hotels ghotels-url --browser-reader` builds for the stay's currency and the traveler's country, the browser task, a hotel's seller read, the report and booking from a hotel's page. Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) lines the report up with the connectors' cards (`hotels compare`) and shows the Google Hotels cards. Follow those two for the flow; the sections below describe the US/USD `hotels-url` address and the report.
+
+<!-- hotel-sources-only:end -->
 ## Search Google Hotels beside a connector search
 
 - `hotels-url` builds the address for one room and makes no network request. A stay with more than one room is compared on the sellers' own sites instead. Give it the area as the user put it, the dates, and the room's guests with each child's age:

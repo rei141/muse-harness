@@ -26,9 +26,25 @@
 
 - When Agoda returns no matching results, relay its explanation if one is provided.
 
+<!-- agoda-hotel-cards-only:start -->
+- Save each stay search to a file with `/opt/hatch/bin/agoda search ... | tee FILE` before filtering it. Cards read each hotel's name, photo and price from that file, so it needs to stay unchanged.
+
+- Show stays from `hotels` as native hotel cards by default, including a single hotel the user named. A card opens details, where the user can book with Muse.
+
+- Pass the file and up to four `hotel_id` values to `travel.create_hotel_results_widget`.
+
+- Mention hotels in `result.other_hotels` in text, with their price basis and tax coverage. They lack a whole-stay price, so they can't be cards.
+<!-- agoda-hotel-cards-only:end -->
+
+<!-- agoda-hotel-cards-off-only:start -->
 - To show stays as a list, save the search output with `/opt/hatch/bin/agoda search ... | tee FILE` and pass one row per hotel from `hotels`: `{"type":"hotel","subtitle":"...","data":{"hotel_search_file":"FILE","hotel_id":"ID"}}`. The list reads each hotel's name, photo and price from that file, so leave it unchanged until the list exists.
 
 - Mention hotels in `result.other_hotels` in text, with their price basis and tax coverage. They lack a whole-stay price, so they can't go in the list.
+<!-- agoda-hotel-cards-off-only:end -->
+<!-- hotel-sources-only:start -->
+
+- The same file is a `hotels compare --shown agoda=FILE` source when the Google Hotels read reports, as Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) describes.
+<!-- hotel-sources-only:end -->
 
 - State each hotel price with its basis and tax coverage, from `price.description` or `price.basis` and `price.taxes`. A `PER_BOOK` `price.amount` is the booking total. `price.average_per_night` is our calculated average, not a nightly rate Agoda offers. Prices and availability can change.
 

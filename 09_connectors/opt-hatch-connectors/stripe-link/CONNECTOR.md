@@ -26,7 +26,7 @@
 
 - Follow `wallet.list_payment_methods` for supported method types and available amounts. Keep a payment method the user already chose for this purchase if it is still listed.
 
-- A method whose `agent_payments_eligible` is `false` cannot pay, and an American Express card cannot pay a checkout that is not in US dollars or is above US$5,000. Checkout refuses those before asking for approval, so skip them when you choose a method.
+- A method whose `agent_payments_eligible` is `false` cannot pay, and an American Express card cannot pay a checkout that is not in US dollars or is above US$5,000. Checkout refuses those before asking for approval, so skip them when you choose a method. When every card is marked `agent_payments_eligible: false`, tell the user none of their Link cards can be used for agent payments. Offer, in this order: another connected wallet that can pay; adding another payment method to Link, though a new card can be refused too; or, when neither works and takeover is available, the live browser so the user can pay on the page themselves.
 
 - For a direct checkout, follow its connector's instructions. If approval accepts an omitted payment-method ID, leave it unset unless the user already chose a method. If an ID is required, use the only usable method or the default. With several methods and no default, ask the user to choose by label. Write masked card labels like `Visa ....1234`.
 

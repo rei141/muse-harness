@@ -137,6 +137,9 @@ commands:
   # agent's own cart writes take.
   cart-snapshot: shopping.read
   add-to-cart: cart.prepare
+  # The runtime runs Checkout through this command: the cart, its fulfillment
+  # methods and, when the user has nothing to choose, the quote.
+  cart-quote: checkout.prepare
 consent_screen:
   bullets:
     - icon: data_types

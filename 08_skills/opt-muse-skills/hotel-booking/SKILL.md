@@ -2,7 +2,7 @@
 
 ## Find a stay that fits
 
-- Saved travel preferences, when the user has any, live in `~/memory/travel/PROFILE.md`, including each guest's hotel brands, room and bed preferences and loyalty programs. Reading it early lets you search from what Muse already knows about them instead of asking again. What they say in this conversation takes precedence, and naming the saved preferences you used lets them correct one. Muse updates the profile in the background.
+- Saved travel preferences, when the user has any, live in `~/memory/travel/PROFILE.md`, including each guest's hotel brands, room and bed preferences and loyalty programs. Read it before the first search, and before collecting guest details when this conversation has not read it yet, so you search and book from what Muse already knows about them instead of asking again. When the file does not exist, Muse has no travel profile for them yet, so go on without looking for one elsewhere; what they told Muse about a budget or an accessibility need lives in memory as before. What they say in this conversation takes precedence, and naming the saved preferences you used lets them correct one. Muse updates the profile in the background from this conversation. When the user states a lasting preference, acknowledge it and go on without reporting it as saved: the workflow writes the file, not a tool call or shell command of yours.<!-- traveler-profiles-only:start --> A loyalty number belongs in that guest's secure traveler card, which the booking connector's docs show how to open, so offer the card for it.<!-- traveler-profiles-only:end -->
 
 - Earlier bookings may be listed in `~/memory/travel/HISTORY.md`. When a place repeats, follow [earlier bookings](/opt/muse/assets/booking/references/travel-history.md) to use it.
 
@@ -12,11 +12,22 @@
 
 ## Compare full stays across sources
 
+<!-- hotel-sources-only:start -->
+<!-- google-hotels-beside-connectors-only:start -->
+- Every lodging source is searched the same way: the connectors this session has for the stay run at once, the Google Hotels read starts in the same step, and the user sees each connector's hotels as native cards as soon as they return, then one more list of what Google Hotels adds. [Hotel sources](references/sources.md) covers choosing the sources, the step that runs them, the cards and the follow-up, and [Google Hotels read](references/google-hotels-read.md) the read and the booking of a stay it found. Read them before searching, together with the docs of each connector you will run.
+<!-- google-hotels-beside-connectors-only:end -->
+<!-- google-hotels-beside-connectors-off-only:start -->
+- Every lodging source is searched the same way: the connectors this session has for the stay run at once, and the user sees each connector's hotels as native cards as soon as they return. Where no connector covers the stay, the Google Hotels read is the search and its hotels show as cards the same way. [Hotel sources](references/sources.md) covers choosing the sources, the step that runs them and the cards, and [Google Hotels read](references/google-hotels-read.md) the read and the booking of a stay it found. Read them before searching, together with the docs of each connector you will run.
+<!-- google-hotels-beside-connectors-off-only:end -->
+
+<!-- hotel-sources-only:end -->
+<!-- hotel-sources-off-only:start -->
 <!-- ghotels-fast-reader-only:start -->
 - Connectors sell only their own stock, so a hotel search also runs the same search on Google Hotels, which lists hotels and sellers no connector has, such as the property's own site. Start it in the same step as the connector search, as [Google Hotels](/opt/hatch/connectors/google-travel/references/google-hotels.md) describes, and follow up when it finds a better stay.
 
 <!-- ghotels-fast-reader-only:end -->
-- Compare the property's own site with strong sellers such as Google Hotels, Booking.com and Expedia. Add a rental platform when a kitchen, a group or a long stay makes one useful.
+<!-- hotel-sources-off-only:end -->
+- Compare the property's own site with strong sellers such as Google Hotels, Booking.com and Expedia. Add a rental platform's site in a browser task when a kitchen, a group or a long stay makes one useful, and a site the user names when they ask for it.
 
 - Choose sources for the destination. Local booking sites and regional chains often have stock the global sites lack.
 
@@ -29,6 +40,10 @@
 ## Book the chosen stay
 
 - Book with the seller of the verified rate. [Hotel comparison](references/hotels.md) explains when to use native checkout and when to continue on the seller's website.
+<!-- hotel-sources-only:start -->
+
+- A stay from a Google Hotels card books on the seller named on the card, in a browser task from the hotel's Google Hotels page, as [Google Hotels read](references/google-hotels-read.md) describes.
+<!-- hotel-sources-only:end -->
 
 - Follow [checkout](/opt/muse/assets/booking/references/checkout.md) for the final refresh, worse terms, approval, an uncertain result and cancellation.
 
@@ -60,7 +75,7 @@
 
 - [Expedia](/opt/hatch/connectors/expedia/CONNECTOR.md) for Expedia search, live room rates and native checkout of pay-now rates.
 
-- [Agoda](/opt/hatch/connectors/agoda/CONNECTOR.md) for stays, prices and guest reviews, with returned links to book on Agoda.
+- [Agoda](/opt/hatch/connectors/agoda/CONNECTOR.md) for stays, prices and guest reviews, shown as hotel cards or list rows, with the booking made on Agoda's site.
 
 - [ShopBack](/opt/hatch/connectors/shopback_mcp/CONNECTOR.md) for hotel prices from travel partners and the cashback each offer pays.
 

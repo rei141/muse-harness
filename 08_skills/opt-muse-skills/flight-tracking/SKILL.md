@@ -14,6 +14,8 @@
 
 - Start monitoring when the user asks for ongoing updates on a booked flight, or when the runtime hands off a validated booking for an upcoming flight. Either one authorizes the watch, so after a runtime handoff start without asking. A connected mailbox is not required.
 
+- A boarding pass, ticket or confirmation the user shares in chat, and a request such as "tell me if my flight is delayed", also authorize monitoring. Resolve the exact dated legs from what they shared, then start it; a memory note is not a watch. When monitoring starts within 48 hours of departure, say so once in the reply.
+
 - Ask, in a live conversation, only for the flight or booking facts that monitoring needs and the context lacks. Resolve each exact dated leg before scheduling anything.
 
 - Find the trip's owner before scheduling. Search with `user_goal.search` and `tracking.search`, use a matching user goal, otherwise reuse a matching active Tracking item, and otherwise create one with `tracking.create`. Never create a shadow goal, a duplicate Tracking item, a travel database or a price-tracker entry.
@@ -24,7 +26,7 @@
 
 - Store the minimum machine-readable state in `~/workspace/goals/<goal-slug>/hidden_files/travel/flight.json`. Use it only as the owner's job state.
 
-- Record the booking and source fingerprints, the traveler relationship and count, the as-booked itinerary, the paid total and currency, the fare terms, the current facts, the last comparison and any pending fare candidate, the last notified facts and fingerprints, failure counts and the ids of the jobs that exist.
+- Record the booking and source fingerprints, the traveler relationship and count, the as-booked itinerary, the paid total and currency, the fare terms, the current facts, the last comparison and any pending fare candidate, the last notified facts and fingerprints, failure counts, the ids of the jobs that exist, the monitoring rules version from the FlightAware connector docs, and under `notices` the fingerprint and time of each notice sent.
 
 - Keep a top-level `trip` object current on every write: `first_departure_at` and `last_arrival_at` are RFC 3339 times with offsets from the current itinerary across every leg, and `cancelled` is `true` once a cancellation with no replacement is confirmed. Ideas reads this object to find trips that still need a stay or car booked, so it describes the whole trip rather than the next leg.
 
@@ -36,21 +38,41 @@
 
 - The status job, `flight-status-<goal-slug>`, reads the next active leg from FlightAware on the cadence in the [FlightAware](/opt/hatch/connectors/flightaware/CONNECTOR.md) connector docs.
 
+- When `cron.add` offers `notification_requested`, set it to `true` when the user asked for updates on the flight in chat, so the main agent delivers its alerts under the user's conditions, and to `false` when Muse starts the watch on its own, from a booking found in the mailbox or a ticket shared without an ask. When the user later asks for updates on a watch Muse started, set it to `true` on that `cron.update`; leave it out of an unrelated update, such as a cadence or itinerary change, which keeps the stored intent.
+
 <!-- flight-compensation-only:start -->
 - Write two compensation steps into the status job's body, and leave `/opt/muse/skills/flight-tracking/references/compensation.md` unread on runs where neither applies. A journey runs from one place the traveler stays to the next, connections included: the outbound, the return, a one-way trip or one part of a multi-city trip. When the last leg of a journey lands or its cancellation is confirmed, and that journey ended in a cancellation, a diversion, a missed connection or an arrival 2 hours 45 minutes or more late, read that reference, check the journey under its **Scheduled runs** and record it as checked in the trip state. On the first run, when `~/memory/travel/HISTORY.md` exists and the **Flight compensation** item records that the user asked for the past-flights check, read the same section, start the travel history check it describes, and record in the trip state that it was started.
 <!-- flight-compensation-only:end -->
+
+<!-- preflight-brief-only:start -->
+- Write the check-in notice and departure brief steps from [Pre-flight notices](references/preflight.md) into the status job's body, with the guide's path, `/opt/muse/skills/flight-tracking/references/preflight.md`, so a run reads it only when one of them is due. The run reads the guide before sending either notice, and an empty or missing guide means the feature is off, so the run skips the notice. Leave both out for a pickup, where the user is not the traveler.
+<!-- preflight-brief-only:end -->
 
 - The optional fare job, `flight-price-<goal-slug>`, requires Duffel to be returned by `muse.connector_search` before reading its docs or scheduling any calls. If it is unavailable or the lookup fails, continue with status monitoring and record the fare-coverage limitation in the trip's monitoring activity. Explain the limitation in a live conversation; background reconciliation records it without messaging the user. Do not call the CLI to test availability.
 
 - When Duffel is available, create the fare job only when the paid total, currency and fare terms are known, using its fare-check guide under **When available**. Otherwise record the trip, run the status job, and ask a present user for the missing facts.
 
-- Write each job's body so it stands alone, because the cron worker sees neither this skill nor the conversation. Include the owner, the state file path, the exact legs and booked baseline, the exact commands each run needs, the comparison and alert rules from the connector docs, the deduplication rule, failure handling, cadence changes and stop conditions.
+- Write each job's body so it stands alone, because the cron worker sees neither this skill nor the conversation. Include the owner, the state file path, the exact legs and booked baseline, the exact commands each run needs, the monitoring rules version and its per-run check, the comparison and alert rules from the connector docs and from **Decide what to tell the user**, the deduplication rule, failure handling, cadence changes and stop conditions.
 
 - Record the ids of the jobs that exist in the state file and read each job back with `cron.view` after `cron.add` or `cron.update`.
 
 ## Decide what to tell the user
 
-- Keep unchanged and below-threshold checks silent. Notify only for the alert conditions in the FlightAware and Duffel connector docs, or for routine updates the user explicitly asked for.
+- Keep unchanged and below-threshold checks silent. Notify only for the alert conditions in the FlightAware and Duffel connector docs and below, or for routine updates the user explicitly asked for.
+
+- For a departure gate change, follow the gate rules in the FlightAware connector docs, which set when gate alerts start and how often they repeat.
+
+- For a leg the traveler reaches from the ground, not a connection, read the origin's weather forecast once between 12 and 4 hours before departure, which leaves time to plan, and once more between 4 and 2 hours before departure, which catches a forecast that has changed. Make each read on the first run inside its window, and try a failed read again on a later run in that window, at most once an hour. The airport delay reads follow the FlightAware connector docs. The status job runs every 10 to 15 minutes by then, so record each check and its time in the state file to tell which one is due. The job's schedule still follows the cadence in the FlightAware connector docs, and every run still reads the flight.
+
+- Alert when the forecast for the trip to the airport, about 4 to 2 hours before departure, shows snow, ice, thunderstorms, dense fog or strong winds, because that weather makes the trip slower. Alert when the delay check reports a ground stop or airport-wide delays of 30 minutes or more, because the flight is then likely to leave late. In the alert, say what the condition means for the traveler and what would help.
+
+- Alert once per ongoing weather or airport condition, and again only if it clears and returns.
+
+- A confirmed cancellation, a diversion, a connection at risk and the first qualifying delay are alerts: begin the handoff message with `Alert:` and the change, so the main agent delivers it at once, and keep them out of a no-change report. Name the alternatives the connector docs' next-departures step found.
+
+<!-- preflight-brief-only:start -->
+- The check-in notice and the departure brief in [Pre-flight notices](references/preflight.md) go out once per journey each, recorded under `notices` in the state file and as one Tracking activity, so the proactive pipeline sees them and the same news is not sent twice.
+<!-- preflight-brief-only:end -->
 
 <!-- flight-compensation-only:start -->
 - A likely compensation claim under [Flight compensation](references/compensation.md) is also worth one notice.
@@ -68,11 +90,15 @@
 
 - Apply a validated amendment or rebooking to the same owner. Update the current facts, keep the as-booked baseline, clear a pending fare candidate the change invalidates and add one activity. Compare provider timestamps so an older confirmation never undoes a newer amendment.
 
+- When a trip's status job carries an older monitoring rules version than the FlightAware connector docs, rewrite its body from the current rules with `cron.update` while reconciling, and record the version in the state file.
+
 <!-- flight-compensation-only:start -->
 - When a journey ended disrupted, check it under [Flight compensation](references/compensation.md) as the status job's compensation step describes, before moving past it or stopping or completing the trip. A booking the traveler cancelled or changed themselves is not a disruption. Leave out a journey whose flights are more than two days ahead: the check reads FlightAware's record of each flight, and there is none yet.
 <!-- flight-compensation-only:end -->
 
 - When a cancellation is confirmed and no replacement exists, set `trip.cancelled` to `true` and stop all of the trip's monitoring jobs.
+
+- Complete or disable a trip's monitoring only after `trip.last_arrival_at` has passed, or every remaining leg is confirmed cancelled or refunded. A quiet run the day before departure is not a reason to stop.
 
 - After the final leg lands, complete a Tracking owner with `tracking.set_status`, which retires its goal-owned jobs. For a user goal, remove the trip's monitoring jobs with `cron.remove` and leave the goal itself to the user.
 

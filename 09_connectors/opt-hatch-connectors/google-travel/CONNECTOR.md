@@ -5,6 +5,10 @@
 <!-- ghotels-fast-reader-only:start -->
 - `hotels-url` builds a stay's Google Hotels address, for an area's hotels or with `--hotel` one hotel's sellers, where a browser task reads their prices, as [Google Hotels](references/google-hotels.md) describes.
 <!-- ghotels-fast-reader-only:end -->
+<!-- hotel-sources-only:start -->
+
+- In a hotel search, [Google Hotels in a hotel search](references/hotel-sources.md) describes the address `/opt/hatch/bin/hotels ghotels-url` builds for the stay's currency and the traveler's country, the browser task that reads it, a hotel's seller read, the report and booking from a hotel's page. Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) owns the comparison (`hotels compare`), the cards and the follow-up.
+<!-- hotel-sources-only:end -->
 
 ## Related skills
 
