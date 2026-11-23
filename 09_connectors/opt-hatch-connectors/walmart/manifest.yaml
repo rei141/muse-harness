@@ -135,6 +135,8 @@ commands:
   call-tool: null
   # The runtime runs Add to cart through this command, under the lock the
   # agent's own cart writes take.
+  place-preapproved: order.place
+  shipping-quote: checkout.prepare
   cart-snapshot: shopping.read
   add-to-cart: cart.prepare
   # The runtime runs Checkout through this command: the cart, its fulfillment

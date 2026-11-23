@@ -1,15 +1,22 @@
 # Browser purchase preapproval
 
-Use `permissions.preapprove` for one browser payment or order through an eligible
+Use `permissions.preapprove` for one payment or order through an eligible
 connected wallet card, including Link and Shop Pay,
 or a payment method the merchant saved for the user.
 A connected wallet with a usable payment method is required even for merchant-saved
-payment. Otherwise the tool returns `wallet_setup_required` with the setup step.
+payment.
 Send one action in `actions`, with `connector: "browser"` and the `binding` below.
-A Shopify UCP checkout completed in this turn or cron run also pays under this
-approval when its `checkout create`, `checkout get` or `checkout update` output
-shows `payment.preapproved: true`. Other checkout integrations use their own
-approval flow.
+
+## How to check out an already-approved purchase
+
+Immediate checkout uses the turn that holds the approval. A scheduled purchase
+inherits its approval in the cron run.
+
+- Catalog offers with a `checkout_token` and a `checkout.rail` of `shopify_ucp`
+  or `ucp_direct` use [UCP checkout](/opt/hatch/connectors/ucp/CONNECTOR.md).
+  On the latest quote, `payment.preapproved: true` means the approval covers payment.
+- Other checkout connectors use their own approval flow.
+- For browser checkout, see **Checkout, renewal, and cancellation** below.
 
 ## Purchase contract
 
@@ -38,22 +45,21 @@ For a bill or fee, describe the payment in `items` with quantity 1 and state
 that no delivery applies in `shipping`. When the user chose no shipping speed,
 `shipping` is the cheapest option.
 
-The card shows `intent` and the max total. A scheduled purchase's card also shows
-how long the approval lasts.
+The approval card shows `intent` and the max total. A scheduled purchase's card
+also shows how long the approval lasts.
 `intent` describes the purchase in one or two short sentences that start with
 "Buy" or its translation. It names the item with its variant and quantity, and
-leaves out shipping and the max total. A scheduled purchase's `intent` also
-states its buying condition and timing. The detailed fields hold shipping,
+leaves the other terms to the chat summary. A scheduled purchase's `intent`
+also states its buying condition and timing. The detailed fields hold shipping,
 sellers, payment, and delegated choices.
 Approval covers the full spec version and merchant charge timing within those terms.
-Checkout derives Link's charge cutoff from that timing without separate expiry approval.
 The max total is the upper limit on the order total, including tax, shipping, and fees.
 The order is charged its checkout total, not the max total.
 `decimal` is the max total in major units:
 ASCII digits, with a `.` before exactly the currency's ISO 4217 decimal places.
 `expires_at` is the deadline to place the order, independent of the wallet card's
 charge cutoff. Write it in RFC 3339, within the next 365 days. Approval for a
-purchase now lasts up to 12 hours.
+purchase now lasts 12 hours unless `expires_at` is earlier.
 When the user sets a shorter deadline for a purchase now, put that deadline in
 `expires_at`; otherwise omit it. For a scheduled purchase, set `expires_at` to
 the end of its buying window. When you omit it, a scheduled approval expires
@@ -70,18 +76,17 @@ suited to the current conversation.
 
 1. Resolve the required purchase choices from the user's request, established
    preferences, and delegated choices. Use wallet calls for missing contact or
-   delivery details. Ask together for choices that remain unresolved.
+   delivery details. Ask about any remaining choices in one message.
 
 2. Set `binding.wallet` only for an explicit user wallet preference whose
    `wallet.list_payment_methods` result has `purchase_preapproval_eligible: true`.
-   For an ineligible preference, offer ordinary checkout approval or another
-   eligible wallet. Pass just
+   For an ineligible wallet preference, offer regular checkout approval or
+   another eligible wallet. Pass just
    `provider` when the user names a wallet. For a specific card, add its exact
    `payment_method_id` from `wallet.list_payment_methods`. Omit `wallet`
    otherwise so checkout selects payment. Do not ask
    for a wallet or card choice before approval. Carry a merchant-saved card
-   preference in the browser assignment. The runtime binds a specified wallet
-   to the browser task.
+   preference in the browser assignment.
    Approval also permits Secure Vault login for this purchase. For a known
    merchant, call `credentials.list` with its site in `domain` and pass any
    confirmed account choice in the assignment. A missing login or unavailable
@@ -89,19 +94,32 @@ suited to the current conversation.
 
 3. Verify the requested items, options, and current prices using merchant pages
    or connector results. Use `browser.open` for a known product URL.
-   Propose a max total for the requested quantity. For a price-triggered
-   purchase, base it on the trigger price. Use published charges or
-   conservative estimates for unknown charges.
-   Do not exceed the user's total budget.
+   Propose a max total for the requested quantity that covers tax, shipping,
+   and fees. For a price-triggered purchase, base it on the trigger price. Use
+   known prices, and reasonable estimates for unknown charges.
+   Do not exceed a budget the user set.
    Do not prepare a cart or enter checkout to get an exact total before approval.
 
-4. Summarize the full spec in chat and ask the user to confirm or correct it.
+4. Summarize the full spec in chat as a list, each line led by a short bold
+   label: the items, the buying condition and timing of a scheduled purchase,
+   delivery or pickup for a physical order, payment, and the max total. Then
+   ask the user to confirm or correct it.
    A confirmation is the user's reply to a summary of the same full spec. Their
    request alone is not one, since the spec adds terms you chose.
-   Request the approval card only after that confirmation.
-   The summary calls it the max total. From the summary, the user knows the item
-   price, the max total, that the difference covers shipping, tax, and fees that
-   checkout adds, and that the order is charged its checkout total.
+   Call `permissions.preapprove` only after that confirmation.
+   The payment line names what will pay. That is the wallet or card in
+   `binding.wallet` when one is set. Otherwise, with one wallet connected, it is
+   the card that `wallet.list_payment_methods` marks `is_default`, or its first
+   card when none is marked. When no wallet is bound and `credentials.list`
+   returned a login for the merchant, a saved card on file pays before the
+   wallet card, so mention it. With Link and Shop Pay both connected and no
+   wallet chosen, leave payment out of the summary.
+   For a physical order, the delivery line names the shipping option, the
+   pickup store, or the local delivery terms. For a shipped order, it also
+   gives the shipping price when the merchant publishes one, or says that
+   checkout sets it.
+   The max total line presents the max total as a ceiling you set to cover
+   the costs checkout adds, such as shipping and tax, and says the user   can change it.
 
 5. For a purchase now, omit `schedule_id`. After `outcome: "approved"`, start
    checkout in this turn. For a scheduled purchase, use the setup
@@ -110,12 +128,12 @@ suited to the current conversation.
 If setup ends without approval, remove a cron created for that setup. An
 existing purchase keeps its cron.
 Changed terms need confirmation; the rest of the spec is already confirmed.
-A general request to try again keeps preapproval as the route. An unanswered
-or undelivered offer of approval at checkout does not select that route.
+A general request to try again keeps preapproval as the payment route.
 
 Use approval at checkout when the user explicitly chooses it. Otherwise,
-offer that route only after repeated technical failures prevent completing
-preapproval or paying under it. Denials and wallet setup requirements do not qualify.
+offer that route when the user hesitates to approve before seeing the final
+checkout details and price, or when technical failures prevent paying under
+preapproval. Denials and wallet setup requirements are not technical failures.
 Explain why checkout approval is needed and that the user must be available
 to approve payment. Switch to alerts without buying only when the user
 chooses that.
@@ -135,29 +153,21 @@ prohibit buying. Call
 beside `binding`.
 
 After approval, use `cron.update` to replace the setup body with these execution
-instructions, filled with the approved terms, buying condition, order deadline, and
-exact sources to check:
+instructions, the approved terms, buying condition, order deadline and exact
+sources to check:
 
 - Check the buying condition against the same item, variant, quantity, and
   seller terms. A failed check is missing data, not a qualifying offer.
 
-- Check `browser.windows` for earlier work on this order. Continue the existing
-  task for this purchase; do not start overlapping purchases.
+- For a qualifying offer before the deadline, read the checkout routes in
+  `~/docs/chat/browser-purchase-preapproval.md` during the run.
 
-- Before the order deadline, buy only when that condition is met. When the
-  product-details response has a top-level `checkout_token` and `checkout.rail`
-  `shopify_ucp`, check it out from this cron run with the UCP connector. Otherwise
-  start `browser.browse` with `task_id: "new"` only when no task exists for this
-  purchase. Start it from this cron run so it inherits this job's approval. Pass
-  the approved terms and ask it to complete and verify the order.
+- Browser questions carry the saved approval and attempt state. A choice
+  outside the approved terms leaves the purchase unfinished.
 
-- Answer browser questions using the saved approval and attempt state they
-  include. If payment is blocked or a choice falls outside the approved terms,
-  tell the browser to leave the purchase unfinished. Disable the cron and
-  describe the blocker in the final message.
-
-- Inspect an uncertain earlier attempt before trying to buy again. Report an
-  order as placed only with merchant confirmation.
+- Disable the cron if checkout is blocked or placement is uncertain. The
+  resolver has the original checkout result, including any merchant reason or
+  setup link, for its handoff to the main agent.
 
 - After verifying the order, call `cron.remove` with `id` set to this run's
   `job_id`.
@@ -173,9 +183,9 @@ is optional; complete it only when its whole request is finished.
 
 ## Checkout, renewal, and cancellation
 
-After approval, continue the existing browser task for this purchase when one
-exists. The browser task that starts paying with the approval holds it. Other
-browser tasks then cannot pay with it, and closing them leaves it in place. A
+Find this purchase's task with `browser.windows`. Pass the approved terms to
+`browser.browse` with the existing task ID, or `task_id: "new"` for a purchase
+without a task. The browser task that starts paying with the approval holds it. A
 task can adopt the approval before payment setup starts. Once payment
 setup starts, the task keeps its payment's approval. Include any earlier payment
 failure or uncertain order in the assignment. Resolve that attempt before changing
@@ -202,8 +212,8 @@ When the user cancels a purchase, remove its cron with `cron.remove` when presen
 Close the purchase's browser task with `browser.windows`, `action: "close"`, and
 the `task_id`, including a waiting or finished task with a saved purchase approval.
 A successful close revokes that approval when that task holds it, or when no
-other open task carries it. Closing a scheduled run's browser
-task stops only that run; `cron.remove` cancels the schedule's purchase. If
+other open task or checkout carries it. Closing a scheduled run's browser
+task stops only that browser task; `cron.remove` cancels the schedule's purchase. If
 closing fails, explain that you could not confirm the work was stopped.
 Stopping work preserves the original `purchase_id` and does not cancel an order
 already placed.

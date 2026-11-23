@@ -1,4 +1,14 @@
 version: 1
+gating:
+  # Every country Hatch serves except the United States, where Expedia is the
+  # lodging connector: the manifest is the rule, enforced for every owner in
+  # the trusted worker, and the connector's gate (hatch_connector_agoda_enabled)
+  # only ramps within it. Add a country here when Hatch launches there and
+  # Agoda should follow. The two test channels are exempt, as Despegar's are,
+  # so a US-owned test VM on them can still run Agoda; prod VMs are not.
+  allowed_countries:
+    default: [CA, MX, JP, SG, GB, AU, NZ, FR, DE, IT, ES, PT, IE, CH, KR, BR]
+    exempt_vm_channels: [internal-test, external-connectors-test]
 metadata:
   visible_in_settings: false
 auth: none

@@ -115,6 +115,22 @@ jq -r '.products[] | [.result_id, .name, (.sale_price // .price), .availability]
 
 ## Buying
 
+Walmart confirms a placed order with `COMPLETED` and an `orderId`.
+
+<!-- purchase-preapproval-on-only:start -->
+### Preapproved shipping
+
+This route uses shipping and the signed-in account's saved card. `get_product_details` identifies the variant, offer and seller. `get_cart` shows whether the approved offer and quantity are already there. Use `update_cart` to add the approved offer to an empty cart. A nonempty cart with a different offer or quantity, extra items, a service plan or enabled substitutions is outside this purchase and stays intact.
+
+`/opt/hatch/bin/walmart shipping-quote --item-id <usItemId> --offer-id <offerId> --seller-id <sellerId> --quantity <quantity>` checks the whole cart and returns a shipping quote without placing an order. A refusal can include Walmart's reason in `message` and a setup link in `action_url`.
+
+On a `quoted` result, `payment.preapproved: true` identifies the payment approval. Compare the selected offer and frozen quote with `payment.spec`: buying condition, item and variant, seller, quantity, destination, arrival, shipping and saved payment method. Compare the total with fees against the approved currency and cap. A missing or conflicting term leaves the purchase unverified.
+
+`/opt/hatch/bin/walmart place-preapproved --quote-id <quote_id>` submits the matching quote under that approval. An uncertain placement keeps the purchase pending across checkout routes. The user’s Walmart order history can confirm it; an empty cart cannot.
+
+### Checkout with an approval card
+
+<!-- purchase-preapproval-on-only:end -->
 - Start checkout with `/opt/hatch/bin/walmart cart-quote`, after the cart is final. It reads the cart and its fulfillment methods and, when exactly one method is eligible and needs no time slot, gets the quote. When the user taps Checkout on the cart, the runtime runs it for you and gives you its receipt. Its `status` says what to do next:
   - `quoted`: show the user the items, total, driver tip, address and arrival as Walmart returned them, and say whether the order ships or is delivered in a time slot.
   - `choose_fulfillment`: offer only the listed methods and let the user choose. Users don't know the difference by name alone, so say what each one means: `SHIPPING` ships the order to their address and it arrives in a few days, with no time to pick, and `DELIVERY` brings it from a nearby store during a time slot they choose. For `DELIVERY`, run `get_fulfillment_slots` with `{"method":"DELIVERY"}` and let the user pick a slot. Then run `request_checkout` with `fulfillmentMethod`, and `slotId` for `DELIVERY`. It charges nothing. Show the quote as for `quoted`.
@@ -131,7 +147,7 @@ jq -r '.products[] | [.result_id, .name, (.sale_price // .price), .availability]
 
 - When `complete_checkout` refuses because the quote is too large or incomplete for one approval card, retrying won't help. Tell the user, and split the cart into smaller orders only if they ask; each order needs its own `request_checkout` and their approval.
 
-- Report an order only from a `COMPLETED` result, with its `orderId`. `FAILED`, `CONFIRMATION_REQUIRED`, `UNAUTHORIZED`, `REQUIRES_SETUP` and `OUT_OF_STOCK` mean this attempt placed nothing: follow its message and the steps below, then run `request_checkout` again and show the new totals before ordering. When `FAILED` says the payment could not be authorized, run `cart-quote` before telling the user anything else: when the card needs verification, Walmart reports it there with instructions.
+- `FAILED`, `CONFIRMATION_REQUIRED`, `UNAUTHORIZED`, `REQUIRES_SETUP` and `OUT_OF_STOCK` mean this checkout attempt placed nothing. After a payment authorization failure, run `cart-quote` before explaining the failure. Include any card verification instructions it returns. After the blocker is resolved, `request_checkout` supplies the revised totals for review before ordering.
 
 - When `complete_checkout` returns `TEMPORARILY_UNAVAILABLE`, any other status, or no result, the order may have gone through. Never retry it on your own: ask the user to check their Walmart order history, and order again only after they confirm no order was placed.
 

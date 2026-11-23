@@ -8,10 +8,10 @@ f6dc02c5d8df3e303a1427b41fa37c770294aba196367c1addc7eb84c81526ff  ./03_docs/docs
 37bc2c1eae3992be834c3c454c31af35fde4aecc9818301157b7849c03e7cc9d  ./03_docs/docs/calls-texts-notifications.md
 785de0ed0f2ec244f9b7fee57e35834d4698e55e17f00907606320fc941a7259  ./03_docs/docs/chat-connections.md
 6fc6f644decd53fc33546594ac80b971c832693619b3c1fbff7491238bf4ea4f  ./03_docs/docs/chat-connections/whatsapp.md
-ab4e618ebc73e4728ea34e71088494d74f1cec36d1bf57a869bfc86e365f6355  ./03_docs/docs/chat/browser-purchase-preapproval.md
+3a1af4569bc0f749a35148b92be0d986d22d45c10fd9cf79b2cb31bce8447f93  ./03_docs/docs/chat/browser-purchase-preapproval.md
 437f522db67aed643d09b0aadddb22bb808d512f6f4756a4de285d0eb27fe4b9  ./03_docs/docs/chat/payments-and-purchases.md
 c00d4c4e147e72ed7ba74868b673f83f283d1984c9f6367af71ee0971b932e74  ./03_docs/docs/chat/scheduling-and-watching.md
-73bf94c1c3796681f190cd80878bb0bef9762e43ac5408e662caa56844efdd7f  ./03_docs/docs/client-surfaces.md
+303977b49221311a2664ce7c0d91aaa36349a23840ba3cfce509b9e7dc44ba84  ./03_docs/docs/client-surfaces.md
 efb19e3f178f2ebac9e371df4dce80cd75f9e000af16482e45cd05954fa22516  ./03_docs/docs/connectors.md
 1d2003054f2a9068b9788f696ceeb2f578d6503fb6b349ac108c986db262ae67  ./03_docs/docs/data-handling.md
 f7873e32020efadbf5dfe920e01bb6eb99dccd6cf87de6ac146d1af90f213546  ./03_docs/docs/devices/charm.md
@@ -31,7 +31,7 @@ c343196badb82658eec7a2c5a5c679cbec5bc72b850618e5e84766e2b97b4316  ./03_docs/docs
 668d9dae6ef64c649b9a601bd7257eaa16172d43d1ee2abd4fad5f7aa30146b3  ./03_docs/docs/ideas.md
 99fbeb100d560214aaf3a02ce0aa2f5c0bfbd983ca23e262af5af9f970cb9189  ./03_docs/docs/media.md
 3aa1197e55b80a60af927595417226232187f290279d8f2e0e24a5b8b946656e  ./03_docs/docs/memory.md
-02d3ed4887c06bf9b3c8e889f27ceb3e53c7d20210509e5874008fcf10c591e2  ./03_docs/docs/muse.md
+344bfb7a43925176d09ae7306f95e7e4389abfc56a20b2a48d24ad80364f2801  ./03_docs/docs/muse.md
 8d62f92d7cdf59d596de6ca2747bf8d6b7a0ed32d70ff81aa7b68045297f43ee  ./03_docs/docs/payments-and-purchases.md
 c74b9c836d8b0ef97526f35309222777643e68f13a0875da9360726400092e9c  ./03_docs/docs/privacy-and-credentials.md
 cecec14b0f2a78de0b9764e92aac731b75fdf76301cb89b63a45a69a1b4bbcb6  ./03_docs/docs/referrals.md
@@ -118,7 +118,7 @@ e9852859f642974287874bfb6bf8afe25102409ffaa23843ee1929f12318b26c  ./08_skills/op
 b83ae19162a653976c89b8d132e3d68fa4f298ef79b6b43ba4a22dd5a8f5c936  ./08_skills/opt-muse-skills/flight-booking/references/merge.md
 3641d2f045b792b79ac9b87d653d3fc20ca2bd9bca7ce1c3a241495fb02c4efb  ./08_skills/opt-muse-skills/flight-booking/references/sources.md
 539142466355a9dca6a81b30096eeb8901d14e67fff2646e4ed8592f879da22d  ./08_skills/opt-muse-skills/flight-booking/skill.yaml
-a90ea8bf1427a08ddbe0414be8dae036fe6d8477a9e28a4f60c81882204ad201  ./08_skills/opt-muse-skills/flight-tracking/SKILL.md
+bae829e277709a01551a6ea06098322ef2bcef2927256a2c17ccf5ffa95b82a5  ./08_skills/opt-muse-skills/flight-tracking/SKILL.md
 0e76d7d9628160c9c59282ab7eb2380752dc7d2aba7028dbb0748e7df66c25b2  ./08_skills/opt-muse-skills/flight-tracking/references/compensation.md
 7ca8e5bafdcb31ecd556a503abcd7128b2abcad8e90a00c6f858174a40c7fd96  ./08_skills/opt-muse-skills/flight-tracking/references/preflight.md
 9c3c9014034c37f41f513ecb4ecd851b9722ee1c27801ea599747ae4401cbdb0  ./08_skills/opt-muse-skills/flight-tracking/skill.yaml
@@ -191,7 +191,7 @@ d9b0043f9ef60e0a86118214b4a64d68b7bc8e2fe221c150d2e2e9a5ac3dcbe3  ./08_skills/op
 01d3c40bc4262a0385d472a156d682ab812eaec0da0643b1a81cb020ef5e7fc5  ./08_skills/opt-muse-skills/muse_db/SKILL.md
 45dff42c5978fe082260b35bd69a836335bd469db5490d99b71b04b4ddffadf4  ./08_skills/opt-muse-skills/muse_db/references/identifiers.md
 6f6bc7289778871ceb5aa821ca385a1efd5125bc23f425c80c6e06fd9702db9c  ./08_skills/opt-muse-skills/muse_db/references/querying.md
-16a5aec5d2952123fabcd30eb49c1989f1b34f9c017ee48533f472f110504caf  ./08_skills/opt-muse-skills/muse_db/references/schema.md
+55840ed17172677a111d045aa4d275e683fa2b0fdd2730c2e426b08c2f89fa93  ./08_skills/opt-muse-skills/muse_db/references/schema.md
 fad7c69cae432209d42069cab64953854f6b9760d9e90b41f610cdbe22f6d440  ./08_skills/opt-muse-skills/muse_db/references/tables/activity.activity_monitor_agent_threads.md
 e3806ded4f8eb2555091424240e45b54b4c0b7b73affce56d23edf98a459396f  ./08_skills/opt-muse-skills/muse_db/references/tables/activity.activity_monitor_carrier_user_messages.md
 d5153361981910b1414a976b9df6d17d4ac6fd70f34f5a7741debfc4ce90c16d  ./08_skills/opt-muse-skills/muse_db/references/tables/activity.activity_monitor_message_threads.md
@@ -339,7 +339,7 @@ b50bf6eb4621e0f6410274aee754bb9755fdf401cac5ae3043d2dcb8ad83d787  ./08_skills/op
 4ec27dfcd1281a638f015825b2461511442c3a2feb6975f7464c6b6994d9523a  ./08_skills/opt-muse-skills/muse_db/references/tables/runtime.resources.md
 ca6557ba90132210d4bdbeb873bbcef0148642436d3d3f722401b993dd371272  ./08_skills/opt-muse-skills/muse_db/references/tables/runtime.search_documents.md
 cece563b29ec7b606187fe36768fd7aae8b26d892a8db79916a8a43abc4294d2  ./08_skills/opt-muse-skills/muse_db/references/tables/runtime.skill_invalidation_state.md
-ab545836ddd4509e29c7763dd92a61605b51215854d01c0eddb6c754984823e6  ./08_skills/opt-muse-skills/muse_db/references/tables/runtime.stripe_link_spend_requests.md
+fcf3af699fb170633423020221d4df28d5f6fab45649cbc52260c742e265686f  ./08_skills/opt-muse-skills/muse_db/references/tables/runtime.stripe_link_spend_requests.md
 07b770fdba2e86fc9737463bcf498ee1d13e4642ec888ffefaf180341ad5cbb7  ./08_skills/opt-muse-skills/muse_db/references/tables/runtime.summaries.md
 d2626036b40133725d93c1c8899836f8ef1e14150a6dd619d62865f9fe20b6ff  ./08_skills/opt-muse-skills/muse_db/references/tables/runtime.tool_calls.md
 e62e1702fef6221185d47d919f9f3cc6a1259fe2d5200e299ca4dded36c289a2  ./08_skills/opt-muse-skills/muse_db/references/tables/runtime.tool_outputs.md
@@ -474,7 +474,7 @@ aba40f04832864425b2fc40ce46800dfb5d9da2cc1b5ffa0a1af8c4ee829b189  ./08_skills/op
 2d75e4338075ccf6236fefc87d96e8896e46f943969091c6cb61bf90f88254c6  ./08_skills/opt-muse-skills/workout-planning/skill.yaml
 1e48f7d58e36608f269e62581666311decc3b7d7f74509abeba9a5e6b8c3688f  ./09_connectors/opt-hatch-connectors/agoda/CONNECTOR.md
 ef6ed4f8441796ea7eb30615c035ef7632956ae592e34b7396b3a9e672a6b518  ./09_connectors/opt-hatch-connectors/agoda/connector.yaml
-f7412744476264df05dc4b2faf5ad480affbdbfc0301bd3f0293ce61943f100f  ./09_connectors/opt-hatch-connectors/agoda/manifest.yaml
+51b4dedc881d2672de0d60e3b89e7bd8291a92df3afb6f010359031ebe95a633  ./09_connectors/opt-hatch-connectors/agoda/manifest.yaml
 69f67fa768364713f578d5b33f0e923715dc99f067da88628fa5be94f7a3f433  ./09_connectors/opt-hatch-connectors/ahrefs/CONNECTOR.md
 9942203064651883bd853a1117d5846acfac49e40e1657a9e0496bef6fe8e8a4  ./09_connectors/opt-hatch-connectors/ahrefs/connector.yaml
 4e14c97e5a5e9ba0870d79c30ff02717975e476786e54d5b20a41806222828e9  ./09_connectors/opt-hatch-connectors/ahrefs/manifest.yaml
@@ -535,6 +535,9 @@ bb8ffde5619cb739964d352a0815577009fdfc38fa28c630eb81c0ff2451058e  ./09_connector
 ec437f34504e46f9ece45a0adf36d2d1843d304b32eca4a6d337898faf938519  ./09_connectors/opt-hatch-connectors/despegar/CONNECTOR.md
 d56e9a35a0f5ed957c52c69c38467a9ff8319187346faed76e7eeb915af7ae9c  ./09_connectors/opt-hatch-connectors/despegar/connector.yaml
 4fad575219b0a998489dec9adc9888d225b2c00ff9994f5df315635bc8ede31e  ./09_connectors/opt-hatch-connectors/despegar/manifest.yaml
+d92ab6d72cf7ff80a9e22833409922267930302934ead5f7d6c16822a3d3f59b  ./09_connectors/opt-hatch-connectors/dreamrender/CONNECTOR.md
+e14493dc52cbf49c6eef6dfc452f6318d3e437f476a728a4fb1c14947f7da31e  ./09_connectors/opt-hatch-connectors/dreamrender/connector.yaml
+54bc83e89506edbb179654b517d8f658593e7480e0f067ea175c5de18d47aa7c  ./09_connectors/opt-hatch-connectors/dreamrender/manifest.yaml
 004e54a6992d1220bc82d41e7a578a4f6bcd88d58760bb4a77ee7a2f51c9fc8e  ./09_connectors/opt-hatch-connectors/dropbox/CONNECTOR.md
 32f2103797d14e79833061026f78f19d57140437218550bf3d2664ec9106c6e2  ./09_connectors/opt-hatch-connectors/dropbox/connector.yaml
 90e7dc3c5a2ba83c554b1c20946787318d24fd8012e204681227fab21cc82107  ./09_connectors/opt-hatch-connectors/dropbox/manifest.yaml
@@ -610,7 +613,7 @@ d3308ac7615df1637f2aed229367f3c9bff9bc1ea5f4882df2d52769a10e46fd  ./09_connector
 1c2c4514b7950f54c5d61975676c8940cde65ca38780447461e5333f417106e8  ./09_connectors/opt-hatch-connectors/findtime_io/CONNECTOR.md
 fbd5b09f0afaedba92e2683019bf6ecab399fb2947112b98aba18ec6120655ab  ./09_connectors/opt-hatch-connectors/findtime_io/connector.yaml
 c85495659b4f821b41d70fa6990856fed23b002615569ee18967e6ec51c4795e  ./09_connectors/opt-hatch-connectors/findtime_io/manifest.yaml
-36ff4555ea6dfad2d02493ea8ccb853b620145ac5013007b0242a5483602f5d9  ./09_connectors/opt-hatch-connectors/flightaware/CONNECTOR.md
+fa679e854c163ceb11704ad66b07a320b8e2be72eab20db274d5738d190f5f5d  ./09_connectors/opt-hatch-connectors/flightaware/CONNECTOR.md
 f036be119d6cf76eac9cba3edaf7e270b208b9962e8353d8365cf0ea706387be  ./09_connectors/opt-hatch-connectors/flightaware/connector.yaml
 79c36d7b15b0baa86e2ec520dac923b2d694f908868c258ae140611c7a359c03  ./09_connectors/opt-hatch-connectors/flightaware/manifest.yaml
 6d282401ae28e97b374ca697ecc71aefad1057ca43c0d58743b2211a9d588427  ./09_connectors/opt-hatch-connectors/function_health/CONNECTOR.md
@@ -784,7 +787,7 @@ bb28606e7e38c1285b3ad2801545d5c51d4f97e0678fe0a067b7b8bd5926ee09  ./09_connector
 b4d85c2812b0cec5ef44d157bfb76409f409501752e8683c47fa06d243fbcb5f  ./09_connectors/opt-hatch-connectors/muse_mail/CONNECTOR.md
 c1fe93f3702135be32158673d6393fd9ead37598f23997ea5c2e8d46222aa4ab  ./09_connectors/opt-hatch-connectors/muse_mail/connector.yaml
 589d2c9a4c64b1ad51fd7a84487499a92b22fb2a0944e5d81f5821a5f4a40b0b  ./09_connectors/opt-hatch-connectors/muse_mail/manifest.yaml
-811186c3572f637a9344e293b30f5467131beb720eded8689c2ca6d52e98fbbe  ./09_connectors/opt-hatch-connectors/muse_mail/references/advanced.md
+4ee68ef8c1e1affd8fa7ce62d3dc028a74f8be9ce33ccb96eaf2d490b4ab5396  ./09_connectors/opt-hatch-connectors/muse_mail/references/advanced.md
 6d90fbe5f1641c6ebfe966e464e7df916559134408535cfff7bb62abf6a32fa1  ./09_connectors/opt-hatch-connectors/myprotein/CONNECTOR.md
 ff01d6dfd8dc952e1c0f0fb31a7bc0e079e4ef22b461e25e4ca9cd653c2f772e  ./09_connectors/opt-hatch-connectors/myprotein/connector.yaml
 6c9bcdb90d7532f4661677a1e8d31180064716fd87360679202738db816f8179  ./09_connectors/opt-hatch-connectors/myprotein/manifest.yaml
@@ -906,9 +909,9 @@ fa2478535b9fab89ff119dc4bbe13b3c33cac37ed879f91acd8928a68b72b911  ./09_connector
 e1796e9369d5ae5997b15507cbae6762ee09ced3949bdfae6945075f96136bc6  ./09_connectors/opt-hatch-connectors/stripe-link/CONNECTOR.md
 087bf1f061431e6e79d2b5da692390142c6c46842007c2e3f50541903c62d65b  ./09_connectors/opt-hatch-connectors/stripe-link/connector.yaml
 2bd9e47ede41a4683cc28ff910df1ea1ad576c8e0bc6a624b2bef9b3f3e656d0  ./09_connectors/opt-hatch-connectors/stripe-link/manifest.yaml
-0f415085031e3c84456ac4993427f19f075d7cbda6050e667005dd7a36d4cb7c  ./09_connectors/opt-hatch-connectors/stripe/CONNECTOR.md
+34fc8f252479ca26528f7b9111fd8148cae0653d45ce41db421e8e3d405fdcf7  ./09_connectors/opt-hatch-connectors/stripe/CONNECTOR.md
 4ca7d04f1e615ba49293b4b2efe3728a6607f8589ba2072b82b4b90581759df0  ./09_connectors/opt-hatch-connectors/stripe/connector.yaml
-4a612518c332b3027d493f6b6dab0ad67f46224c9bd68783b060050e893ab8e2  ./09_connectors/opt-hatch-connectors/stripe/manifest.yaml
+f840d34f8160d695680143da9abff4f489ed90c6e20d86725624372f17b95155  ./09_connectors/opt-hatch-connectors/stripe/manifest.yaml
 7ff17bb3dfb40917136426d8c9f147cc1975624fc2704d01bf58ba99eccd8f15  ./09_connectors/opt-hatch-connectors/studocu/CONNECTOR.md
 329ed79facf4bdf2e66ec20421f2074e1be637b7a741dc2452eec933eeeaddfc  ./09_connectors/opt-hatch-connectors/studocu/connector.yaml
 1b38de955f5ceb68f78fd264823eed92af363206d3d21511caa1d885015d7535  ./09_connectors/opt-hatch-connectors/studocu/manifest.yaml
@@ -962,9 +965,9 @@ da4c344a1ee888191b6fce34eb742b13fd6391057e2c87eebef064805d6269a2  ./09_connector
 c6bf6ef9549db63d79a70582db960b65ef61b84b3ce1bea16aefe41a2572c52a  ./09_connectors/opt-hatch-connectors/vritto/CONNECTOR.md
 2a6a380f5e4ce5fcedd512d0b691ea919057a8166f675ae295b1e3d662e628d5  ./09_connectors/opt-hatch-connectors/vritto/connector.yaml
 5b58a4cb51a25b4747977d8c6caccece18df5a42f5b58c52f9b410c810d5777a  ./09_connectors/opt-hatch-connectors/vritto/manifest.yaml
-fe64811a8aa28a7e8b20333f6c51e0a0ff200c6f7d341b743ece55fc6f7ce7eb  ./09_connectors/opt-hatch-connectors/walmart/CONNECTOR.md
+06f560cd0514944045a4afa88ff4abe6e5165f9fe9752f76b6dfbf2996a852b4  ./09_connectors/opt-hatch-connectors/walmart/CONNECTOR.md
 532992e5ce1de7187c8f5a8d217f339a7bb4f552b9cc77bcc22ca31dabbd1c41  ./09_connectors/opt-hatch-connectors/walmart/connector.yaml
-6bf56b677ca79d66acc9b7303d00b0b896a3eb2078747fc75d4f54171e3d3dfc  ./09_connectors/opt-hatch-connectors/walmart/manifest.yaml
+fe1fa1bc8e4136012639a78df66f0261ec8bc6b4649b930c8cecde5aabd13983  ./09_connectors/opt-hatch-connectors/walmart/manifest.yaml
 e929bb6ea36d7f9ef98cdfd87c73df9b5dee6fa15b1803643d3585c138b9b39b  ./09_connectors/opt-hatch-connectors/warp/CONNECTOR.md
 33b68563e9e75c2f385d95bcddae3efb2b13ee66a3aa7608fdbb6e3f95666f0e  ./09_connectors/opt-hatch-connectors/warp/connector.yaml
 37e612803f324f9ac5e609211e9ba157a975e03129c21b28ce07c8243744437b  ./09_connectors/opt-hatch-connectors/warp/manifest.yaml
