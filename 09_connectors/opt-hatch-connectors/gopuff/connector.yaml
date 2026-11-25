@@ -1,0 +1,11 @@
+id: gopuff
+title: "Gopuff"
+description: "Order groceries, snacks, drinks and household essentials for delivery from Gopuff, and track and cancel orders."
+aliases: [gopuff-connector-cli]
+include_in_prompt: false
+require_auth: true
+availability:
+  gk: hatch_connector_gopuff_enabled
+  confidential_vm: false
+auth:
+  authorize: cli

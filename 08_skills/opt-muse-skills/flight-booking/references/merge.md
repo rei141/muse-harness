@@ -23,6 +23,8 @@
 <!-- connector-duffel-only:start -->
 
 - A trip Duffel sells at about the same price books with Muse: its row points at the Duffel offer, its price is Duffel's, and the source's own quote stays under `price.source_quote`. A Duffel offer on the same flights that the policy would not book through Duffel, such as easyJet's, is a price note under the airline's trip, not a second row to the same site.
+
+- A Duffel offer on the same flights that stays its own row, above that price band or unmatched because the site's row names no flight numbers, is paired with the site's row: the two name each other under `companion` and each carries the other's price under `also`. A dearer Duffel row sits just ahead of the site's row; a cheaper one keeps its own place in the order. Present the pair as one trip with two ways to book, booking with Muse at Duffel's price or on the site at the site's, give both prices, and let the traveler choose.
 <!-- connector-duffel-only:end -->
 
 - Keep every source file and the merged file unchanged until the list is created, and run a new merge for a new search, since the rows point at them.
@@ -33,7 +35,7 @@
 
 ## What to decide from the output
 
-- Choose the trips to show from `lines`, which rank the kept trips cheapest first in the trip's currency, and build each row from its `trips[].row` unchanged, as [Flight rows](flight-rows.md) describes.
+- Choose the trips to show from `lines`, which rank the kept trips cheapest first in the trip's currency, except that a Duffel row lifted ahead of a cheaper site row for its flights sits just ahead of it. Take the cheapest trip from `cheapest`, the pointer of the cheapest kept trip with both halves of a pair included, not from the first line. Build each row from its `trips[].row` unchanged, as [Flight rows](flight-rows.md) describes.
 
 - A trip flagged `currency_mismatch` is priced in another currency. Say so before comparing it with the others, and leave the amount in its own currency: a converted figure would be a price no seller quotes.
 
@@ -46,8 +48,13 @@
 ## Merge again when the browser reports
 
 <!-- gflights-first-only:start -->
-- Show the merged list from the CLI sources in the same turn, without waiting for the browser, and let the traveler know, in whatever words fit the conversation, that they needn't wait for it and that a message follows only when it changes the picture or when the read ends without trips. When the browser reports, write its trips as [Read Google Flights](google-flights-read.md) describes and merge once more with `--source browser=FILE` and the same sources. Send one follow-up with only the trips the new merge marks `better` that also meet every limit the traveler set, saying what makes each better, and send nothing when none qualify. When the traveler chooses a trip before the browser finishes, let it finish and merge before booking, suggest a `better` trip in a sentence or two, and otherwise go ahead with their choice.
+- Show the merged list from the CLI sources in the same turn, without waiting for the browser, and let the traveler know, in whatever words fit the conversation, that they needn't wait for it and that a message follows only when it changes the picture or when the read ends without trips. When the browser reports, write its trips as [Read Google Flights](google-flights-read.md) describes and merge once more with `--source browser=FILE` and the same sources.
+
+- Send one follow-up with only the trips the new merge marks `better` that also meet every limit the traveler set, after the second look a connector offers them (below), saying what makes each better. Each goes out with the row its final routing gave it; a `companion` on that result is the connector's row for the same flights, to include so the traveler can book them with Muse at the connector's price. Send nothing when none qualify. When the traveler chooses a trip before the browser finishes, let it finish and merge before booking, suggest a `better` trip in a sentence or two, and otherwise go ahead with their choice.
 <!-- gflights-first-only:end -->
 <!-- gflights-first-off-only:start -->
 - Show the merged list from the CLI sources first, and when a browser search is running as well, let the traveler know. When it reports, write its trips in the flight-row format and merge once more with `--source browser=FILE` and the same sources, then present one replacement list that says it supersedes the earlier one if a `better` trip appeared and the traveler has not chosen yet.
 <!-- gflights-first-off-only:end -->
+<!-- connector-duffel-only:start -->
+- Before a follow-up or replacement list goes out, give Duffel a second look at the `better` trips the list will carry, at most three and no others, since each look is one Duffel search: for each that carries a `duffel_recheck`, run that command into its own file and route the trip again with `flights route --trips MERGED_FILE --offer /offers/N --duffel RECHECK_FILE --prepare`, once per trip. A trip that now routes to `duffel` goes into the list with the `row` that `flights route` prints and no companion, since it books with Muse itself; otherwise keep the merge's row and the `companion` the result names.
+<!-- connector-duffel-only:end -->

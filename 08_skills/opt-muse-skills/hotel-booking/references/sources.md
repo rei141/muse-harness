@@ -37,17 +37,27 @@ wait
 
 - One search per source per request. A source that fails, times out, is rate limited or finds nothing is left out and noted in the reply, and that one attempt is its share of the search: a retry loop, a changed query to get around a limit, or its website in place of a refused call would spend the user's time on a source that has answered. Each source's own docs say how its failures read.
 
-- Keep every source file unchanged until the cards exist: the cards and the comparison read them as saved.
+- Keep every source file, and the merged file below, unchanged until the cards exist: the cards read the connector files through the merged file, and the comparison reads them as saved.
 
 ## Show the connectors' cards
 
 - Read the files with one `hotels list` call rather than by hand: `/opt/hatch/bin/hotels list --source expedia=/tmp/nyc-expedia.json --source agoda=/tmp/nyc-agoda.json` prints one line per hotel from each file, with its id, stay total, cancellation, room, address, stars and rating, in the file's order. Pick the cards from those lines.
 
-- Show each connector's qualifying hotels as native hotel cards with `travel.create_hotel_results_widget` from its unchanged search file, as its doc describes, with up to four `hotel_ids` chosen for this stay: each hotel there for a reason, as [hotel comparison](hotels.md) ranks them. One card list per connector that returned qualifying hotels, the connector that books in chat first (Expedia, Duffel), then the one that books on its own site (Agoda). When the tool answers that the hotels can't be shown as cards, follow that connector's doc for its other presentation.
+<!-- expedia-hotel-merge-off-only:start -->
+- Expedia's hotels are their own card list: show its qualifying hotels as native hotel cards with `travel.create_hotel_results_widget` from its unchanged search file, as its doc describes, with up to four `hotel_ids` chosen for this stay, each hotel there for a reason, as [hotel comparison](hotels.md) ranks them. Where Expedia is available it is the lodging connector, so its list is the search's.
+
+<!-- expedia-hotel-merge-off-only:end -->
+- <!-- expedia-hotel-merge-off-only:start -->The other connectors' hotels share one card list. When two or more of them returned qualifying hotels<!-- expedia-hotel-merge-off-only:end --><!-- expedia-hotel-merge-only:start -->The connectors' hotels share one card list, Expedia's among them. When two or more connectors returned qualifying hotels<!-- expedia-hotel-merge-only:end -->, merge their unchanged files with `hotels merge`, naming each by its connector id, with the stay's currency, and write the merged file with `--out`; add `--free-cancellation` when the user asked for free cancellation, so an offer that is free to cancel stands for a hotel over a cheaper one that isn't. When one connector alone returned hotels, show its own file as its doc describes, since its own list keeps that connector's See all and there is nothing to merge:
+
+```sh
+/opt/hatch/bin/hotels merge --source duffel=/tmp/lisbon-duffel.json --source agoda=/tmp/lisbon-agoda.json --currency EUR --out /tmp/lisbon-hotels.json
+```
+
+- A hotel that more than one connector sells appears once in the merged list: the offer that books in chat stands for it when it costs about the same (at most the larger of 15 in the stay's currency or 3% more than the cheapest), else the cheapest, and the other connector's offer is under `also`. `lines` rank the hotels cheapest first in the stay's currency and say where each books; a total in another currency is flagged, never converted. Choose up to four hotels for this stay from those lines, as [hotel comparison](hotels.md) ranks them, and show them as one card list with `travel.create_hotel_results_widget`: `path` the merged file, `hotel_ids` their `hotel_id` values, the standing offer's, since an `also` offer's id shows the same card with the standing offer's terms (the tool's answer says so under `hotels_replaced`). The tool's answer lists each card's connector, for your follow-ups, and whether it books in chat or on the seller's site. When it answers that a connector's hotels can't be cards, merge the other connectors' files without it and follow that connector's doc for its other presentation.
 
 - When no hotel meets a limit the user set, such as a nightly budget, still show the closest few as cards from the connector that came nearest, and say in the paragraph that none met the limit and by how much the closest misses it. The user asked to see what the search found, and the cards are where they compare and book. A text list of links is for a client without cards.
 
-- Create the lists in the main conversation and reply with one message: the lists first, then one short paragraph that recommends a stay and says why it fits this user, with the main tradeoff of one or two alternatives in a clause each. Introduce each list by where it books: Expedia's and Agoda's by their names, since the user books with them, and Duffel's as the stays that book here in chat, since the user never deals with Duffel and its cards name no provider. Notes the sources' docs require, such as a failed source or hotels left out, follow in the same message.
+- Create the lists in the main conversation and reply with one message: the lists first, then one short paragraph that recommends a stay and says why it fits this user, with the main tradeoff of one or two alternatives in a clause each. Don't introduce a list by its connector or name a connector in the message, whatever the list: Expedia's, a merged list, or one connector's list shown from its own file. The cards carry their own branding where a provider is named, and the user compares and books from the cards. The connector ids in the tool's `hotels_shown` answer are for your own follow-ups, not for the reply. Where it matters to the recommendation, say that a stay books here in chat or on the seller's site, as that answer's `books` says, without naming the connector. Notes the sources' docs require, such as a failed source or hotels left out, follow in the same message.
 <!-- google-hotels-beside-connectors-only:start -->
 
 - Let the user know, in whatever words fit, that Google Hotels is still being checked and that a message follows only when it finds a lower total for a shown hotel or a hotel worth adding.
@@ -61,5 +71,5 @@ wait
 
 ## When Google Hotels reports
 
-- Save the report, run `hotels compare` with every connector file behind a card list, and show its cards as one more list, as [Google Hotels read](google-hotels-read.md) describes. When the user chooses a stay before the read reports, go ahead with their choice. When the read then reports a lower total for that same hotel before they approve, bring it up in a sentence so they can choose.
+- Save the report, run `hotels compare` with every connector file behind a card list (the connectors' own files, not the merged file), and show its cards as one more list, as [Google Hotels read](google-hotels-read.md) describes. When the user chooses a stay before the read reports, go ahead with their choice. When the read then reports a lower total for that same hotel before they approve, bring it up in a sentence so they can choose.
 <!-- hotel-sources-only:end -->

@@ -29,11 +29,13 @@
 
 - Book through the connector that sells the chosen itinerary, as its docs describe.
 
-- Book on the airline's website instead when the traveler pays with miles, points, credits or a certificate, when the airline's own fare is meaningfully better, or when no connector can sell the trip. That runs in a visible browser task with [browser booking](/opt/muse/assets/booking/references/browser-booking.md), since sign-in and payment need the user.
+- Book on the airline's website instead when the traveler pays with miles, points, credits or a certificate, when the airline's own fare is meaningfully better, or when no connector can sell the trip. That runs in a visible browser task with [browser booking](/opt/muse/assets/booking/references/browser-booking.md)<!-- travel-browser-preapproval-off-only:start -->, since sign-in and payment need the user<!-- travel-browser-preapproval-off-only:end --><!-- travel-browser-preapproval-only:start -->, approved first as **Book on the airline's website** below describes<!-- travel-browser-preapproval-only:end -->.
 
 - When the browser task books the flight, say in its assignment why the airline's site rather than a connector: miles, points, credits or a certificate; a better airline fare; available flight connectors do not sell the chosen trip; no flight booking connector is available; a connector booking that failed; or the user asked for the airline's site.
 
 - Google Flights sells nothing. A price it shows is a lead until a connector or the airline reproduces it.
+
+- When the airline's own site fails before the fare is chosen, with an error page or an empty fare list for a flight the schedule shows, rather than a sold-out fare, do not retry the site: route the trip again and book it through a connector that sells it, and when none does, give the traveler the airline's booking link for the chosen flights and say what failed.
 
 ## Review and book
 
@@ -47,8 +49,21 @@
 <!-- duffel-payment-readiness-only:end -->
 - Follow [checkout](/opt/muse/assets/booking/references/checkout.md) for the final refresh, worse terms, approval and an uncertain result. For a flight, look for changes to bags, airports and the operating carrier as well as the fare, seats and schedule.
 
-- The final review shows the exact itinerary, traveler count, cabin and that same fare brand name, seats, bags, total, the loyalty program on each traveler's booking, any credits or points applied, the amount charged and the fare rules.
+- The final review shows the exact itinerary, traveler count, cabin and that same fare brand name, seats, bags, total, the loyalty program on each traveler's booking, any credits or points applied, the amount charged and the fare rules. A seat counts as assigned only when the seller's confirmation shows it, and as paid only when the receipt does.
 
 - For flights, the confirmation is the airline's booking reference with the status of each ticket. A hold or pending ticketing is not a completed booking.
 
 - With the confirmation, when the user has a connected calendar, offer once to add each flight to it, with the flight number, airports, airport-local times and the booking reference, and add them when they accept, after checking that calendar for an event that already covers the flight, since Gmail adds flights on its own. Leave the offer out when no calendar is connected, when they declined it for this trip, or when they asked for no calendar entries.
+
+<!-- travel-browser-preapproval-only:start -->
+## Book on the airline's website
+
+- When the route is `airline_site` and `permissions.preapprove` is available, the user approves the booking before the browser task, and the task books without another card. Follow [approve first](/opt/muse/assets/booking/references/approve-first.md). Without the tool, or for a booking in the traveler's own browser (`browser` set to `device`), book as **Review and book** describes, with the approval at checkout.
+
+- Before the review, read the exact fare for the chosen flights on the airline's site in a research task, as browser booking's **Research offers** describes, unless the trip came from the airline's own connector with its price.
+
+- Signing in to the airline's own site puts the traveler's status and miles on the booking, so the sign-in option comes first when the profile lists their program with that airline.
+
+- `intent` reads like "Book <airline> <route> <dates>, <travelers>, <fare>". `requirements` carry the fare brand, bags, seats and refund terms. The task starts from the decision's link, in a visible browser task.
+<!-- travel-browser-preapproval-only:end -->
+

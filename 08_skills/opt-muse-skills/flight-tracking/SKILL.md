@@ -4,9 +4,11 @@
 
 - Identify the operating carrier, flight number, local departure date and airports from the request, memory or an authorized confirmation. Codeshares, repeated flight numbers and local dates make a flight number alone ambiguous. Use Flight Booking when the user is choosing a new flight.
 
-- Read the dated flight's live status from a flight-status source such as FlightAware, even for "when's my flight?" or a remembered time, since memory identifies the trip but does not verify its schedule. Confirm a consequential change with the operating airline or airport. Label scheduled, estimated and actual times as such, and add the terminal, gate or connection impact when it helps.
+- Read the dated flight's live status with the [FlightAware](/opt/hatch/connectors/flightaware/CONNECTOR.md) connector CLI, even for "when's my flight?" or a remembered time, since memory identifies the trip but does not verify its schedule. When the CLI returns no record, check the identifier, the local date and the airports as the connector doc says before concluding anything, then say so and read the operating airline's or airport's page. flightaware.com is not a page to open. Confirm a consequential change with the operating airline or airport. Label scheduled, estimated and actual times as such, and add the terminal, gate or connection impact when it helps.
 
 - A missing signal or a delayed feed establishes neither a cancellation nor a safe connection.
+
+- A seat, an upgrade or a payment is selected, assigned or paid, three different states. For a question about one, read the booking record or the receipt and say which state it shows; the boarding pass settles the seat.
 
 - A one-time status check does not create a watch, a goal or a Tracking item.
 
@@ -26,7 +28,7 @@
 
 - Store the minimum machine-readable state in `~/workspace/goals/<goal-slug>/hidden_files/travel/flight.json`. Use it only as the owner's job state.
 
-- Record the booking and source fingerprints, the traveler relationship and count, the as-booked itinerary, the paid total and currency, the fare terms, the current facts, the last comparison and any pending fare candidate, the last notified facts and fingerprints, failure counts, the ids of the jobs that exist, the monitoring rules version from the FlightAware connector docs, and under `notices` the fingerprint and time of each notice sent.
+- Record the booking and source fingerprints, the traveler relationship and count, the as-booked itinerary, the paid total and currency, the fare terms, the current facts, the last comparison and any pending fare candidate, the last notified facts and fingerprints, failure counts, the ids of the jobs that exist, the monitoring rules version from the FlightAware connector docs, and under `notices` the fingerprint and time of each notice sent. Keep each leg's last notified facts in their own `last_notified` object, with at least `departure_gate`, `terminal`, `departure_estimate` and `status`, and the first gate ever seen for the leg in `first_observed.departure_gate`, both apart from the `current` facts any run may overwrite: the comparison rules read them, a sent notice or a departure brief that names the gate updates `last_notified`, and nothing else does. A state file from before these objects existed gets `last_notified` rebuilt from the gates its recorded notices carried, and `first_observed` from the first gate the next run sees.
 
 - Keep a top-level `trip` object current on every write: `first_departure_at` and `last_arrival_at` are RFC 3339 times with offsets from the current itinerary across every leg, and `cancelled` is `true` once a cancellation with no replacement is confirmed. Ideas reads this object to find trips that still need a stay or car booked, so it describes the whole trip rather than the next leg.
 
@@ -52,7 +54,7 @@
 
 - When Duffel is available, create the fare job only when the paid total, currency and fare terms are known, using its fare-check guide under **When available**. Otherwise record the trip, run the status job, and ask a present user for the missing facts.
 
-- Write each job's body so it stands alone, because the cron worker sees neither this skill nor the conversation. Include the owner, the state file path, the exact legs and booked baseline, the exact commands each run needs, the monitoring rules version and its per-run check, the comparison and alert rules from the connector docs and from **Decide what to tell the user**, the deduplication rule, failure handling, cadence changes and stop conditions.
+- Write each job's body so it stands alone, because the cron worker sees neither this skill nor the conversation. Include the owner, the state file path, the exact legs and booked baseline, the exact commands each run needs, the monitoring rules version and its per-run check, the comparison and alert rules from the connector docs and from **Decide what to tell the user**, including that a gate comparison reads the leg's `last_notified.departure_gate`, or `first_observed.departure_gate` while no notice or brief has named a gate, and not the previous run's reading, the deduplication rule, failure handling, cadence changes and stop conditions.
 
 - Record the ids of the jobs that exist in the state file and read each job back with `cron.view` after `cron.add` or `cron.update`.
 
@@ -131,6 +133,8 @@
 ## Websites
 
 - Use `browser.browse` to confirm a change on the operating airline's flight-status page or the airport's departures and arrivals board. These carry gate and rebooking details first, in every country.
+
+- flightaware.com is not a website to browse, in a status answer or in a scheduled job: the FlightAware connector carries the same schedule, status, position and airport data, and the site refuses automated visits. A browser task that reads a live tracker gets the page to read in its brief and the instruction not to open flightaware.com, since the browser agent does not read this skill.
 
 - [Flightradar24](https://www.flightradar24.com/) shows where the aircraft is. Its map position does not confirm boarding, gate or departure instructions.
 

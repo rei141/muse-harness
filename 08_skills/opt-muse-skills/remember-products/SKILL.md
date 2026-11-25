@@ -18,6 +18,12 @@
 
 - Remove any `MEMORY.md` line about a product you save.
 
+## Build a page of saved products
+
+- When the user asks for a page or Space showing saved products, check `INDEX.md` first. Present the existing page when its `page: <slug>` entries match the requested lists, unless the user asks for a new page or design.
+
+- Otherwise create the page with `artifact.create_web_fullstack`, using the user's words as the request. Its builder adds the SDK's saved-products action and links the selected lists.
+
 ## Change a list
 
 - Run `product-lists` with no arguments to see its `remove`, `move` and `delete` commands. `remove` and `move` take the IDs that `show` prints, and `delete` takes a list name.
@@ -43,6 +49,12 @@
 - Use plain text only for a product with no marker: one you removed, or one the resolver returned no marker for.
 
 - Mention each list's `notes`, with the product's marker in place of its name. Notes say when a price changed, a product is out of stock, or a price is still the saved one because it wasn't refreshed. Browser and Walmart prices aren't refreshed, and a catalog refresh can fail.
+
+- Adding, removing or moving a product updates linked stateful pages automatically. Use `artifact.edit` when the user asks to change the page itself.
+
+## Keep pages current
+
+- When `product-lists delete` says the list was shown on a page, that page now says the list is gone. Check `INDEX.md` for another list marked with the same page; when none is, offer to delete the page, and delete it with `artifact.delete` if the user agrees.
 
 ## Available connectors
 

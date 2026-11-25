@@ -76,6 +76,8 @@
 
 - [Instacart](/opt/hatch/connectors/instacart/CONNECTOR.md) for grocery search, carts and checkout links at the user's chosen store.
 
+- [Gopuff](/opt/hatch/connectors/gopuff/CONNECTOR.md) for delivery in as little as 15 minutes of groceries, snacks, drinks, alcohol and household essentials, ordered and tracked on the user's Gopuff account.
+
 - [Grab](/opt/hatch/connectors/grab_mcp/CONNECTOR.md) for grocery search, carts and checkout.
 
 - [Deglaze](/opt/hatch/connectors/deglaze/CONNECTOR.md) for the user's saved recipes, meal plans and grocery lists.
@@ -84,7 +86,7 @@
 
 - [Walmart](https://www.walmart.com/) for grocery delivery and pickup in the US, which Instacart does not cover.
 
-- [Tesco](https://www.tesco.com/groceries/), [Sainsbury's](https://www.sainsburys.co.uk/) or [Ocado](https://www.ocado.com/) for groceries in the UK, where Instacart does not deliver, and the user's chosen supermarket elsewhere.
+- [Sainsbury's](https://www.sainsburys.co.uk/) or [Ocado](https://www.ocado.com/) for groceries in the UK, where Instacart does not deliver, and the user's chosen supermarket elsewhere.
 
 - The restaurant's own ordering page, [DoorDash](https://www.doordash.com/), [Uber Eats](https://www.ubereats.com/) or [Grubhub](https://www.grubhub.com/) for prepared meals in the US, and [Deliveroo](https://deliveroo.co.uk/), [Just Eat](https://www.just-eat.co.uk/) or [Uber Eats](https://www.ubereats.com/gb) in the UK.
 

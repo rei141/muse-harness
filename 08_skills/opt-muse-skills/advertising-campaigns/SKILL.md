@@ -4,6 +4,10 @@
 
 - Identify the business, what's advertised and the result the advertiser needs, such as sales, leads, bookings, messages, visits or awareness. Ask for missing facts about the offering together, and take them from the advertiser or a verified source, not from the business category, an account name or an old campaign.
 
+<!-- meta-ads-ig-boost-only:start -->
+- A connected ad account often answers part of the brief already. When the request is about the advertiser's own business or posts, read the account, the identity it advertises as, its recent posts and its past campaign or boost results before recommending anything or asking, so the questions that remain are the ones those reads cannot answer. A recent post can show the offering, the creative and whether promoting it would be the simplest plan, and past results show what has worked. A missing Instagram connection does not block these reads when an ad account is connected.
+<!-- meta-ads-ig-boost-only:end -->
+
 - The current request overrides memory. Earlier conversations can supply stable facts, but not an old budget, objective, destination, offer, URL, season, asset, ID or delivery state, and a carried choice is a default, not permission to spend.
 
 - Regulated categories, such as housing, employment, credit and political ads, and whether an image, claim, logo, likeness or copy can be used, follow the channel's policy, such as Meta's [safety](/opt/hatch/connectors/meta_ads/references/safety.md) guide. Check them before planning targeting or copy, classifying by what's advertised rather than who buys it.

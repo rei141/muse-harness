@@ -72,7 +72,7 @@
 
 - These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
 
-- [Zocdoc](/opt/hatch/connectors/zocdoc/CONNECTOR.md) for US doctors, accepted insurance and open appointment times, with a link for the user to book.
+- [Zocdoc](/opt/hatch/connectors/zocdoc/CONNECTOR.md) for US healthcare providers, insurance coverage and deductibles, open appointment times and booking.
 
 - [Superhuman Mail](/opt/hatch/connectors/superhuman/CONNECTOR.md) for availability and invitations from a Superhuman account.
 
@@ -84,7 +84,7 @@
 
 - [Doodle](https://doodle.com/) to poll a group when nobody's calendar is visible.
 
-- [Zocdoc](https://www.zocdoc.com/) to search US doctors when the connector is unavailable. The user completes a booking there, since the connector cannot book.
+- [Zocdoc](https://www.zocdoc.com/) to search US doctors and complete a booking on the website when the connector is unavailable.
 
 - [Doctolib](https://www.doctolib.fr/) for doctors and booking in France, Germany and Italy.
 

@@ -1,0 +1,114 @@
+version: 1
+metadata:
+  visible_in_settings: true
+connector: hubspot
+category: business
+display_name: HubSpot
+icon: hubspot
+description: Plan campaigns and review pipeline insights with HubSpot
+cli:
+  binary: hubspot-connector-cli
+  skill: hubspot
+auth:
+  provider: hubspot
+  required: true
+  client_id: e04fafd7-f767-458a-92f9-a1171b94be70
+  mcp:
+    endpoint: https://mcp.hubspot.com/
+    oauth:
+      type: oauth
+      authorization_url: https://mcp.hubspot.com/oauth/authorize/user
+      token_url: https://mcp.hubspot.com/oauth/v3/token
+      resource: https://mcp.hubspot.com
+      token_endpoint_auth_method: none
+    tool_names:
+      crm.read:
+      - get_user_details
+      - get_organization_details
+      - discover_hubspot_schema
+      - search_crm_objects
+      - get_crm_objects
+      - query_crm_data
+      - search_properties
+      - get_properties
+      - search_owners
+      - get_campaign_attribution_reports
+      - read_campaign_data
+      - search_conversations
+      - get_conversation_channel_metadata
+      - search_intent_signals
+      - get_marketing_email_analytics
+      - get_content_analytics_report
+      - get_aeo_metrics
+      - tool_guidance
+      crm.manage:
+      - manage_crm_objects
+      - manage_custom_properties
+      - manage_custom_pipelines
+      segments.manage:
+      - manage_segment
+      marketing.manage:
+      - manage_campaign_objects
+      - manage_marketing_email
+      - manage_aeo_prompts
+      - manage_aeo_recommendations
+      landing_pages.manage:
+      - manage_landing_page
+surrogation:
+  name: hubspot
+  schema: oauth
+  mode: direct_oauth
+  privsep: true
+  hosts:
+  - mcp.hubspot.com
+  token_proxy:
+  - field: credentials.access_token
+    placement: bearer_header
+  stripped:
+  - credentials.refresh_token
+  token_refresh:
+  - path: /oauth/v3/token
+actions:
+  read:
+    default: ask
+    label: Read permissions
+    response_guard: verification_codes
+    methods:
+      crm.read:
+        label: Read CRM, activities, conversations and marketing data
+        approval_phrase: read your HubSpot CRM records, activities, conversations and marketing data
+  write:
+    default: ask
+    label: Write permissions
+    response_guard: verification_codes
+    methods:
+      crm.manage:
+        label: Manage CRM records, properties and pipelines
+        approval_phrase: create or change your HubSpot CRM records, properties and pipelines
+      segments.manage:
+        approval_policy: fresh_consent_only
+        label: Manage segments and their records
+        approval_phrase: create, change, delete or restore your HubSpot segments and their records
+      marketing.manage:
+        label: Manage campaigns, email drafts and AEO data
+        approval_phrase: manage your HubSpot campaigns, marketing email drafts, AEO prompts and recommendations
+      landing_pages.manage:
+        label: Manage and publish landing pages
+        approval_phrase: read, create, change or publish your HubSpot landing pages
+        approval_policy: fresh_consent_only
+consent_screen:
+  bullets:
+  - icon: data_types
+    title: Level up with HubSpot
+    text: Muse will access things like HubSpot deal win/loss data, pipeline health, campaigns, landing pages, marketing email drafts, and blog and website analytics.
+  - icon: info
+    title: You choose what Muse can do
+    text: By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings.
+  - icon: caution
+    title: Keep an eye on things
+    text: Muse may take unexpected actions. Monitor it carefully.
+  footer_paragraphs:
+  - The info used for your tasks is part of your interactions with Muse, which we may use to improve AI
+    at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)
+  - Muse will exchange info with HubSpot. To learn more, view their [terms](https://legal.hubspot.com/terms-of-service)
+    and [privacy policy](https://legal.hubspot.com/privacy-policy).

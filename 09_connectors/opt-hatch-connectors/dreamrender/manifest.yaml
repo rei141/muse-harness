@@ -43,6 +43,7 @@ auth:
       - complete_asset_upload
       - create_creative_asset_upload
       - complete_creative_asset_upload
+      - upload_asset_part
       - edit_media
       - cancel_jobs
       - set_plan

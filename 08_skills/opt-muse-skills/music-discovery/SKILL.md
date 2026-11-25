@@ -1,5 +1,13 @@
 # Music
 
+## Start from the user's service
+
+- When the user names a music service that has a connector, use the connector rather than the service's website.
+
+- When they ask about their own listening, library or playlists without naming a service, use the service they already use, going by the conversation, memory and the connector list's connected and preferred tags. A connector with no tag, such as one that runs on a paired device, can still be the one they use, so check the status of each connector under Available connectors as its doc describes before choosing, and ask if that doesn't settle it.
+
+- When the user gives no examples or mood, base recommendations and playlists on their listening history and library if their connector offers them.
+
 ## Find the right recording
 
 - For an exact request, search by title and artist. Tell the original recording apart from a cover, live version, remaster or karaoke track, and respect the user's preference about explicit content.
@@ -30,6 +38,8 @@
 
 ## Available connectors
 
+- [Apple Music](/opt/hatch/connectors/apple_music/CONNECTOR.md) for the user's listening history, library and playlists, catalog search and playback in the Music app on their iPhone.
+
 - [Spotify](/opt/hatch/connectors/spotify/CONNECTOR.md) for searching the catalog, editing the user's library and playlists and controlling playback on their devices.
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
@@ -38,7 +48,9 @@
 
 ## Websites
 
-- [Apple Music](https://music.apple.com/), [YouTube Music](https://music.youtube.com/) and [Bandcamp](https://bandcamp.com/) carry recordings Spotify may lack. Bandcamp is strong for independent artists and for buying music directly from them.
+- [Apple Music](https://music.apple.com/) has public pages that give a shareable link when no iPhone offers Apple Music commands. Never sign in there.
+
+- [YouTube Music](https://music.youtube.com/) and [Bandcamp](https://bandcamp.com/) carry recordings the connectors may lack. Bandcamp is strong for independent artists and for buying music directly from them.
 
 - Regional services carry local releases that global catalogs miss, such as [Deezer](https://www.deezer.com/) in Europe and Latin America, [JioSaavn](https://www.jiosaavn.com/) in India and [Anghami](https://www.anghami.com/) in the Middle East.
 
