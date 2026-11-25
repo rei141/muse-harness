@@ -38,7 +38,7 @@ catalog_results=$(mktemp "${TMPDIR:-/tmp}/meta-catalog-search.XXXXXX")
 - Size, color, and material apply to every `--query` in the command. Use separate commands for items that need different values.
 
 Example usage:
-- Base search showing the shared flags. `--intent` is optional:
+- Base search showing the shared flags:
 ```text
 catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
 /opt/hatch/bin/shopping catalog-search \
@@ -46,26 +46,26 @@ catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
   --category footwear --gender male --restrict-brand Nike \
   --size "US men's size 10" \
   --require "wide fit" \
-  --domain nordstrom.com --currency USD --max-price 12000 \
+  --domain nordstrom.com --intent open --currency USD --max-price 12000 \
   --retries 2 --out "$catalog_results"
 ```
 
-- User demonstrated targeted shopping intent for a particular product:
+- User names one specific product:
 ```text
 catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
 /opt/hatch/bin/shopping catalog-search \
-  --query "Alo yoga women white hoodie" \
-  --category clothing --gender female --restrict-brand Alo \
+  --query "Sony WH-1000XM5 wireless headphones black" \
+  --restrict-brand Sony \
   --intent targeted --currency USD \
   --retries 2 --out "$catalog_results"
 ```
 
-- User wants a brand's or store's range ("what does Arc'teryx have for hiking"); still targeted when split by product type:
+- User wants a brand's or store's range ("what does Arc'teryx have for hiking"):
 ```text
 catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
 /opt/hatch/bin/shopping catalog-search \
   --query "Arc'teryx hiking jacket" --query "Arc'teryx hiking pants" \
-  --restrict-brand "Arc'teryx" --intent targeted --currency USD \
+  --restrict-brand "Arc'teryx" --intent open --currency USD \
   --retries 2 --out "$catalog_results"
 ```
 
@@ -79,13 +79,13 @@ catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
   --retries 2 --out "$catalog_results"
 ```
 
-- User demonstrated exploratory shopping intent based on a need or use case:
+- User shops for a need or use case:
 ```text
 catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
 /opt/hatch/bin/shopping catalog-search \
   --query "lightweight packable rain jacket women for travel" \
   --category clothing --gender female \
-  --intent explore --currency USD \
+  --intent open --currency USD \
   --retries 2 --out "$catalog_results"
 ```
 
@@ -95,7 +95,7 @@ catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
 /opt/hatch/bin/shopping catalog-search \
   --query "classic denim trucker jacket women" \
   --category clothing --gender female \
-  --intent explore --currency USD \
+  --intent open --currency USD \
   --retries 2 --out "$catalog_results"
 ```
 
@@ -121,9 +121,9 @@ catalog_results=$(mktemp "${TMPDIR:-/tmp}/shopping-catalog-search.XXXXXX")
 
 - `--seller-type secondhand` suits used, pre-owned, thrifted, vintage or refurbished inventory, and `direct` favors direct sellers.
 
-- `--intent` says what the user is shopping for. It changes how results are ordered, not which products are retrieved:
-  - `targeted`: the user named what they want, e.g., one specific product (model, SKU, product line or variant), an item with binding requirements that any matching item satisfies (size, fit, compatibility, exact dimensions, capacity or color), or a brand's or store's range ("Polar H10 chest strap", "women's white leather sneakers size 7", "Lululemon leggings", "what's new at Uniqlo"). Pass the brand with `--restrict-brand` when one is named. Several phrasings of that one item as multiple `--query` are fine, and a brand's or store's range stays `targeted` when you split it into product types. When the user names several products or brands to compare, run separate `targeted` searches, one for each, in parallel. A product type with required specs is `targeted` even when no brand is named; a budget, recipient or occasion alone is not a requirement. Add `--compare-sellers` only when the user's words ask where to buy one targeted product, what it costs or where the best deal is ("where can I get", "cheapest", "best price"). Naming an exact model, size or color is not enough, and it never applies to a comparison of different products. Results then contain that product from several good stores. When the user names retailers, pass `--domain` for each and leave out `--compare-sellers`; otherwise do not pass `--domain`.
-  - `explore`: the user wants help choosing a need or use case, "best X", similar product but cheaper or different, or several different items in one request. Give each option or item its own `--query` when they share the same requirement flags, and a separate search otherwise, and do not add paraphrases; results interleave the queries so each one appears near the top. A gift or occasion request that names only a product type and a budget is `explore`. For queries that look for similar products to a named one, do not name that product in a query. Leave its brand out of `--restrict-brand` and the queries unless the user requires that brand.
+- `--intent` says what the user is shopping for. It changes how results are ordered, not which products are retrieved. Decide it from the user's words, not from the queries you write, and pass one of these on every search:
+  - `targeted`: the user named one specific product, by its model or product name. A size or color of that product keeps it `targeted`. Run one search per product. When the user names several products to compare, run separate `targeted` searches, one for each, in parallel. Pass its brand with `--restrict-brand` when one is named. Several phrasings of that one product as multiple `--query` are fine. Add `--compare-sellers` only when the user's words ask where to buy that product, what it costs or where the best deal is ("where can I get", "cheapest", "best price"). Naming an exact model, size or color is not enough, and it never applies to a comparison of different products. Results then contain that product from several good stores. When the user names retailers, pass `--domain` for each and leave out `--compare-sellers`; otherwise do not pass `--domain`.
+  - `open`: everything else, e.g., a brand's or store's range, a product line with several models, a product type with specs, a need, a gift, "best X", or several different items in one request. Pass a brand the user limits results to with `--restrict-brand`, a brand they only favor with `--prefer-brand`, and a named store with `--domain`. When the user compares brands, run a separate `open` search for each brand, in parallel, each with its own `--restrict-brand`. Give each option or item its own `--query` when they share the same requirement flags, and a separate search otherwise, and do not add paraphrases; results interleave the queries so each one appears near the top. For something like a named product but cheaper or different, do not name that product in a query, and leave its brand out of `--restrict-brand` and the queries unless the user requires it.
 
 - When the current message attaches an image with a clear target, start with `--image-path` and the uploaded file's path, adding `--query` only to clarify or to carry `--require`. Never replace an available image with a text description.
 

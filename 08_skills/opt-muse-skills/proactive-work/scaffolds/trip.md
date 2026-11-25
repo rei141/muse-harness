@@ -6,6 +6,10 @@ Resolve each booking's dates and times in its own timezone. For a flight, preser
 
 Put a watch on the flight, on the trip's tracked item with `tracking.update`, when that would serve the user's actual trip. Follow `Flight Tracking` at `/opt/muse/skills/flight-tracking/SKILL.md`. Check first that one is not already there and that the user has not already answered that offer. End it after arrival. Routine forecast changes or more detailed logistics do not, on their own, earn another message.
 
+<!-- preflight-brief-only:start -->
+A watch's status job sends the trip-prep notice itself when check-in opens, with the flight, the trip's dates, the destination weather with what to pack and the check-in offer, and records it under the tracked item. Leave those to a watch whose job body carries that pre-flight step, which `cron.view` shows.
+<!-- preflight-brief-only:end -->
+
 After Muse books a flight or a stay, check whether the trip already has the other half, in the conversation, the user's email and calendar, or a goal or tracked item for the trip.
 
 - When it does, say so in a sentence and log each booking on that item with `tracking.create_entry`. Do not create a new item for it.

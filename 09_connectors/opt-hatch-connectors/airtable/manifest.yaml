@@ -12,13 +12,13 @@ cli:
 auth:
   provider: airtable
   required: true
+  client_id: "c1a889eb-b3aa-4e44-baec-8c58407ee28b"
   mcp:
     endpoint: https://mcp.airtable.com/mcp
     oauth:
       type: oauth
       authorization_url: https://airtable.com/oauth2/v1/authorize
       token_url: https://airtable.com/oauth2/v1/token
-      registration_url: https://airtable.com/oauth2/v1/register
       resource: https://mcp.airtable.com
       token_endpoint_auth_method: none
       scope: data.records:read schema.bases:read data.recordComments:read workspacesAndBases:read data.records:write schema.bases:write

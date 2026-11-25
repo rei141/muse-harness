@@ -133,11 +133,11 @@ commands:
   disconnect: null
   list-tools: null
   call-tool: null
-  # The runtime runs Add to cart through this command, under the lock the
-  # agent's own cart writes take.
   place-preapproved: order.place
   shipping-quote: checkout.prepare
   cart-snapshot: shopping.read
+  # The runtime runs Add to cart through this command, under the lock the
+  # agent's own cart writes take.
   add-to-cart: cart.prepare
   # The runtime runs Checkout through this command: the cart, its fulfillment
   # methods and, when the user has nothing to choose, the quote.

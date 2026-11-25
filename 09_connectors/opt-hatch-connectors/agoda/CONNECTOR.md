@@ -31,7 +31,7 @@
 
 - Show stays from `hotels` as native hotel cards by default, including a single hotel the user named. A card opens details, where the user can book with Muse.
 <!-- hotel-sources-only:start -->
-- When another lodging connector returned hotels for the same stay, the files merge into one card list with `hotels merge`, as Hotel Booking's [sources guide](/opt/muse/skills/hotel-booking/references/sources.md) describes, and the cards come from the merged file: Agoda's stays, which book on agoda.com, beside the other connector's.
+- When another lodging connector returned hotels for the same stay, or this connector's hotels for it are in several files, the files merge into one card list with `hotels merge`, as Hotel Booking's [sources guide](/opt/muse/skills/hotel-booking/references/sources.md) describes, and the cards come from the merged file: Agoda's stays, which book on agoda.com, beside the other connector's.
 <!-- hotel-sources-only:end -->
 
 - Pass the file and up to four `hotel_id` values to `travel.create_hotel_results_widget`.
@@ -57,7 +57,7 @@
 
 - Keep a hotel's star rating (`star_rating`, such as 4★) separate from its guest review score and review count.
 
-- When the user asks to book, use `browser.browse` with the returned URL and follow [browser booking](/opt/muse/assets/booking/references/browser-booking.md) and [checkout](/opt/muse/assets/booking/references/checkout.md).<!-- travel-browser-preapproval-only:start --> The user chooses how to pay on agoda.com and approves the booking before the task, as Hotel Booking's [hotel comparison](/opt/muse/skills/hotel-booking/references/hotels.md) describes under **Book on the seller's website**.<!-- travel-browser-preapproval-only:end -->
+- When the user asks to book, use `browser.browse` with the returned URL and follow [browser booking](/opt/muse/assets/booking/references/browser-booking.md) and [checkout](/opt/muse/assets/booking/references/checkout.md).<!-- travel-browser-preapproval-only:start --> A user with a connected Link card approves the booking before the task, with no payment question, as Hotel Booking's [hotel comparison](/opt/muse/skills/hotel-booking/references/hotels.md) describes under **Book on the seller's website**.<!-- travel-browser-preapproval-only:end -->
 
 ## Related skills
 

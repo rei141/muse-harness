@@ -27,11 +27,8 @@ auth:
       scope: openid AdobeID offline_access llm.assets.manage llm.assets.upload
       token_endpoint_auth_method: none
     tool_names:
-      guidance.read:
-      - adobe_mandatory_init
-      assets.read:
+      assets.metadata_read:
       - asset_search
-      - asset_inline_preview
       - image_list_presets
       - interactive_image_get_options_for_adjustments_app
       - get_font_recommendations
@@ -39,14 +36,20 @@ auth:
       - get_font_details
       - get_font_styles
       - get_similar_fonts
-      - get_font_preview
       - pdf_to_markdown
       - generate_indd_mapping_prompt
-      - download_design
       - boards_read
-      content.edit:
+      assets.preview_read:
+      - asset_inline_preview
+      - get_font_preview
+      - download_design
+      assets.import:
       - asset_upload_file_from_url
+      - boards_create_new_board
+      - boards_add_items_to_board
+      - boards_edit
       - asset_copy_assets
+      content.modify:
       - asset_create_folders
       - image_generate
       - image_generative_expand
@@ -81,9 +84,6 @@ auth:
       - convert_pdf_to_indd
       - export_idml
       - prepare_indd_merge_template
-      - boards_create_new_board
-      - boards_add_items_to_board
-      - boards_edit
       boards.delete:
       - boards_delete
       jobs.read:
@@ -108,12 +108,12 @@ actions:
     default: ask
     label: Read permissions
     methods:
-      guidance.read:
-        default: allow
-        label: Get Adobe instructions
-      assets.read:
+      assets.metadata_read:
+        label: Search and read Adobe content
+        response_guard: verification_codes
+      assets.preview_read:
         approval_policy: fresh_consent_only
-        label: View Adobe content
+        label: Preview and export Adobe files
       jobs.read:
         label: Check Adobe job status
         response_guard: verification_codes
@@ -121,9 +121,11 @@ actions:
     default: ask
     label: Write permissions
     methods:
-      content.edit:
-        approval_policy: fresh_consent_only
+      content.modify:
         label: Create and edit Adobe content
+      assets.import:
+        approval_policy: fresh_consent_only
+        label: Import or copy files and update Adobe boards
       boards.delete:
         approval_policy: fresh_consent_only
         label: Delete items from an Adobe board

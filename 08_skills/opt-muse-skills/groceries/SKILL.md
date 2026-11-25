@@ -80,12 +80,18 @@
 
 - [Grab](/opt/hatch/connectors/grab_mcp/CONNECTOR.md) for grocery search, carts and checkout.
 
+<!-- walmart-connector-only:start -->
+- [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) for Walmart US grocery search, product details, cart, checkout and order questions, for delivery. Use it exclusively for every request that mentions Walmart when available.
+
+<!-- walmart-connector-only:end -->
 - [Deglaze](/opt/hatch/connectors/deglaze/CONNECTOR.md) for the user's saved recipes, meal plans and grocery lists.
 
 ## Websites
 
+<!-- walmart-connector-off-only:start -->
 - [Walmart](https://www.walmart.com/) for grocery delivery and pickup in the US, which Instacart does not cover.
 
+<!-- walmart-connector-off-only:end -->
 - [Sainsbury's](https://www.sainsburys.co.uk/) or [Ocado](https://www.ocado.com/) for groceries in the UK, where Instacart does not deliver, and the user's chosen supermarket elsewhere.
 
 - The restaurant's own ordering page, [DoorDash](https://www.doordash.com/), [Uber Eats](https://www.ubereats.com/) or [Grubhub](https://www.grubhub.com/) for prepared meals in the US, and [Deliveroo](https://deliveroo.co.uk/), [Just Eat](https://www.just-eat.co.uk/) or [Uber Eats](https://www.ubereats.com/gb) in the UK.

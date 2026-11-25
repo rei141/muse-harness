@@ -15,9 +15,7 @@
 
 - Miles and points are the traveler's choice. Search first. When the travel profile lists their loyalty program with the chosen flight's airline, or past flights on it, offer once, in the message that shows the chosen trip, to check the points price on the airline's site, where they sign in, beside booking for cash. Otherwise book for cash, and use points when they ask.
 
-<!-- gflights-first-only:start -->
 - Each route decision's `points` says where a points booking runs: offer the check when its `route` is `airline_site`, and when it is `handoff_link`, say they can book it with points from the airline's link.
-<!-- gflights-first-only:end -->
 
 - A booking with miles or points, asked for at the start or after the pick, runs on the airline's website, where their account holds them.
 
@@ -58,11 +56,13 @@
 <!-- travel-browser-preapproval-only:start -->
 ## Book on the airline's website
 
-- When the route is `airline_site` and `permissions.preapprove` is available, the user approves the booking before the browser task, and the task books without another card. Follow [approve first](/opt/muse/assets/booking/references/approve-first.md). Without the tool, or for a booking in the traveler's own browser (`browser` set to `device`), book as **Review and book** describes, with the approval at checkout.
+- When the route is `airline_site`, `permissions.preapprove` is available and `wallet.list_payment_methods` shows Link connected, with `purchase_preapproval_eligible: true` and a usable card, the user approves the booking before the browser task, and the task books without another card. Follow [approve first](/opt/muse/assets/booking/references/approve-first.md). Without the tool or such a card, or for a booking in the traveler's own browser (`browser` set to `device`), book as **Review and book** describes, with the approval at checkout, and ask no payment question.
 
 - Before the review, read the exact fare for the chosen flights on the airline's site in a research task, as browser booking's **Research offers** describes, unless the trip came from the airline's own connector with its price.
 
-- Signing in to the airline's own site puts the traveler's status and miles on the booking, so the sign-in option comes first when the profile lists their program with that airline.
+- Signing in to the airline's own site puts the traveler's status and miles on the booking, so the task signs in with the saved login when the profile lists their program with that airline, and pays with the wallet card unless the profile says the card saved there.
+
+- A trip that books as several orders, such as separate one-way tickets, a traveler the airline books alone, two airlines' sites, or seats and bags the airline sells only after the ticket, follows approve first's **Several bookings**: the review lists each order with its total, and each gets its own card in turn, after the previous order is confirmed.
 
 - `intent` reads like "Book <airline> <route> <dates>, <travelers>, <fare>". `requirements` carry the fare brand, bags, seats and refund terms. The task starts from the decision's link, in a visible browser task.
 <!-- travel-browser-preapproval-only:end -->

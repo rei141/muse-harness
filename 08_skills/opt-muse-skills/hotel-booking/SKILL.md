@@ -39,7 +39,7 @@
 
 ## Book the chosen stay
 
-- Book with the seller of the verified rate. [Hotel comparison](references/hotels.md) explains when to use native checkout and when to continue on the seller's website.<!-- travel-browser-preapproval-only:start --> On a seller's website, the user chooses how to pay there and approves the booking before the browser task, and the task books without another card, as its **Book on the seller's website** describes.<!-- travel-browser-preapproval-only:end -->
+- Book with the seller of the verified rate. [Hotel comparison](references/hotels.md) explains when to use native checkout and when to continue on the seller's website.<!-- travel-browser-preapproval-only:start --> On a seller's website, a user with a connected Link card approves the booking before the browser task, with no payment question, and the task books without another card. Without such a card the approval comes at checkout, as its **Book on the seller's website** describes.<!-- travel-browser-preapproval-only:end -->
 <!-- hotel-sources-only:start -->
 
 - A stay from a Google Hotels card books on the seller named on the card, in a browser task from the hotel's Google Hotels page, as [Google Hotels read](references/google-hotels-read.md) describes.

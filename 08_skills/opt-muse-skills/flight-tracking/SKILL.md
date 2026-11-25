@@ -28,7 +28,7 @@
 
 - Store the minimum machine-readable state in `~/workspace/goals/<goal-slug>/hidden_files/travel/flight.json`. Use it only as the owner's job state.
 
-- Record the booking and source fingerprints, the traveler relationship and count, the as-booked itinerary, the paid total and currency, the fare terms, the current facts, the last comparison and any pending fare candidate, the last notified facts and fingerprints, failure counts, the ids of the jobs that exist, the monitoring rules version from the FlightAware connector docs, and under `notices` the fingerprint and time of each notice sent. Keep each leg's last notified facts in their own `last_notified` object, with at least `departure_gate`, `terminal`, `departure_estimate` and `status`, and the first gate ever seen for the leg in `first_observed.departure_gate`, both apart from the `current` facts any run may overwrite: the comparison rules read them, a sent notice or a departure brief that names the gate updates `last_notified`, and nothing else does. A state file from before these objects existed gets `last_notified` rebuilt from the gates its recorded notices carried, and `first_observed` from the first gate the next run sees.
+- Record the booking and source fingerprints, the traveler relationship and count, the as-booked itinerary, the paid total and currency, the fare terms, the current facts, the last comparison and any pending fare candidate, the last notified facts and fingerprints, failure counts, the ids of the jobs that exist, the monitoring rules version from the FlightAware connector docs, and under `notices` the fingerprint and time of each notice sent. Keep each leg's last notified facts in their own `last_notified` object, with at least `departure_gate`, `terminal`, `departure_estimate` and `status`, and the first gate ever seen for the leg in `first_observed.departure_gate`, both apart from the `current` facts any run may overwrite: the comparison rules read them, a sent notice that names the gate updates `last_notified`, and nothing else does. A state file from before these objects existed gets `last_notified` rebuilt from the gates its recorded notices carried, and `first_observed` from the first gate the next run sees.
 
 - Keep a top-level `trip` object current on every write: `first_departure_at` and `last_arrival_at` are RFC 3339 times with offsets from the current itinerary across every leg, and `cancelled` is `true` once a cancellation with no replacement is confirmed. Ideas reads this object to find trips that still need a stay or car booked, so it describes the whole trip rather than the next leg.
 
@@ -47,14 +47,14 @@
 <!-- flight-compensation-only:end -->
 
 <!-- preflight-brief-only:start -->
-- Write the check-in notice and departure brief steps from [Pre-flight notices](references/preflight.md) into the status job's body, with the guide's path, `/opt/muse/skills/flight-tracking/references/preflight.md`, so a run reads it only when one of them is due. The run reads the guide before sending either notice, and an empty or missing guide means the feature is off, so the run skips the notice. Leave both out for a pickup, where the user is not the traveler.
+- Write the pre-flight notice step from [Pre-flight notice](references/preflight.md) into the status job's body, with the guide's path, `/opt/muse/skills/flight-tracking/references/preflight.md`, so a run reads it only when the notice is due. The run reads the guide before sending it, and an empty or missing guide means the feature is off, so the run skips the notice. Leave it out for a pickup, where the user is not the traveler.
 <!-- preflight-brief-only:end -->
 
 - The optional fare job, `flight-price-<goal-slug>`, requires Duffel to be returned by `muse.connector_search` before reading its docs or scheduling any calls. If it is unavailable or the lookup fails, continue with status monitoring and record the fare-coverage limitation in the trip's monitoring activity. Explain the limitation in a live conversation; background reconciliation records it without messaging the user. Do not call the CLI to test availability.
 
 - When Duffel is available, create the fare job only when the paid total, currency and fare terms are known, using its fare-check guide under **When available**. Otherwise record the trip, run the status job, and ask a present user for the missing facts.
 
-- Write each job's body so it stands alone, because the cron worker sees neither this skill nor the conversation. Include the owner, the state file path, the exact legs and booked baseline, the exact commands each run needs, the monitoring rules version and its per-run check, the comparison and alert rules from the connector docs and from **Decide what to tell the user**, including that a gate comparison reads the leg's `last_notified.departure_gate`, or `first_observed.departure_gate` while no notice or brief has named a gate, and not the previous run's reading, the deduplication rule, failure handling, cadence changes and stop conditions.
+- Write each job's body so it stands alone, because the cron worker sees neither this skill nor the conversation. Include the owner, the state file path, the exact legs and booked baseline, the exact commands each run needs, the monitoring rules version and its per-run check, the comparison and alert rules from the connector docs and from **Decide what to tell the user**, including that a gate comparison reads the leg's `last_notified.departure_gate`, or `first_observed.departure_gate` while no notice has named a gate, and not the previous run's reading, the deduplication rule, failure handling, cadence changes and stop conditions.
 
 - Record the ids of the jobs that exist in the state file and read each job back with `cron.view` after `cron.add` or `cron.update`.
 
@@ -73,7 +73,7 @@
 - A confirmed cancellation, a diversion, a connection at risk and the first qualifying delay are alerts: begin the handoff message with `Alert:` and the change, so the main agent delivers it at once, and keep them out of a no-change report. Name the alternatives the connector docs' next-departures step found.
 
 <!-- preflight-brief-only:start -->
-- The check-in notice and the departure brief in [Pre-flight notices](references/preflight.md) go out once per journey each, recorded under `notices` in the state file and as one Tracking activity, so the proactive pipeline sees them and the same news is not sent twice.
+- The pre-flight notice in [Pre-flight notice](references/preflight.md), the trip-prep card with the offer to check the traveler in, goes out once per journey when check-in opens, under the user's proactivity controls, recorded under `notices` in the state file and as one Tracking activity, so the proactive pipeline sees it and the same news is not sent twice. The journey gets no other pre-flight message. A body rewritten from the current rules takes that step from the guide as well.
 <!-- preflight-brief-only:end -->
 
 <!-- flight-compensation-only:start -->
@@ -87,6 +87,12 @@
 - When sources disagree, verify before calling a flight cancelled, following the cancellation rules in the FlightAware connector docs.
 
 - Monitoring never authorizes changing, cancelling or rebooking a ticket, contacting a provider, accepting terms or spending money.
+
+<!-- preflight-brief-only:start -->
+## Check in online
+
+- When the user accepts the check-in offer, or asks Muse to check them in for a flight, follow **Check in for the traveler** in [Pre-flight notice](references/preflight.md): the check-in runs on the airline's website, keeps the booking as it is, buys nothing, and leaves identity documents to the user.
+<!-- preflight-brief-only:end -->
 
 ## Update and stop
 

@@ -1,12 +1,10 @@
 # Read Google Flights
 
 - The browser reads one Google Flights search from its exact address. `/opt/hatch/bin/flights gflights-url --origin LGW --destination DUB --departure-date 2026-12-10 --adults 1 --cabin economy --currency GBP --country gb --browser-reader` builds it in the trip's currency and the traveler's country, for every airline unless `--airlines` names the ones the traveler asked for, as IATA codes (`UA` for United); `--help` lists the trip flags (up to three airports a side, dates, travelers with children's ages, cabin, `--max-stops`, and the traveler's times of day as `--depart-window 06:00-12:00`, `--arrive-window`, `--return-window` and `--return-arrive-window`). It prints `search_url`, `currency`, `airlines` and the browser's `assignment`.
-<!-- gflights-first-only:start -->
 <!-- connector-duffel-only:start -->
 
 - With Duffel, build the address with `duffel gflights-url` instead, which takes the same trip flags, `--currency` and `--country` included, and prints the same fields: it keeps only the airlines Duffel's list leaves to the browser, as Duffel's [Google Flights](/opt/hatch/connectors/duffel/references/google-flights.md) guide describes.
 <!-- connector-duffel-only:end -->
-<!-- gflights-first-only:end -->
 
 - Add `--browser-reader` when the flags describe everything the traveler asked for: where the runtime can read the search itself it does so in seconds, and otherwise the browser reads it. A search for airlines the traveler named goes to the browser either way. When the traveler set a limit the flags can't carry, such as a price or a fare type, or the browser must do more than the assignment, leave it off.
 

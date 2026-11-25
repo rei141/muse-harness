@@ -33,12 +33,14 @@ features:
     gk: hatch_travel_browser_preapproval
     # Flight and Hotel Booking's approve-first browser booking: a trip or
     # stay that books on an airline's or seller's website gets its purchase
-    # approval card (`permissions.preapprove`) before the browser task, after
-    # one question about how to pay there (the card saved on the site or
-    # Link), and the task books without another card. The skills' blocks of
-    # this name carry that flow; their `-off` blocks keep the approval at
-    # checkout. Declared with the other travel-wide features: the booking
-    # runs in the browser whatever source found the trip.
+    # approval card (`permissions.preapprove`) before the browser task when
+    # Link is connected with a usable card, with no payment question, and
+    # the task books without another card. An itinerary of
+    # several orders gets one card per order, each after the previous one is
+    # confirmed. Without such a card the approval stays at checkout. The
+    # skills' blocks of this name carry that flow; their `-off` blocks keep
+    # the approval at checkout. Declared with the other travel-wide features:
+    # the booking runs in the browser whatever source found the trip.
 availability:
   gk: hatch_browser_ghotels_fast_reader
   # The reader never runs on a confidential VM, so the guidance that counts

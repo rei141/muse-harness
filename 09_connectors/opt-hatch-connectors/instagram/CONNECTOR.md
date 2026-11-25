@@ -416,7 +416,7 @@ EDITOR_JSON='[
 
 ## What the connector cannot do
 
-- `instagram-cli` cannot follow, unfollow, remove followers, block, like, create top-level comments, delete, unarchive or pin posts. It cannot read the ranked home timeline or another person's following list. Say so plainly when asked.
+- `instagram-cli` cannot remove followers, block, like, create top-level comments, delete, unarchive or pin posts. It cannot read the ranked home timeline or another person's following list. Say so plainly when asked.
 
 - A browser task on instagram.com through `browser.browse` can delete a post once the user signs in there, with the change in `task` and the existing `task_id` or `"new"` for separate work. Delete a post only after the user confirms that exact post.
 

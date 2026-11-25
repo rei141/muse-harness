@@ -77,6 +77,7 @@ cli_subcommands:
   - "profile-banner"
   - "rename-highlight"
   - "mute-user"
+  - "follow-user"
 # The `account-insights` command is keyed to interactions.read but returns the
 # account-level insight metrics "Access analytics" (analytics.read) governs, so
 # interactions.read is an account-insights DATA CLASS emitter. While analytics
@@ -212,6 +213,7 @@ actions:
   profile_write:
     default: ask
     label: Profile
+    category: Profile
     methods:
       profile.edit:
         approval_policy: fresh_consent_or_task_allow
@@ -265,7 +267,8 @@ actions:
             deny.task: "Don't change"
   settings_write:
     default: ask
-    label: Account settings
+    label: Profile
+    category: Profile
     methods:
       settings.edit:
         # Account settings such as muting change what the user sees; reusable consent stays task-scoped.
@@ -291,6 +294,27 @@ actions:
           unmute_stories:
             approval_phrase: unmute stories from this Instagram account
             allow_once: Unmute stories
+            deny: "Don't change"
+            deny.task: "Don't change"
+  relationships_write:
+    default: ask
+    label: Follow or unfollow
+    category: Profile
+    methods:
+      relationships.manage:
+        # Following can notify another account; reusable consent stays task-scoped.
+        approval_policy: fresh_consent_or_task_allow
+        label: Follow or unfollow accounts
+        approval_phrase: follow or unfollow accounts on Instagram
+        approval_button_variants:
+          follow:
+            approval_phrase: follow this Instagram account
+            allow_once: Follow
+            deny: "Don't change"
+            deny.task: "Don't change"
+          unfollow:
+            approval_phrase: unfollow this Instagram account or withdraw its pending follow request
+            allow_once: Unfollow
             deny: "Don't change"
             deny.task: "Don't change"
   saved_write:
@@ -354,6 +378,7 @@ commands:
   help: null
   profile: content.read
   mute-user: settings.edit
+  follow-user: relationships.manage
   rename-highlight: profile.edit
   posts: content.read
   feed: content.read
