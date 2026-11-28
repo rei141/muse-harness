@@ -64,6 +64,13 @@ actions:
       browser_session.authorize:
         default: allow
         label: Use your session with a company in Muse's browser
+      # What a company's website asked Muse's browser for, looked up and
+      # answered at the company's Operations endpoint. Sentinel allows this
+      # method only in the daemon's website-operation context; the user's
+      # consent is the operations.confirm card.
+      website_operations.request:
+        default: allow
+        label: Check and answer what Muse's browser asked a company to do
       # Revoking Muse's access only reduces what Muse holds.
       account.disconnect:
         default: allow
@@ -98,6 +105,10 @@ commands:
   mcp: null
   "api upload": api.upload
   "operation confirm": operations.confirm
+  # Run by the daemon after Muse's browser acted on a company's site; its
+  # requests authorize as website_operations.request and its card is
+  # operations.confirm.
+  "operation website": null
   "conversation start": conversation.approve
   # Run by the daemon for each send in an approved conversation; authorized
   # by the conversation's approval, not a card.

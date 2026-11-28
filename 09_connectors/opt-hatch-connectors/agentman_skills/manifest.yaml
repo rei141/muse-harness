@@ -16,7 +16,7 @@ auth:
       authorization_url: https://auth.agentman.ai/oauth/authorize
       token_url: https://auth.agentman.ai/oauth/token
       token_endpoint_auth_method: none
-      scope: email openid profile skills:apply skills:execute skills:read skills:write
+      scope: agents:execute agents:read email mcp:execute mcp:read mcp:write openid profile skills:apply skills:execute skills:read skills:write
       registration_url: https://auth.agentman.ai/oauth/register
       resource: https://skills.agentman.ai/mcp
     tool_names:

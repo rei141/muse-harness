@@ -1,7 +1,7 @@
 version: 1
 gating:
   allowed_countries:
-    default: [MX]
+    default: [MX, BR]
     exempt_vm_channels: [prod, quail, canary, internal-test, external-connectors-test]
 metadata:
   visible_in_settings: true
@@ -73,4 +73,4 @@ consent_screen:
       text: "Availability and fares are search-time snapshots and can change."
   footer_paragraphs:
     - "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-    - "Muse will exchange info with Despegar. To learn more, view their [terms](https://www.despegar.com.mx/legales/terminos-y-condiciones) and [privacy policy](https://www.despegar.com.mx/legales/politicas-de-privacidad)."
+    - "Muse will exchange info with Despegar. For Mexico, view Despegar's [terms](https://www.despegar.com.mx/legales/terminos-y-condiciones) and [privacy policy](https://www.despegar.com.mx/legales/politicas-de-privacidad). For Brazil, view Decolar's [terms](https://www.decolar.com/legal/termos-e-condicoes) and [privacy policy](https://www.decolar.com/legal/politicas-de-privacidade)."

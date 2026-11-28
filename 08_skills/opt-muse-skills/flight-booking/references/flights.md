@@ -28,7 +28,7 @@
   - Duffel, which sells fares from many airlines and books them natively.
 <!-- connector-duffel-only:end -->
   - one regional search connector when the trip starts in or stays within its market, such as Despegar for Mexico.
-  - the Google Flights read beside the connectors, whatever they are, as [Read Google Flights](google-flights-read.md) describes. It covers the airlines no connector sells and gives a second price for the same flights, without delaying the first list, since the connectors' list is shown as soon as they return and the browser's trips are merged when they arrive. Leave it out only when the traveler asked for one airline a connector sells or for an exact flight a connector returned, or when no browser is available. With Duffel, its address keeps only the airlines Duffel's list leaves to the browser, as Duffel's [Google Flights](/opt/hatch/connectors/duffel/references/google-flights.md) guide describes.
+  - the Google Flights read beside the connectors, whatever they are, as [Read Google Flights](google-flights-read.md) describes. It covers the airlines no connector sells and gives a second price for the same flights<!-- gflights-one-list-off-only:start -->, without delaying the first list, since the connectors' list is shown as soon as they return and the browser's trips are merged when they arrive<!-- gflights-one-list-off-only:end --><!-- gflights-one-list-only:start -->; when the runtime takes the read, the one list waits for its report<!-- gflights-one-list-only:end -->. Leave it out only when the traveler asked for one airline a connector sells or for an exact flight a connector returned, or when no browser is available. With Duffel, its address keeps only the airlines Duffel's list leaves to the browser, as Duffel's [Google Flights](/opt/hatch/connectors/duffel/references/google-flights.md) guide describes.
   - the airline's own site in a browser task only when the user asks for it, such as for member fares.
 
 - Skip a source that cannot cover the trip: an airline that doesn't fly the route, a regional connector for another market. Agoda and ShopBack return text leads, prices with links or cashback, rather than offers, so run them only when the user asks for them, and mention their leads under the list.
@@ -40,6 +40,10 @@
 - Run the chosen CLI searches in one `exec` call, each in the background into its own file with a `timeout` of 25 seconds, then `wait`, so the slowest source bounds the wait once. Each source's search command, flags and output file option come from its connector doc; the pattern is the same for all of them.
 
 - Start the Google Flights browser task in that same step, so nothing waits for it.
+<!-- gflights-one-list-only:start -->
+
+- The browse receipt says when the runtime reads the search itself and reports within about a minute, two at most, with trips or without. Then wait for its report: keep every source's file, end the turn with the acknowledgment the chat guidance allows, which names no source, and no list, and build the one list when the report arrives. When the receipt says nothing of the kind, or no browser task could start, show the connectors' list as soon as they return, as below.
+<!-- gflights-one-list-only:end -->
 
 ```sh
 timeout 25 FIRST_SOURCE_SEARCH_COMMAND > /tmp/stn-dub-first.json 2> /tmp/stn-dub-first.txt &
@@ -51,7 +55,7 @@ wait
 
 ## Merge the sources
 
-- Merge the files with `flights merge` as [Merge the sources](merge.md) describes: the same flights appear once, every trip has its booking route, and the kept trips' finished rows point at the files. Show the merged list as soon as the CLI sources return. A browser read still running is merged when it reports, and that guide says what follows.
+- Merge the files with `flights merge` as [Merge the sources](merge.md) describes: the same flights appear once, every trip has its booking route, and the kept trips' finished rows point at the files. <!-- gflights-one-list-only:start -->While a read the runtime takes is running, merge once, when it reports, with its file and every other source's, and show that one list. Otherwise show<!-- gflights-one-list-only:end --><!-- gflights-one-list-off-only:start -->Show<!-- gflights-one-list-off-only:end --> the merged list as soon as the CLI sources return. A browser read still running is merged when it reports, and that guide says what follows.
 
 - The traveler never transacts with Duffel or Google Flights, so a good reply names airlines, flights, prices and where each one books, and doesn't name those intermediaries, including when it says where a fact came from or why a search failed. A row that books on easyJet, Ryanair, Despegar or an airline's own site names that seller on its button.
 

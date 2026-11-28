@@ -8,6 +8,11 @@ features:
     gk: hatch_connector_walmart_enable
     # The shopping and groceries skills' Walmart connector links. Same
     # gate as the connector itself, so they show only where the connector does.
+  walmart-disable-browser:
+    gk: hatch_walmart_disable_browser
+    # Skill and connector-doc guidance that keeps Walmart US with this
+    # connector and Meta Catalog instead of the browser, wherever the
+    # connector is available.
 require_auth: true
 availability:
   gk: hatch_connector_walmart_enable

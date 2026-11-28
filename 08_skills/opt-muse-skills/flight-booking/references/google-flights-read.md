@@ -14,8 +14,12 @@
 
 - When the read is the only source, or the connectors returned nothing useful, or the traveler asked for an airline none of them sells, wait for it, merge its file with theirs and show the list.
 
-- A read reports within a few minutes, and its assignment tells the browser to stop at 10. When the browser status shows the read still running 10 minutes after it started, it isn't going to report: close its window (`browser.windows` with `action` `close` and its `task_id`) and treat it as a read that ended without trips.
+<!-- gflights-one-list-only:start -->
+- A read the runtime takes (its receipt says so) reports within about a minute, two at most, with trips or without, and takes no update: for a changed request, close its window (`browser.windows` with `action` `close` and its `task_id`) and start a new read. When its report carries no trips, the other sources' list stands without a word about it, unless no source returned anything. When the browser status still shows it running 3 minutes after it started, it isn't going to report: close its window the same way and go on as for a report without trips.
+<!-- gflights-one-list-only:end -->
 
-- When the read ends without trips, tell the traveler once whether what they have stands: a list already shown stays as it is. With no list yet, say what happened: a read that finished with no matches found nothing for this search and its filters, such as that airline or a nonstop, so offer to widen them; a read that failed or was blocked couldn't be completed, and the airline's own site is the next place to look.
+- A read the browser makes reports within a few minutes, and its assignment tells the browser to stop at 10. When the browser status shows the read still running 10 minutes after it started, it isn't going to report: close its window (`browser.windows` with `action` `close` and its `task_id`) and treat it as a read that ended without trips.
+
+- When <!-- gflights-one-list-only:start -->a read the browser makes<!-- gflights-one-list-only:end --><!-- gflights-one-list-off-only:start -->the read<!-- gflights-one-list-off-only:end --> ends without trips, tell the traveler once whether what they have stands: a list already shown stays as it is. With no list yet, say what happened: a read that finished with no matches found nothing for this search and its filters, such as that airline or a nonstop, so offer to widen them; a read that failed or was blocked couldn't be completed, and the airline's own site is the next place to look.
 
 - When the traveler changes the request, close the old search's window (`browser.windows` with `action` `close` and its `task_id`) before starting the new read.

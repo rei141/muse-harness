@@ -67,7 +67,14 @@ after 30 days.
 Report the expiry from the returned `spec.expires_at_ms`, which can be earlier
 than the requested `expires_at`.
 The first approval request for a new purchase omits `binding.purchase_id`.
-A replacement for a removed purchase cron starts a new purchase.
+A replacement for a removed purchase cron starts a new purchase. If the old
+cron could have run before it was removed, first call `permissions.preapprove`
+with the old full spec, `purchase_id`, and `schedule_id`, since a run may have
+sent its order. Start the replacement when the result tells you to request a
+new purchase. If it says an order may still go through, do not buy again; tell the user about that order.
+Otherwise, tell the user about the order it reports, or that you could not
+confirm whether a run placed one, before they confirm the replacement.
+A missing schedule or another error does not rule out an order.
 
 ## Request approval
 
@@ -195,6 +202,8 @@ A pause for user input, takeover, or the end of a chat turn preserves the purcha
 approval. Resume the same browser task without requesting approval again solely
 because it paused. The runtime checks the saved approval before payment.
 An expired order deadline, revocation, or changed terms require fresh approval through renewal below.
+A scheduled purchase cancelled in Wallet cannot be renewed;
+`permissions.preapprove` refuses it, or reports or cannot confirm the order it sent.
 Renew the approval to change a bound wallet preference.
 
 Browser questions include the saved approved terms and attempt state. Review

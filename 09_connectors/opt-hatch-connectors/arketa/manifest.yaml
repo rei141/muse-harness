@@ -16,7 +16,7 @@ auth:
       authorization_url: https://api.arketa.com/authorize
       token_url: https://api.arketa.com/token
       token_endpoint_auth_method: none
-      scope: studio:reporting
+      scope: offline_access studio:reporting
       registration_url: https://api.arketa.com/register
       resource: https://reporting-mcp.arketa.com/mcp
     tool_names:

@@ -10,9 +10,9 @@
 /opt/hatch/bin/duffel gflights-url --origin SFO --destination JFK --departure-date 2026-12-10 --adults 1 --cabin economy --currency USD --country us --browser-reader
 ```
 
-- Without `--currency` and `--country` the page prices in the currency Duffel quotes the account in (US dollars, or Canadian dollars for a Canadian account) and that country. Duffel's offers come in that currency too, and `flights merge` matches the page's trips with Duffel's offers only in one currency, so a trip priced in another currency books on its airline's site rather than with Muse; say so when the traveler asks for one.
+- Without `--currency` and `--country` the page prices in the currency Duffel quotes the account in, and in that country. That's the local currency in a market with its own Duffel team, such as Canadian dollars, British pounds or Australian dollars, and US dollars elsewhere. Duffel's offers come in that currency too, and `flights merge` matches the page's trips with Duffel's offers only in one currency. So a trip priced in another currency books on its airline's site rather than with Muse. Say so when the traveler asks for one.
 
-- Name an airline the traveler asked for with `--airlines`, as its IATA code (`UA` for United), since the filter takes codes; that search stays unmarked for the runtime reader, so the browser reads it and keeps the filter. Add `--all-airlines` only when the traveler asked for nonstop flights or a wider comparison, or when Duffel's search failed or has nothing that meets the request, such as no nonstop when the traveler asked for one; then the browser's narrowed read is too narrow, so send its task an update with the `--all-airlines` address for the same trip. Otherwise leave it off, so the search stays on the airlines that can beat the first list.
+- Name an airline the traveler asked for with `--airlines`, as its IATA code (`UA` for United), since the filter takes codes; that search stays unmarked for the runtime reader, so the browser reads it and keeps the filter. Add `--all-airlines` only when the traveler asked for nonstop flights or a wider comparison, or when Duffel's search failed or has nothing that meets the request, such as no nonstop when the traveler asked for one; then the browser's narrowed read is too narrow, so <!-- gflights-one-list-only:start -->close it and start a new read from the `--all-airlines` address for the same trip, since a read the runtime takes accepts no update<!-- gflights-one-list-only:end --><!-- gflights-one-list-off-only:start -->send its task an update with the `--all-airlines` address for the same trip<!-- gflights-one-list-off-only:end -->. Otherwise leave it off, so the search stays on the airlines that can beat the first list.
 
 - Run Duffel's search in the same step as the browser task, covering every airport, date and cabin the request allows; it takes seconds and its offers join the first list. Duffel's search takes `--max-connections N` for stops, up to two cabins, and no `--seat-infants`:
 
@@ -30,7 +30,11 @@
 
 - When `decision.verify_price` is true, Google Flights' price for this airline often differs from the airline's own: confirm it with Duffel or on the airline's site before calling it the price.
 
-- Pass `--device-browser` to `flights merge` and `flights route` when the browser status lists a device browser (the Chrome extension or the in-app browser) for this message. An airline whose site refuses Muse's cloud browser, such as United, then routes to `airline_site` with `decision.browser` set to `device` instead of a hand-off; follow `decision.instructions` for it.
+- Pass `--device-browser` to `flights merge` and `flights route` when the browser status lists a device browser (the Chrome extension or the in-app browser) for this message. An airline the policy books in the traveler's own browser, such as United, then routes to `airline_site` with `decision.browser` set to `device` instead of a hand-off. Follow `decision.instructions` for it.
+<!-- duffel-link-at-approval-only:start -->
+
+- Pass `--without-duffel` to `flights route`, or to `duffel route --carriers`, when the traveler would rather not pay through Link, which Duffel's checkout needs: the trip routes among the airline's cash routes without Duffel, and the decision's `reason` reads `link_declined`.
+<!-- duffel-link-at-approval-only:end -->
 
 - `duffel route` is not part of Flight Booking's flows: `flights merge` decides every trip, browser trips included, and `flights route` decides a tapped one again. The command remains only as the older form of the same routing for a browser-only search file.
 

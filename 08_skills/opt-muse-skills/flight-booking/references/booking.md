@@ -42,8 +42,14 @@
 - If the chosen trip connects in a country other than the destination that has its own entry requirements, confirm in that same message that every traveler meets them, unless the conversation already shows it. Offer a comparable trip without that connection if someone doesn't.
 
 <!-- duffel-payment-readiness-only:start -->
+<!-- duffel-link-at-approval-off-only:start -->
 - When a connector will charge the flight to Link, learn whether Link can pay as soon as the user picks the flight, as the connector's docs describe. When it can't, ask the user to set it up in the same message as the traveler questions. Once Link is ready, continue the same booking from where it stopped, keeping the flight the user chose.
 
+<!-- duffel-link-at-approval-off-only:end -->
+<!-- duffel-link-at-approval-only:start -->
+- When a connector will charge the flight to Link, collect the traveler details first. Its `book` stops before the approval when Link can't pay and asks once, with why and the airline's website as the other way, as the connector's docs describe. A traveler who would rather not connect Link books the same flights on the airline's website, with the approval at checkout.
+
+<!-- duffel-link-at-approval-only:end -->
 <!-- duffel-payment-readiness-only:end -->
 - Follow [checkout](/opt/muse/assets/booking/references/checkout.md) for the final refresh, worse terms, approval and an uncertain result. For a flight, look for changes to bags, airports and the operating carrier as well as the fare, seats and schedule.
 

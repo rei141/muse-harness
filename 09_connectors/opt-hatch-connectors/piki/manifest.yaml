@@ -16,7 +16,7 @@ auth:
       authorization_url: https://piki.mx/oauth/authorize
       token_url: https://api.piki.mx/auth/mcp/token
       token_endpoint_auth_method: none
-      scope: buy read write
+      scope: buy offline_access read write
       registration_url: https://api.piki.mx/oauth/register
       resource: https://api.piki.mx/mcp
     tool_names:

@@ -1,6 +1,6 @@
 # Rappi
 
-- Rappi enables restaurant discovery, cart preparation and checkout handoff, including recommendations and past-order suggestions for the initial Mexico rollout, using Rappi's official MCP. Run `/opt/hatch/bin/rappi-mcp`. Checkout happens through Rappi via a returned link. Muse can't place orders.
+- Rappi enables restaurant discovery, cart preparation and checkout handoff in Mexico and Brazil, including recommendations and past-order suggestions, using Rappi's official MCP. Run `/opt/hatch/bin/rappi-mcp`. Checkout happens through Rappi via a returned link. Muse can't place orders.
 
 ## Connect
 
@@ -22,21 +22,23 @@
 
 - If one tool returns an explicit schema error, refresh only that affected schema.
 
-## Set up and reuse the Mexico context
+## Set up and reuse the market context
 
-- Once connected and after reading needed schemas, call `set_country` with exactly `{"country":"mx"}` once at the start of a connected Rappi shopping task, before `whoami` or another reviewed operation. Stop if selection fails or is unclear.
+- Determine the market the user intends to use before the first Rappi operation. If it is unclear whether they mean Mexico or Brazil, ask. Select exactly `mx` for Mexico or `br` for Brazil and never substitute another country.
 
-- After selection, call `whoami` and continue only when it verifies the intended account and explicitly confirms Mexico. Use only account fields needed for the task.
+- Once connected and after reading needed schemas, call `set_country` once with exactly `{"country":"mx"}` or `{"country":"br"}` for that intended market, before `whoami` or another reviewed operation. Stop if selection fails or is unclear.
 
-- Reuse that verified account and Mexico context across follow-up turns in the same continuous Rappi shopping task with the same account, country, saved address and delivery location. A new user message, model round or `/opt/hatch/bin/rappi-mcp` process does not alone require country or account setup again.
+- After selection, call `whoami` and continue only when it verifies the intended account and explicitly confirms the selected country. Use only account fields needed for the task.
 
-- Invalidate the context on a connection or authentication failure; when the connector reconnects, disconnects or relinks; after a CLI, provider or connector notice of a restart, reset or update that may affect context; when the user changes the Rappi account, country, saved address or delivery location; or when provider output contradicts the verified account, Mexico country or selected address.
+- Reuse that verified account and country context across follow-up turns in the same continuous Rappi shopping task with the same account, country, saved address and delivery location. A new user message, model round or `/opt/hatch/bin/rappi-mcp` process does not alone require country or account setup again.
+
+- Invalidate the context on a connection or authentication failure; when the connector reconnects, disconnects or relinks; after a CLI, provider or connector notice of a restart, reset or update that may affect context; when the user changes the Rappi account, country, saved address or delivery location; or when provider output contradicts the verified account, selected country or selected address.
 
 - After any invalidation is resolved, repeat `set_country` plus `whoami` before another operation. After an address or delivery-location change, also reread the saved address and affected location-dependent results.
 
 - Resolve the user's saved delivery address with `get_user_addresses` before location-dependent discovery or cart preparation. Never assume the first or default address; ask when no address matches or several could match.
 
-- Confirm that the selected location is in Mexico. Never invent coordinates, infer them from unrelated account data, or add, edit or delete an address.
+- Confirm that the selected saved address is in the selected country. Stop and ask the user when no saved address is in that country or when several addresses could match. Never invent coordinates or addresses, infer coordinates from unrelated account data, or add, edit or delete an address.
 
 - Reuse the verified saved-address mapping, identifiers and user choices while context remains valid. Reread affected data after an invalidation or a provider result changes a shopping fact.
 
@@ -80,6 +82,8 @@
 
 - Leave optional changes out when the user has not chosen them, and disclose any returned existing/default tip or coupon for the user to confirm before handoff.
 
+- Treat every price, fee, discount, tip, subtotal and total in the currency Rappi returns for the verified cart. Do not infer currency from the selected country or hardcode MXN or BRL. Stop if a returned amount has no clear currency or if returned currencies conflict.
+
 ## Coupons
 
 - Use `add_coupon` only when the user explicitly requests a coupon.
@@ -90,11 +94,13 @@
 
 - Call `view_cart` afterward to verify whether the coupon and discount actually appear.
 
+- Verify the coupon against the current cart in the selected country. Report only the discount and currency Rappi returns, and do not reinterpret an invalid, unavailable or market-incompatible coupon.
+
 ## Checkout handoff
 
 - Call `view_cart` right before each checkout handoff, even when the cart was already confirmed following its most recent change. Halt if `view_cart` fails or returns anything unclear. Never interpret absent information as empty, unchanged, or zero.
 
-- Confirm that the restaurant, items, quantities, mandatory options, saved address, delivery mode, tip, coupons or discounts, fees, currency, and total all match what the user asked for. Before you request the link, lay out every charge returned: subtotal, delivery fee, service fees, taxes, tip, discounts, any other charges, the final total, and the currency. Include an identifiable summary of the saved address along with the delivery mode.
+- Confirm that the restaurant, items, quantities, mandatory options, saved address, selected country, delivery mode, tip, coupons or discounts, fees, currency, and total all match what the user asked for. Before you request the link, lay out every charge returned: subtotal, delivery fee, service fees, taxes, tip, discounts, any other charges, the final total, and the returned currency. Include an identifiable summary of the saved address along with the delivery mode. Ask the user to review the currency and totals before handoff.
 
 - Only fall back to a default delivery mode if the live schema spells one out and the user hasn't asked for a different one. In every case, verify the resulting mode and disclose it.
 

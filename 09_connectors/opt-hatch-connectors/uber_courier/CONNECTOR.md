@@ -144,8 +144,12 @@
   tool error. Confirm whether updates are enabled; never rebook to fix updates.
 
 - Optional settings: `--payment-profile-id` selects a returned payment method;
-  otherwise the preferred personal method is used. Handoff options are
-  `meet-at-door` or `leave-at-door`, with optional pickup/drop-off instructions.
+  otherwise the preferred personal method is used. Set pickup handoff with
+  `--origin-interaction` and drop-off handoff with `--destination-interaction`.
+  Set a flag only when the user specifies that stop's handoff. Both flags accept
+  `meet-at-door` (the default), `leave-at-door`, `curbside`, or `leave-in-lobby`.
+  Put additional pickup/drop-off instructions in `--origin-instructions` and
+  `--destination-instructions`.
 
 - Delivery PINs are off by default. Use `--require-delivery-pin` only if the user
   explicitly requests a PIN. The CLI cannot choose the PIN value.

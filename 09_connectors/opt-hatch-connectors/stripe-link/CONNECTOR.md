@@ -18,7 +18,7 @@
 
 - For a delayed or conditional charge, pass its amount, conditions and stated collection timing in the browser task, including relevant service dates. The checkout agent uses those facts to set the Link card charge cutoff.
 
-- A browser checkout uses the three-letter currency the checkout states, without conversion. Direct UCP checkout accepts Link in US dollars, Canadian dollars, Mexican pesos, Singapore dollars and Japanese yen.
+- A checkout, in the browser or direct UCP, uses the three-letter currency the checkout states, without conversion. For a direct UCP checkout in Icelandic krónur, Malagasy ariary, Iraqi dinars or Libyan dinars, pay with Shop Pay or check out in the browser.
 
 ## Connect and choose a payment method
 

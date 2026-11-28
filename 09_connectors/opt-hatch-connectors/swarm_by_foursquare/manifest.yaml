@@ -16,8 +16,7 @@ auth:
       authorization_url: https://api.foursquare.com/oauth21/authorize
       token_url: https://api.foursquare.com/oauth21/token
       token_endpoint_auth_method: none
-      scope: checkins:read checkins:write events:read events:write friends:read lists:read lists:write
-        location:read profile:read stats:read tips:read tips:write venues:read venues:write
+      scope: checkins:read checkins:write events:read events:write friends:read lists:read lists:write location:read offline_access profile:read stats:read tips:read tips:write venues:read venues:write
       cimd: true
     tool_names:
       tool_activities_recent:

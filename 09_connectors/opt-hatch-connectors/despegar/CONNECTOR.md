@@ -2,7 +2,7 @@
 
 - `/opt/hatch/bin/despegar` searches and compares flight itineraries, flexible dates, monthly trends and destination deals. You cannot book, pay, cancel, or change a trip yourself.
 
-- [Flight Booking](/opt/muse/skills/flight-booking/SKILL.md) owns source selection, ranking and comparing returned flights. Run `flight-search` as one of the sources its search plan runs at once for a trip in Mexico's market, and when the user asks for Despegar.
+- [Flight Booking](/opt/muse/skills/flight-booking/SKILL.md) owns source selection, ranking and comparing returned flights. Run `flight-search` as one of the sources its search plan runs at once for a trip in Mexico or Brazil market, and when the user asks for Despegar.
 
 ## Connect
 
@@ -23,7 +23,7 @@
 
 - Choose the command matching the user's goal. Save each complete response to its own JSON file with `--json-output-file`; keep that file unchanged for selection and detail lookup.
 
-- Send another `pricing_country` only when the user asks for that market, then preserve their choice on follow-ups. Explain which pricing country was used; the default is Mexico. Pricing market is separate from presentation language.
+- Use `pricing_country` BR for a user in Brazil or a trip priced in Brazil market. The default is Mexico. Send another `pricing_country` only when the user asks for that market, then preserve their choice on follow-ups. Explain which pricing country was used. Pricing market is separate from presentation language: the connector only receives the conversation language, so Portuguese alone does not mean Brazil.
 
 ### Exact itinerary search
 
@@ -90,7 +90,7 @@
 <!-- despegar-checkout-only:start -->
 ## Continue on Despegar
 
-- Checkout-link generation currently supports MX search sessions.
+- Checkout-link generation currently supports MX and BR search sessions. A Brazil link opens on Decolar, Despegar's site for Brazil.
 
 - When this checkout feature is available, you can generate a link for the selected itinerary so the user can continue checkout on Despegar. Link generation is allowed by default; the user's saved Ask or Deny for it still applies. Use the link promptly.
 

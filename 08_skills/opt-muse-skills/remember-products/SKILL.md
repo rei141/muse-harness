@@ -38,6 +38,20 @@
 
 - Present the products with `shopping.create_shopping_results_widget`. Show one list as product cards, with a widget per batch if `show` split it. Show two to ten lists as one collection with a section per list, named after the list, when the tool offers collections and no list was split. Otherwise give each list its own widget.
 
+<!-- holiday-list-only:start -->
+## Holiday list
+
+- The user has a Holiday list Space, `{holiday_list_slug}`, that shows their saved products. After you save, remove, move or delete products, make the same change there with `artifact.invoke_action` on `{holiday_list_slug}`. Load the `artifact` namespace with `tool_search.load_tool_namespace` if it isn't loaded.
+
+- For each product you saved, call `add_save` with its `id` (the ID `product-lists show` prints), `name`, `url`, `photo`, `price` and `store`, and `for_person` set to the person the list is for, if it names one.
+
+- Before you delete a list, run `product-lists show --list "<list>"` and keep its products' IDs: `delete` doesn't print them.
+
+- For each product you removed, or that a deleted list held, call `apply_change` with `{"change": {"type": "remove", "saveIds": [<its ID>]}}`, using the IDs `product-lists show` printed.
+
+- For a product moved to another person's list, call `apply_change` with `{"change": {"type": "give", "saveIds": [<its ID>], "to": [<the person's id from get_data>]}}`.
+<!-- holiday-list-only:end -->
+
 ## Reply
 
 - Build the reply from the markers `shopping.resolve_results` returned. Each marker renders as a chip that shows the product's name and opens its page in Muse, so write the marker wherever you would write the name. A plain name or a pointer to the cards above can't be tapped.

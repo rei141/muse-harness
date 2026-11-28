@@ -2,6 +2,12 @@
 
 Use this for a current price, stock or availability check on a specific product at a known store, whether the user asks once or a scheduled watch runs it.
 
+<!-- walmart-disable-browser-only:start -->
+## Walmart
+
+- For a product on walmart.com (Walmart US) and a US user, read its price and stock through the Walmart connector, which needs no connected Walmart account, as the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) docs describe under "Price and stock checks", rather than with `browser.open` or `browser.browse`. A failed read stays missing data, as below. The rest of this skill covers other stores.
+
+<!-- walmart-disable-browser-only:end -->
 ## Read the product page first
 
 - Find the store's page for the exact product: a link the user gave, one saved with the watch or in memory, or one returned by `browser.search`. Search results are often news or deal posts; open only the store's own product page. Never construct a URL.
@@ -27,6 +33,10 @@ A failed read says nothing about the product. Do not report the item as out of s
 
 ## Scheduled watches
 
+<!-- walmart-disable-browser-only:start -->
+- For a Walmart product and a US user, set up the watch as the Walmart connector's docs describe under "Price and stock checks", so each run reads it through the connector.
+
+<!-- walmart-disable-browser-only:end -->
 - When you set up a restock or price watch on a product page, save the page's URL with the watch and write the job's `body` so each run reads that URL with `browser.open` and a stated `max_age_minutes` first, and starts a browser task only on the fallback conditions above. Set that number to the watch's interval in minutes.
 
 ## Available connectors

@@ -1,14 +1,14 @@
 version: 1
 gating:
   allowed_countries:
-    default: [MX]
+    default: [MX, BR]
     exempt_vm_channels: [prod, quail, canary, internal-test, external-connectors-test]
 metadata:
   visible_in_settings: true
 connector: rappi_mcp
 display_name: "Rappi"
 icon: rappi
-description: "Discover restaurants and prepare a Rappi cart in Mexico using saved addresses. Muse prepares and verifies the cart, then you review and finish checkout and payment in Rappi. Non-charging cart preparation and hosted-checkout handoff are allowed by default; account coupon redemption requires approval each time. Muse cannot access payment methods, pay, place orders or change saved addresses. This version does not yet track active orders."
+description: "Discover restaurants and prepare a Rappi cart in Mexico or Brazil using saved addresses. Muse can prepare and verify the cart, then hand off a link for you to review and finish checkout and payment in Rappi. Non-charging cart preparation and hosted-checkout handoff are allowed by default; account coupon redemption requires approval each time. Muse cannot access payment methods, pay, place orders or change saved addresses. This version does not yet track active orders."
 cli:
   binary: rappi-mcp
   skill: rappi_mcp
@@ -22,7 +22,7 @@ auth:
     endpoint: "https://mcp.rappi.com/mcp"
     oauth:
       type: "oauth"
-      # Discovery advertises .com.co; use Rappi's Mexico host for this MX-only connector.
+      # Rappi's registered authorization host is unchanged for Mexico and Brazil.
       authorization_url: "https://web.rappi.com.mx/oauth/authorize"
       token_url: "https://services.rappi.com/api/rocket/oauth2/openid/token"
       scope: "basic all"
@@ -111,10 +111,10 @@ consent_screen:
       text: "Muse can read your Rappi account context, saved delivery addresses and location, favorites, restaurants, menus, past orders and current cart. For your request, Muse can fill a cart with your selected items, quantities, required toppings and saved address, apply your chosen tip, and recalculate the fees and total. Creating a cart fully replaces its existing contents. Redeeming a coupon is a separate account action that requires your approval each time and may consume the coupon even without an order. Your location, food requests, cart choices and chosen coupon are shared with Rappi."
     - icon: info
       title: "Review and check out on Rappi"
-      text: "Current connector capabilities include the Rappi reads described above, Mexico session selection, non-charging cart preparation and checkout-link handoff by default. Coupon redemption offers only approval for that one action or denial. Muse prepares and verifies the cart before giving you a link; you must review it and finish checkout and payment in Rappi. This is cart preparation plus handoff, not direct checkout by Muse, wallet payment or a checkout-link-only service. Preparing a cart and getting the link do not place an order. Payment methods, card collection, payment, order placement, saved-address changes and every other unlisted tool are unavailable. This version does not yet track active orders. Disconnect at any time in Settings."
+      text: "Current connector capabilities include the Rappi reads described above, Mexico or Brazil session selection, non-charging cart preparation and checkout-link handoff by default. Coupon redemption offers only approval for that one action or denial. Muse prepares and verifies the cart before giving you a link; you must review it and finish checkout and payment in Rappi. This is cart preparation plus handoff, not direct checkout by Muse, wallet payment or a checkout-link-only service. Preparing a cart and getting the link do not place an order. Payment methods, card collection, payment, order placement, saved-address changes and every other unlisted tool are unavailable. This version does not yet track active orders. Disconnect at any time in Settings."
     - icon: caution
       title: "Availability can change"
       text: "Restaurants, items, availability, fees and totals are provided by Rappi and can change. Review the final cart, saved address, delivery mode, tip, discounts, fees and total in Rappi before completing checkout."
   footer_paragraphs:
     - "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-    - "Muse will exchange info with Rappi. To learn more, view their [terms](https://legal.rappi.com/mexico/terminos-y-condiciones-de-uso-de-plataforma-rappi/) and [privacy notice](https://legal.rappi.com/mexico/aviso-de-privacidad/)."
+    - "Muse will exchange info with Rappi. For Rappi use in Mexico, view Rappi's Mexico [terms](https://legal.rappi.com/mexico/terminos-y-condiciones-de-uso-de-plataforma-rappi/) and [privacy notice](https://legal.rappi.com/mexico/aviso-de-privacidad/)."

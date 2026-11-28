@@ -14,7 +14,7 @@
 
 - The user signs in on Walmart's own pages, so never ask for a Walmart password or card details in chat.
 
-- Walmart's MCP server is in beta and admits only Walmart accounts it has enabled. Tell the user their Walmart account isn't enabled for it only when Walmart's sign-in page or error says so. For other refusals, tell the user what the error says; checkout's `UNAUTHORIZED` is covered under Buying.
+- Walmart's MCP server is in beta and admits only Walmart accounts it has enabled. Tell the user their Walmart account isn't enabled for it only when Walmart's sign-in page or error says so. For an account Walmart hasn't enabled, a walmart.com purchase goes through the browser checkout route in the [Shopping](/opt/muse/skills/shopping/SKILL.md) skill's "Complete the purchase". For other refusals, tell the user what the error says; checkout's `UNAUTHORIZED` is covered under Buying.
 
 - Once connected, `status` also reports `mandate_status`: whether the user has shared a delivery address or payment method with Muse on Walmart. It doesn't affect search, product details or the cart, and it never decides whether to try checkout. When a checkout command returns `UNAUTHORIZED`, run `status` to get `mandate_update_url` and share it. That link is where the user chooses the address and payment Muse may use.
 
@@ -52,7 +52,13 @@
 
 - Don't run `browser.search` for context or reviews, and don't open walmart.com pages with `browser.open`. Walmart's results and `shopping.resolve_results` already carry current prices, availability and product details.
 
+<!-- walmart-disable-browser-only:start -->
+- Walmart searches, product details and price checks stay with these commands rather than the browser, including when a command fails. Buying follows "Buying" below.
+
+<!-- walmart-disable-browser-only:end -->
 - Run one `search_products` query for the request. Run more, at the same time, only when the request needs several sizes or product categories, one query for each.
+
+- For a deal hunt that names no product type, such as "Black Friday deals", choose its categories first: the user's interests plus TVs, laptops, appliances or other high-value products Walmart is known for. Run one query per category rather than a single query for deals.
 
 - Filter and rank the results as the Shopping skill's verification section describes, such as leaving out low-quality listings and checking a struck price against `sale_price`. Then resolve and present them as the Shopping skill's "Resolve and cite products" and "Present the results" describe. The skill owns product citations and the results widget.
 
@@ -72,14 +78,24 @@ jq -r '.products[] | [.result_id, .name, (.sale_price // .price), .availability]
 
 - `shopping.resolve_results` accepts the saved file. Select Walmart products by their `result_id`, which starts with `walmart:`, alongside results from other sources.
 
-- In Walmart commands such as `get_product_details` and `update_cart`, pass `product_id` as `itemId`. In `update_cart`, pass the same product's `offer_id` as `offerId`.
+- In Walmart commands such as `get_product_details` and `update_cart`, pass `product_id` as `itemId`. In `update_cart`, pass the same product's `offer_id` as `offerId`. A walmart.com `/ip/` URL path ends in its `product_id`.
 
-- When you have a Walmart `product_id` without its `offer_id`, run `get_product_details` with that `product_id` as `itemId`, and pass the `offerId` it returns to `update_cart`. When the result has no `offerId`, don't add the item; tell the user why, using `notCheckoutableReason`.
+- When you have a Walmart `product_id` without its `offer_id`, such as from the walmart.com URL of a Meta Catalog or browser result, run `get_product_details` with that `product_id` as `itemId`, and pass the `offerId` it returns to `update_cart`. When the result has no `offerId`, don't add the item. Tell the user why, using `notCheckoutableReason`. A purchase of that item goes through the browser checkout route in the Shopping skill's "Complete the purchase".
 
 - Change the cart only when the user asks for it in chat or taps a cart button, such as Add to cart, Buy now or Update cart. Showing results, recommending a pick or offering a substitute is not a request to add it, so ask first.
 
 - When the user taps Add to cart or Buy now on a Walmart product, the runtime adds the item itself with `walmart add-to-cart`, including a picked size or color, and then gives you its result. Don't run `add-to-cart` yourself, and don't add the item again. When the result is `not_connected`, follow Connect. After Buy now, the runtime asks you to check out the cart only when its addition is verified.
 
+<!-- walmart-disable-browser-only:start -->
+## Price and stock checks
+
+- For a walmart.com product page, such as one a scheduled watch saved, run `get_product_details` with the `product_id` its URL ends in as `itemId`. Pass the ZIP code saved with the watch, or one the user stated or confirmed, as `cfg.zip`.
+
+- Walmart leaves out variants it has no stock of at that location, so a requested size or color missing from the result is out of stock there. A failed read says nothing about stock.
+
+- To set up a watch, save the `product_id` and the ZIP code with it and write the job's `body` so each run reads the item with that `get_product_details`.
+
+<!-- walmart-disable-browser-only:end -->
 ## One shopping session
 
 - Walmart keeps Muse's cart and Sparky's conversation in one session per user, which `walmart` reuses across calls. `search_products` and `get_product_details` can run at the same time. Run commands that change the cart or check out one at a time.
@@ -122,10 +138,12 @@ jq -r '.products[] | [.result_id, .name, (.sale_price // .price), .availability]
 
 Walmart confirms a placed order with `COMPLETED` and an `orderId`.
 
+This section's quote and order commands take `--purchase-id`: the purchase_id an earlier checkout call returned. Passing it records the call as part of that purchase; without it, the call starts a new purchase. The output's purchase_id is the purchase the call was recorded under.
+
 <!-- purchase-preapproval-on-only:start -->
 ### Preapproved shipping
 
-This route uses shipping and the signed-in account's saved card. `get_product_details` identifies the variant, offer and seller. `get_cart` shows whether the approved offer and quantity are already there. Use `update_cart` to add the approved offer to an empty cart. A nonempty cart with a different offer or quantity, extra items, a service plan or enabled substitutions is outside this purchase and stays intact.
+A scheduled run orders its preapproved purchase through this route, with shipping and the signed-in account's saved card. `get_product_details` identifies the variant, offer and seller. `get_cart` shows whether the approved offer and quantity are already there. Use `update_cart` to add the approved offer to an empty cart. A nonempty cart with a different offer or quantity, extra items, a service plan or enabled substitutions is outside this purchase and stays intact.
 
 `/opt/hatch/bin/walmart shipping-quote --item-id <usItemId> --offer-id <offerId> --seller-id <sellerId> --quantity <quantity>` checks the whole cart and returns a shipping quote without placing an order. A refusal can include Walmart's reason in `message` and a setup link in `action_url`.
 
@@ -150,7 +168,7 @@ On a `quoted` result, `payment.preapproved: true` identifies the payment approva
 
 - A ready quote whose `payments` list is empty has no card Walmart can charge, so `complete_checkout` would fail with "Payment could not be authorized". Don't place it. Tell the user Walmart can't use their saved card for this order yet, which usually means it needs verifying in their Walmart wallet (https://www.walmart.com/wallet), and run `cart-quote` again after they say they're done.
 
-- When the user wants to buy, run `complete_checkout --arguments-json='{"confirmPlaceOrder":true}'` with exactly those arguments.
+- When the user wants to buy, run `complete_checkout --arguments-json='{"confirmPlaceOrder":true}'` with exactly that `--arguments-json`.
 
 - `complete_checkout` places the quote from your last `request_checkout`, and asks the user to approve that quote on a card each time. Walmart requires a signed approval with each order. When the command says Walmart could not confirm the approval, nothing was placed or charged: tell the user to try the order again later, and don't ask them to approve it again right away. Walmart drops the quote when the cart, fulfillment method or slot changes, and `complete_checkout` then returns `FAILED`. After a cart change, run `cart-quote` again. After a change of method or slot, run `request_checkout` again. Show the new totals either way. The order isn't placed when the card is declined or a command refuses.
 
@@ -158,7 +176,12 @@ On a `quoted` result, `payment.preapproved: true` identifies the payment approva
 
 - `FAILED`, `CONFIRMATION_REQUIRED`, `UNAUTHORIZED`, `REQUIRES_SETUP` and `OUT_OF_STOCK` mean this checkout attempt placed nothing. After a payment authorization failure, run `cart-quote` before explaining the failure. Include any card verification instructions it returns. After the blocker is resolved, `request_checkout` supplies the revised totals for review before ordering.
 
-- When a `COMPLETED` result has `approval_email`, Walmart holds the order until the user approves it from the email Walmart sends them. In the same reply as the `orderId`, tell them to look for that email and approve the order there, and that it goes through only once they do. Mention a spending limit only when `approval_email` names one in `spending_limit`.
+- Since 2026-11-22, Walmart has refused orders placed with `complete_checkout` for Apple devices, such as AirPods, iPad, Apple Watch, iPhone and Mac, and for smartphones of any brand. Apple accessories, such as cases, cables and Apple Pencil, and AirTag still go through. A refused order comes back from `complete_checkout` as `FAILED` with an `errors` entry whose `code` is `item_policy_violation` and whose `message` is `COUNTRY_CODE_LIMIT`. Its `orderId` and `orderStatus` don't mean an order was placed: nothing was ordered or charged. Walmart hasn't said why, and the user's location and account aren't the cause, so don't suggest either.
+  - Check out carts with these devices as usual, without warning the user beforehand.
+  - After an `item_policy_violation` refusal, don't place the same cart with `complete_checkout` again. Tell the user Walmart wouldn't take that order here because of the device, naming it, that nothing was ordered or charged, and that you'll place the order on walmart.com instead. Then buy the same items, quantities and fulfillment through the browser checkout route in the [Shopping](/opt/muse/skills/shopping/SKILL.md) skill's "Complete the purchase", not this connector, even though that section sends other walmart.com purchases here. That route asks for the user's approval on its own.
+  - When the walmart.com checkout fails too, tell the user, and offer to remove the device with `remove_item_from_cart` and order the rest here: run `cart-quote` again, show the new totals and order only after the user approves. The user can still buy the device themselves at walmart.com or in the Walmart app.
+
+- Since 2026-11-24, Walmart no longer holds orders over the user's spending limit for approval by email. A `COMPLETED` order is placed, whatever its total. Memory notes or earlier replies saying an order over the limit waits for the user to approve it from Walmart's email are out of date: don't tell the user to look for that email, and correct those notes when you see them.
 
 - When `complete_checkout` returns `TEMPORARILY_UNAVAILABLE`, any other status, or no result, the order may have gone through. Never retry it on your own: ask the user to check their Walmart order history, and order again only after they confirm no order was placed.
 
@@ -171,3 +194,9 @@ On a `quoted` result, `payment.preapproved: true` identifies the payment approva
 - [Shopping](/opt/muse/skills/shopping/SKILL.md)
 
 - Use `muse.skill_search` to find other skills and `muse.connector_search` to find other connectors.
+
+### When available
+
+- These skills depend on the user's channel or devices. `muse.skill_search` shows which ones this session has.
+
+- [Deal Monitoring](/opt/muse/skills/price-tracker/SKILL.md)

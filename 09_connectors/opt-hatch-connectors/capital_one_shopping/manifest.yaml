@@ -16,7 +16,7 @@ auth:
       authorization_url: https://connector.capitaloneshopping.com/auth/authorize
       token_url: https://connector.capitaloneshopping.com/auth/token
       token_endpoint_auth_method: none
-      scope: read:default
+      scope: offline_access read:default
       registration_url: https://connector.capitaloneshopping.com/auth/register
       resource: https://connector.capitaloneshopping.com/mcp
     tool_names:

@@ -5,7 +5,7 @@ connector: dreamrender
 category: business
 display_name: Dream Render
 icon: dreamrender
-description: Turn your product photos or ideas into finished video ads and social videos
+description: AI videos to promote your business
 cli:
   binary: dreamrender-connector-cli
   skill: dreamrender
@@ -36,6 +36,7 @@ auth:
       - read_composition
       - get_creative_task
       - check_creative_output
+      - list_creative_videos
       videos.modify:
       - create_project
       - create_upload_link
@@ -55,13 +56,14 @@ auth:
       - design_overlays
       - finish_video
       - preview_creative_task
+      - continue_creative_task
+      - cancel_creative_task
       videos.import:
       - import_asset
       videos.generate:
       - make_creative_video
       - start_remix
       - start_creative_task
-      - continue_creative_task
       - generate_media
       - transcribe
     protocol_version: '2025-11-25'
@@ -109,11 +111,14 @@ actions:
         label: Generate media and videos with Dream Render credits
         approval_phrase: share information with Dream Render and use your Dream Render credits
         approval_policy: fresh_consent_only
+        approval_button_variants:
+          make_video:
+            approval_phrase: create a video in Dream Render
 consent_screen:
   bullets:
   - icon: data_types
     title: Level up with Dream Render
-    text: Muse will access things like your projects, media, storyboards and videos, and use your Dream Render credits when you approve.
+    text: Muse will create and edit videos for you from your photos, products and ideas. These use your Dream Render credits, separate from Muse.
   - icon: info
     title: You choose what Muse can do
     text: By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings.
